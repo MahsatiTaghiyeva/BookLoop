@@ -1,16 +1,20 @@
-from flask import Flask
+from flask import Flask, render_template
 
 # Create the Flask application
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="templates",
+    static_folder="bookloop/static"
+)
 
 
-# Static route: homepage
+# Homepage
 @app.route("/")
 def index():
-    return "Welcome to BookLoop!"
+    return render_template("index.html")
 
 
-# Dynamic route: receives a name from the URL
+# Dynamic route
 @app.route("/greet/<name>")
 def greet(name):
     return f"Hello, {name}! Welcome to BookLoop."
