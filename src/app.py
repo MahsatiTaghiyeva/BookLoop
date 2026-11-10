@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-
+from src.book_routes import books_bp
 # Create the Flask application
 app = Flask(
     __name__,
@@ -7,6 +7,7 @@ app = Flask(
     static_folder="bookloop/static"
 )
 
+app.register_blueprint(books_bp)
 
 # Homepage
 @app.route("/")
