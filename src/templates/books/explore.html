@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Books | BookLoop</title>
+</head>
+<body>
+    <h1>Explore Books</h1>
+
+    <form action="/books" method="GET">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search books..."
+            value="{{ search_query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    {% if books %}
+        {% for book in books %}
+            <div>
+                <h2>{{ book.title }}</h2>
+                <p>Author: {{ book.author }}</p>
+                <p>Price: ${{ book.price }}</p>
+
+                <a href="{{ url_for('books.book_details', book_id=book.id) }}">
+                    View Details
+                </a>
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No books found.</p>
+    {% endif %}
+</body>
+</html>
