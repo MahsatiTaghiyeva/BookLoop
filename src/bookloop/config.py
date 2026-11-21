@@ -1,8 +1,15 @@
+import os
+
+
 class Config:
+    SECRET_KEY = os.environ.get(
+        "SECRET_KEY",
+        "development-secret-key-change-before-production"
+    )
 
-    SECRET_KEY = "dev-secret-key"
-
-    # Database configuration will be added in PW4
-    SQLALCHEMY_DATABASE_URI = "sqlite:///bookloop.db"
+    SQLALCHEMY_DATABASE_URI = os.environ.get(
+        "DATABASE_URL",
+        "sqlite:///bookloop.db"
+    )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
