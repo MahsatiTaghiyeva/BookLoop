@@ -1,19 +1,19 @@
 # 📚 BookLoop
 ### Buy, Sell & Exchange Books
 
-BookLoop is a university book exchange platform that allows students to discover, buy, sell, and exchange academic books.
+BookLoop is a book marketplace that allows people to discover, buy, sell, and exchange books.
 
-The project aims to create a simple and accessible environment where students can give their previously owned books a second life while finding affordable learning materials.
+The platform aims to create a simple and accessible environment where readers can give previously owned books a second life while finding affordable books.
 
 ---
 
 ## 🎯 Project Objectives
 
-- Discover academic books from different categories.
-- Buy books listed by other students.
+- Discover books from different categories.
+- Buy books listed by other users.
 - Sell previously owned books.
 - Exchange books with other readers.
-- Search for books by title or other relevant information.
+- Search for books by title, author, or other relevant information.
 - View detailed information about individual books.
 - Save favorite books.
 - Communicate with other users.
@@ -21,8 +21,6 @@ The project aims to create a simple and accessible environment where students ca
 ---
 
 ## 🛠️ Technologies
-
-The project is developed using technologies covered throughout the Software Engineering course.
 
 | Technology | Purpose |
 |---|---|
@@ -32,142 +30,216 @@ The project is developed using technologies covered throughout the Software Engi
 | CSS3 | Styling and responsive design |
 | JavaScript | Frontend interactivity |
 | Jinja2 | Dynamic HTML rendering |
-| SQLAlchemy | Database interaction (planned) |
-| SQLite / PostgreSQL | Data storage (planned) |
-| Pytest | Automated testing (planned) |
+| Flask-SQLAlchemy | Database integration |
+| SQLAlchemy | ORM and database operations |
+| SQLite | Local development database |
+| PostgreSQL | Planned production database |
+| Flask-Migrate / Alembic | Database schema migrations |
+| Pytest | Automated testing |
 | Git & GitHub | Version control and collaboration |
-| GitHub Actions | CI/CD automation (planned) |
-| Docker | Application containerization (planned) |
-| GitHub Container Registry | Container image storage (planned) |
-| Render | Application deployment (planned) |
+| GitHub Actions | Planned CI automation |
+| Docker | Planned application containerization |
+| GitHub Container Registry | Planned container image storage |
+| Render | Planned application deployment |
 
 ---
 
 ## 📁 Project Structure
 
-The following structure represents the project after completing PW2.
-
 ```text
 BookLoop/
-│
 ├── .gitignore
-├── requirements.txt
 ├── README.md
-│
+├── requirements.txt
+├── migrations/
+│   ├── alembic.ini
+│   ├── env.py
+│   ├── script.py.mako
+│   └── versions/
+├── tests/
+│   ├── conftest.py
+│   ├── test_app.py
+│   └── test_books.py
 └── src/
-    │
     ├── __init__.py
     ├── app.py
     ├── book_data.py
     ├── book_routes.py
-    │
-    ├── templates/
-    │   └── index.html
-    │
     └── bookloop/
-        └── static/
-            └── css/
-                └── style.css
+        ├── __init__.py
+        ├── config.py
+        ├── extensions.py
+        ├── models/
+        │   ├── __init__.py
+        │   ├── user.py
+        │   ├── category.py
+        │   ├── book.py
+        │   ├── listing.py
+        │   ├── listing_image.py
+        │   ├── purchase_request.py
+        │   ├── exchange_request.py
+        │   ├── favorite.py
+        │   ├── message.py
+        │   ├── review.py
+        │   ├── notification.py
+        │   └── report.py
+        ├── static/
+        │   └── css/
+        └── templates/
 ```
-
-### File Responsibilities
-
-| File | Description |
-|---|---|
-| `.gitignore` | Excludes virtual environments, cache files and sensitive information from Git. |
-| `requirements.txt` | Contains the Python dependencies required by the project. |
-| `src/__init__.py` | Makes the `src` directory a Python package. |
-| `src/app.py` | Creates the Flask application and registers the main routes. |
-| `src/book_data.py` | Contains temporary sample book data. |
-| `src/book_routes.py` | Implements book browsing, searching and book-detail routes. |
-| `src/templates/index.html` | Contains the BookLoop homepage using HTML and Jinja2. |
-| `src/bookloop/static/css/style.css` | Contains the homepage styling and responsive design. |
 
 ---
 
-## ⚙️ Implemented Features – PW2
+## 🏗️ Implemented Architecture
 
-PW2 focuses on establishing the Python and Flask foundation of BookLoop.
+BookLoop now uses the Flask application factory pattern.
 
-The following functionality is introduced:
+- `src/bookloop/__init__.py` creates and configures the Flask application.
+- `src/bookloop/config.py` contains application configuration.
+- `src/bookloop/extensions.py` initializes shared Flask extensions.
+- `src/app.py` provides the application entry point.
+- Blueprints organize application routes.
+- SQLAlchemy models represent the database entities.
 
-### 1. Flask Application
-- Initial Flask application setup.
+The database is configured to use SQLite during local development. The configuration supports an environment-provided `DATABASE_URL` for other database systems.
+
+---
+
+## 🗄️ Database Design
+
+The initial database schema contains 12 application tables:
+
+1. Users
+2. Categories
+3. Books
+4. Listings
+5. Listing Images
+6. Purchase Requests
+7. Exchange Requests
+8. Favorites
+9. Messages
+10. Reviews
+11. Notifications
+12. Reports
+
+Database relationships and integrity constraints are defined through SQLAlchemy models.
+
+Flask-Migrate and Alembic manage database schema changes.
+
+The initial migration has been generated and applied successfully.
+
+To apply future migrations:
+
+```bash
+flask --app src.app db upgrade
+```
+
+To generate a migration after model changes:
+
+```bash
+flask --app src.app db migrate -m "Describe your changes"
+```
+
+---
+
+## ⚙️ Implemented Features
+
+### Flask Application
+
+- Application factory architecture.
 - Homepage route (`/`).
 - Dynamic greeting route (`/greet/<name>`).
-- Integration of HTML templates with Flask.
+- HTML templates rendered using Jinja2.
 
-### 2. Homepage and Frontend
-- Navigation bar.
-- Hero section introducing BookLoop.
-- Search bar.
-- Browse Books button.
-- Featured books section.
-- Book categories.
-- Footer.
-- Responsive styling using CSS.
+### Book Browsing
 
-### 3. Book Browsing and Searching
 - Display available books (`/books`).
-- Search books using query parameters (`/books?q=python`).
+- Search books using query parameters.
+- Search by title and author.
 - View individual book details (`/books/<book_id>`).
-- Store temporary sample book information using Python lists or dictionaries.
+- Return HTTP 404 for nonexistent books.
 
-**Note:** Book information is currently stored in Python data structures. Database integration will be introduced in a later project phase.
+**Note:** Book browsing currently uses temporary sample data. Database-backed marketplace functionality remains under development.
+
+---
+
+## 🧪 Automated Testing
+
+Pytest is configured with shared fixtures.
+
+Tests use an isolated in-memory SQLite database, keeping the development database separate.
+
+Run all tests:
+
+```bash
+python -m pytest -v
+```
+
+Current test coverage includes:
+
+- Application initialization.
+- Homepage response.
+- Greeting route.
+- Unknown route handling.
+- Book catalogue.
+- Book searching.
+- Book detail pages.
+- Invalid book IDs.
+
+**Current result: 12 tests passed.**
+
+Database model tests are still in progress.
 
 ---
 
 ## 🚀 Installation and Setup
 
-Follow these steps to run BookLoop locally.
-
 ### 1. Clone the repository
 
 ```bash
 git clone <repository-url>
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd BookLoop
 ```
 
-### 3. Create a virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python3 -m venv .venv
 ```
 
-### 4. Activate the virtual environment
+### 3. Activate it
 
-On Linux / macOS:
+Linux / macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-On Windows:
+Windows:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-### 5. Install dependencies
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Flask application
+### 5. Apply database migrations
+
+```bash
+flask --app src.app db upgrade
+```
+
+### 6. Run the application
 
 ```bash
 python -m src.app
 ```
 
-### 7. Open the application
-
-Open your browser and navigate to:
+Open:
 
 ```text
 http://127.0.0.1:5000
@@ -175,25 +247,11 @@ http://127.0.0.1:5000
 
 ---
 
-## 🧪 Available Routes
-
-After completing PW2, the following routes are introduced:
-
-| HTTP Method | Route | Description |
-|---|---|---|
-| GET | `/` | Displays the BookLoop homepage. |
-| GET | `/greet/<name>` | Displays a personalized greeting. |
-| GET | `/books` | Displays available books. |
-| GET | `/books?q=python` | Searches for books. |
-| GET | `/books/<book_id>` | Displays details of a particular book. |
-
----
-
 ## 👥 Development Team
 
 BookLoop is developed collaboratively by a team of three students as part of the UE606 Software Engineering course.
 
-The project follows a collaborative Git and GitHub workflow, with responsibilities divided among team members.
+The project follows a collaborative Git and GitHub workflow.
 
 ---
 
@@ -201,35 +259,7 @@ The project follows a collaborative Git and GitHub workflow, with responsibiliti
 
 | Project Work | Main Objective | Status |
 |---|---|---|
-| PW1 | Project initialization and GitHub setup | Completed |
-| PW2 | Python, Flask foundation, homepage and sample book routes | Completed |
-| PW3 | Modular Flask architecture and backend organization | Planned |
-| PW4 | Database integration and data persistence | Planned |
-| PW5–PW8 | Further application development, testing, deployment and CI/CD | Planned |
-
-*The exact implementation of subsequent project works will follow the course requirements.*
-
----
-
-## 🔮 Future Improvements
-
-Planned functionality includes:
-
-- User registration and authentication.
-- Database integration using SQLAlchemy.
-- Book listing management.
-- Buying and exchanging books.
-- Favorites and user profiles.
-- Messaging between users.
-- Automated testing with Pytest.
-- Docker containerization.
-- GitHub Actions workflows.
-- Deployment to Render.
-
----
-
-## 🎓 Academic Context
-
-This project is developed as part of the **UE606 – Software Engineering** course.
-
-The objective is to apply software engineering principles and technologies progressively, from initial application development to testing, containerization and deployment.
+| PW1 | Git and GitHub fundamentals | Completed |
+| PW2 | Python and Flask foundation | Completed |
+| PW3 | Application architecture, database models, migrations and initial tests | In progress |
+| PW4 | GitHub Actions CI | Not started |
