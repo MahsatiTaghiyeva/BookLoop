@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | BookLoop</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #f7f5f2;
+            color: #292524;
+        }
+
+        .container {
+            max-width: 460px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            margin-bottom: 28px;
+            color: #78716c;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6d3d1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #477a67;
+            border-color: #477a67;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #477a67;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #365f50;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 7px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .field-error {
+            margin-top: 5px;
+            color: #b91c1c;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 22px;
+            text-align: center;
+            color: #78716c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Join BookLoop</h1>
+
+    <p class="subtitle">
+        Create your account and give your books a second life.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('auth.register') }}">
+
+        {{ form.hidden_tag() }}
+
+        <label for="name">Full Name</label>
+        {{ form.name(id="name", placeholder="Enter your full name") }}
+
+        {% for error in form.name.errors %}
+            <div class="field-error">{{ error }}</div>
+        {% endfor %}
+
+        <label for="email">Email Address</label>
+        {{ form.email(id="email", placeholder="example@university.edu") }}
+
+        {% for error in form.email.errors %}
+            <div class="field-error">{{ error }}</div>
+        {% endfor %}
+
+        <label for="password">Password</label>
+        {{ form.password(id="password", placeholder="At least 8 characters") }}
+
+        {% for error in form.password.errors %}
+            <div class="field-error">{{ error }}</div>
+        {% endfor %}
+
+        <label for="confirm_password">Confirm Password</label>
+        {{ form.confirm_password(
+            id="confirm_password",
+            placeholder="Enter your password again"
+        ) }}
+
+        {% for error in form.confirm_password.errors %}
+            <div class="field-error">{{ error }}</div>
+        {% endfor %}
+
+        {{ form.submit() }}
+
+    </form>
+
+    <div class="footer">
+        BookLoop — Buy, Sell & Exchange Books
+    </div>
+
+</div>
+
+</body>
+</html>
