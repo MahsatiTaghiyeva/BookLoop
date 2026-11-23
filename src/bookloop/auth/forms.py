@@ -5,14 +5,10 @@ from wtforms.validators import (
     Email,
     EqualTo,
     Length,
-    ValidationError,
 )
-
-from src.bookloop.models.user import User
 
 
 class RegistrationForm(FlaskForm):
-
     name = StringField(
         "Full Name",
         validators=[
@@ -61,14 +57,3 @@ class RegistrationForm(FlaskForm):
     )
 
     submit = SubmitField("Create Account")
-
-    def validate_email(self, field):
-
-        existing_user = User.query.filter_by(
-            email=field.data
-        ).first()
-
-        if existing_user:
-            raise ValidationError(
-                "An account with this email address already exists."
-            )
