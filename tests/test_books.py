@@ -22,10 +22,11 @@ def test_search_books_by_author(client):
 
 
 def test_search_is_case_insensitive(client):
-    response = client.get("/books?q=harry")
+    for query in ["harry", "HARRY", "HaRrY"]:
+        response = client.get(f"/books?q={query}")
 
-    assert response.status_code == 200
-    assert b"Harry Potter" in response.data
+        assert response.status_code == 200
+        assert b"Harry Potter" in response.data
 
 
 def test_search_with_no_results(client):
@@ -33,6 +34,8 @@ def test_search_with_no_results(client):
 
     assert response.status_code == 200
     assert b"The Hobbit" not in response.data
+    assert b"The Little Prince" not in response.data
+    assert b"No books found." in response.data
 
 
 def test_book_details_page(client):
