@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ book.title }} | BookLoop</title>
+</head>
+<body>
+    <h1>{{ book.title }}</h1>
+
+    <p><strong>Author:</strong> {{ book.author }}</p>
+    <p><strong>Category:</strong> {{ book.category }}</p>
+    <p><strong>Condition:</strong> {{ book.condition }}</p>
+    <p><strong>Price:</strong> ${{ book.price }}</p>
+    <p><strong>Description:</strong> {{ book.description }}</p>
+
+    <a href="{{ url_for('books.explore_books') }}">
+        Back to Explore Books
+    </a>
+</body>
+</html>

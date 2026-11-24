@@ -25,3 +25,6 @@ htmlcov/
 
 # Operating system
 .DS_Store
+
+# Python virtual environment
+/.venv/
