@@ -11,6 +11,7 @@ from src.bookloop.extensions import (
 )
 from src.book_routes import books_bp
 from src.bookloop.auth import auth_bp
+from src.bookloop.listings import listings_bp
 
 
 @login_manager.user_loader
@@ -60,6 +61,7 @@ def create_app(config_class=Config):
     # Register existing book routes
     app.register_blueprint(books_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(listings_bp)
 
     @app.route("/")
     def index():

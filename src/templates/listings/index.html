@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Listings | BookLoop</title>
+</head>
+<body>
+    <h1>Book Listings</h1>
+
+    <nav>
+        <a href="{{ url_for('books.explore_books') }}">
+            Explore Books
+        </a>
+
+        {% if current_user.is_authenticated %}
+            |
+            <a href="{{ url_for('listings.create') }}">
+                Create Listing
+            </a>
+            |
+            <a href="{{ url_for('listings.my_listings') }}">
+                My Listings
+            </a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    {% for listing in listings %}
+        <div>
+            <h2>{{ listing.book.title }}</h2>
+
+            <p>Author: {{ listing.book.author }}</p>
+
+            <p>Seller: {{ listing.seller.name }}</p>
+
+            <p>
+                Type:
+                {{ listing.listing_type.replace('_', ' ').title() }}
+            </p>
+
+            <p>
+                Condition:
+                {{ listing.condition.replace('_', ' ').title() }}
+            </p>
+
+            {% if listing.price is not none %}
+                <p>Price: ${{ listing.price }}</p>
+            {% else %}
+                <p>Available for exchange</p>
+            {% endif %}
+
+            <a href="{{ url_for('listings.detail',
+                                listing_id=listing.id) }}">
+                View Details
+            </a>
+        </div>
+
+        <hr>
+    {% else %}
+        <p>No listings found.</p>
+    {% endfor %}
+</body>
+</html>
