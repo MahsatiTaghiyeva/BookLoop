@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BookLoop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#570013",
+                        burgundy: "#800020"
+                    },
+                    fontFamily: {
+                        body: ["Inter", "sans-serif"],
+                        display: ["Playfair Display", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-body text-gray-900 min-h-screen">
+
+    <!-- Navigation -->
+    <header class="bg-white border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <a href="{{ url_for('index') }}"
+               class="font-display text-2xl font-bold text-primary">
+                BookLoop
+            </a>
+
+            <nav class="flex items-center gap-6 text-sm font-medium">
+                <a href="{{ url_for('index') }}"
+                   class="text-gray-600 hover:text-primary">
+                    Home
+                </a>
+
+                <a href="{{ url_for('books.explore_books') }}"
+                   class="text-gray-600 hover:text-primary">
+                    Browse Books
+                </a>
+
+                <a href="{{ url_for('profiles.view_profile') }}"
+                   class="text-primary font-semibold">
+                    My Profile
+                </a>
+
+                <form action="{{ url_for('auth.logout') }}" method="POST">
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-burgundy transition">
+                        Logout
+                    </button>
+                </form>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 py-12">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded-lg
+                        {% if category == 'success' %}
+                            bg-green-100 text-green-800
+                        {% else %}
+                            bg-red-100 text-red-800
+                        {% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Profile Card -->
+        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+
+            <div class="h-40 bg-gradient-to-r from-primary to-burgundy"></div>
+
+            <div class="px-8 pb-10">
+
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 -mt-16">
+
+                    <!-- Avatar -->
+                    <div class="w-32 h-32 rounded-full border-4 border-white bg-gray-100 overflow-hidden flex items-center justify-center shadow-md">
+
+                        {% if user.profile_image %}
+                            <img src="{{ user.profile_image }}"
+                                 alt="{{ user.name }}'s profile picture"
+                                 class="w-full h-full object-cover">
+                        {% else %}
+                            <span class="text-5xl font-display font-bold text-primary">
+                                {{ user.name[0]|upper }}
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Edit Button -->
+                    <a href="{{ url_for('profiles.edit_profile') }}"
+                       class="inline-flex items-center justify-center px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-burgundy transition">
+                        Edit Profile
+                    </a>
+
+                </div>
+
+                <!-- User Information -->
+                <div class="mt-6">
+
+                    <h1 class="font-display text-3xl font-bold text-gray-900">
+                        {{ user.name }}
+                    </h1>
+
+                    <p class="text-gray-500 mt-2">
+                        {{ user.email }}
+                    </p>
+
+                    {% if user.city %}
+                        <p class="text-gray-500 mt-2">
+                            📍 {{ user.city }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+                <div class="border-t border-gray-100 mt-8 pt-8">
+
+                    <h2 class="font-display text-xl font-semibold mb-4">
+                        About Me
+                    </h2>
+
+                    {% if user.bio %}
+                        <p class="text-gray-600 leading-relaxed whitespace-pre-line">
+                            {{ user.bio }}
+                        </p>
+                    {% else %}
+                        <p class="text-gray-400 italic">
+                            This user hasn't added a biography yet.
+                        </p>
+                    {% endif %}
+
+                </div>
+
+                <!-- Account Information -->
+                <div class="border-t border-gray-100 mt-8 pt-8">
+
+                    <h2 class="font-display text-xl font-semibold mb-4">
+                        Account Information
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                        <div>
+                            <p class="text-sm text-gray-400">Account Type</p>
+                            <p class="font-medium mt-1 capitalize">
+                                {{ user.role }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-sm text-gray-400">Member Since</p>
+                            <p class="font-medium mt-1">
+                                {{ user.created_at.strftime('%B %Y') if user.created_at else 'Unknown' }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <a href="{{ url_for('index') }}"
+               class="text-primary hover:underline font-medium">
+                ← Back to BookLoop
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-8 text-sm text-gray-400">
+        © 2026 BookLoop. Give your books a second life.
+    </footer>
+
+</body>
+</html>
