@@ -18,6 +18,10 @@ from src.bookloop.listings.image_service import (
     delete_listing_image,
 )
 
+from decimal import Decimal, InvalidOperation
+from sqlalchemy import or_
+from src.bookloop.models import Category
+
 @listings_bp.before_request
 def protect_listing_routes():
     protected_endpoints = {
@@ -47,15 +51,157 @@ def populate_book_choices(form):
 
 @listings_bp.route("/listings")
 def index():
-    listings = Listing.query.filter_by(
-        status="active"
-    ).order_by(
-        Listing.created_at.desc()
+    search = request.args.get("q", "").strip()
+    category_id = request.args.get("category", type=int)
+    condition = request.args.get("condition", "")
+    listing_type = request.args.get("listing_type", "")
+    status = request.args.get("status", "active")
+    sort = request.args.get("sort", "newest")
+    page = request.args.get("page", 1, type=int)
+
+    min_price = request.args.get("min_price", "").strip()
+    max_price = request.args.get("max_price", "").strip()
+
+    allowed_conditions = (
+        "new",
+        "like_new",
+        "good",
+        "acceptable",
+        "poor",
+    )
+
+    allowed_types = (
+        "for_sale",
+        "for_exchange",
+        "sale_or_exchange",
+    )
+
+    allowed_statuses = (
+        "active",
+        "reserved",
+        "sold",
+        "exchanged",
+    )
+
+    if status not in allowed_statuses:
+        status = "active"
+
+    query = Listing.query.join(Book).filter(
+        Listing.status == status
+    )
+
+    if search:
+        pattern = f"%{search}%"
+
+        query = query.filter(
+            or_(
+                Book.title.ilike(pattern),
+                Book.author.ilike(pattern),
+                Book.isbn.ilike(pattern),
+            )
+        )
+
+    if category_id:
+        query = query.filter(
+            Book.category_id == category_id
+        )
+
+    if condition in allowed_conditions:
+        query = query.filter(
+            Listing.condition == condition
+        )
+
+    if listing_type in allowed_types:
+        query = query.filter(
+            Listing.listing_type == listing_type
+        )
+
+    try:
+        minimum = Decimal(min_price) if min_price else None
+        maximum = Decimal(max_price) if max_price else None
+
+        for value in (minimum, maximum):
+            if value is not None:
+                if (
+                    not value.is_finite()
+                    or value < 0
+                    or value > Decimal("99999999.99")
+                ):
+                    raise ValueError
+
+        if (
+            minimum is not None
+            and maximum is not None
+            and minimum > maximum
+        ):
+            raise ValueError
+
+        if minimum is not None:
+            query = query.filter(
+                Listing.price >= minimum
+            )
+
+        if maximum is not None:
+            query = query.filter(
+                Listing.price <= maximum
+            )
+
+    except (InvalidOperation, ValueError):
+        flash("Please enter a valid price range.", "error")
+
+    if sort == "oldest":
+        query = query.order_by(
+            Listing.created_at.asc(),
+            Listing.id.asc(),
+        )
+
+    elif sort == "price_low":
+        query = query.order_by(
+            Listing.price.asc().nulls_last(),
+            Listing.id.asc(),
+        )
+
+    elif sort == "price_high":
+        query = query.order_by(
+            Listing.price.desc().nulls_last(),
+            Listing.id.desc(),
+        )
+
+    else:
+        sort = "newest"
+
+        query = query.order_by(
+            Listing.created_at.desc(),
+            Listing.id.desc(),
+        )
+
+    pagination = query.paginate(
+        page=max(page, 1),
+        per_page=12,
+        error_out=False,
+    )
+
+    categories = Category.query.order_by(
+        Category.name
     ).all()
+
+    filters = {
+        "q": search,
+        "category": category_id or "",
+        "condition": condition,
+        "listing_type": listing_type,
+        "status": status,
+        "min_price": min_price,
+        "max_price": max_price,
+        "sort": sort,
+    }
 
     return render_template(
         "listings/index.html",
-        listings=listings,
+        listings=pagination.items,
+        pagination=pagination,
+        categories=categories,
+        filters=filters,
     )
 
 
