@@ -11,6 +11,7 @@ from src.bookloop.extensions import (
 )
 from src.book_routes import books_bp
 from src.bookloop.auth import auth_bp
+from src.bookloop.profiles import profiles_bp
 
 
 @login_manager.user_loader
@@ -57,9 +58,10 @@ def create_app(config_class=Config):
     # Initialize CSRF protection
     csrf.init_app(app)
 
-    # Register existing book routes
+    # Register blueprints
     app.register_blueprint(books_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(profiles_bp)
 
     @app.route("/")
     def index():

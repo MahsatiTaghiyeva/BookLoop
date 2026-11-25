@@ -12,9 +12,6 @@ class UserRepository:
     def get_by_email(self, email):
         """
         Find a user by email address.
-
-        Returns:
-            User object if found, otherwise None.
         """
         normalized_email = email.strip().lower()
 
@@ -27,21 +24,15 @@ class UserRepository:
     def get_by_id(self, user_id):
         """
         Find a user by their primary key.
-
-        Returns:
-            User object if found, otherwise None.
         """
         return db.session.get(User, user_id)
 
     def save(self, user):
         """
-        Add a new user to the database and commit the transaction.
+        Add or update a user and commit the transaction.
 
-        Returns:
-            The saved User object.
-
-        Raises:
-            IntegrityError if a database constraint is violated.
+        SQLAlchemy automatically detects whether the user is new
+        or an existing database record.
         """
         db.session.add(user)
 

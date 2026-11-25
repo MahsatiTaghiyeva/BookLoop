@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | BookLoop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#570013",
+                        burgundy: "#800020"
+                    },
+                    fontFamily: {
+                        body: ["Inter", "sans-serif"],
+                        display: ["Playfair Display", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-body text-gray-900 min-h-screen">
+
+    <!-- Navigation -->
+    <header class="bg-white border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <a href="{{ url_for('index') }}"
+               class="font-display text-2xl font-bold text-primary">
+                BookLoop
+            </a>
+
+            <a href="{{ url_for('profiles.view_profile') }}"
+               class="text-sm font-medium text-primary hover:underline">
+                ← Back to Profile
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-6 py-12">
+
+        <div class="mb-8">
+            <p class="text-sm font-semibold text-primary uppercase tracking-widest">
+                Account Settings
+            </p>
+
+            <h1 class="font-display text-4xl font-bold mt-2">
+                Edit Your Profile
+            </h1>
+
+            <p class="text-gray-500 mt-3">
+                Tell the BookLoop community a little more about yourself.
+            </p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded-lg
+                        {% if category == 'success' %}
+                            bg-green-100 text-green-800
+                        {% else %}
+                            bg-red-100 text-red-800
+                        {% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Edit Form -->
+        <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+
+            <form method="POST"
+                  action="{{ url_for('profiles.edit_profile') }}"
+                  class="space-y-6">
+
+                {{ form.hidden_tag() }}
+
+                <!-- Full Name -->
+                <div>
+                    {{ form.name.label(class="block text-sm font-semibold text-gray-700 mb-2") }}
+
+                    {{ form.name(
+                        class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary",
+                        placeholder="Enter your full name"
+                    ) }}
+
+                    {% for error in form.name.errors %}
+                        <p class="text-red-600 text-sm mt-2">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Email (Read Only) -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           value="{{ current_user.email }}"
+                           disabled
+                           class="w-full px-4 py-3 border border-gray-200 rounded-lg bg-gray-100 text-gray-500 cursor-not-allowed">
+                    
+                    <p class="text-xs text-gray-400 mt-2">
+                        Your email address cannot be changed here.
+                    </p>
+                </div>
+
+                <!-- City -->
+                <div>
+                    {{ form.city.label(class="block text-sm font-semibold text-gray-700 mb-2") }}
+
+                    {{ form.city(
+                        class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary",
+                        placeholder="e.g. Baku"
+                    ) }}
+
+                    {% for error in form.city.errors %}
+                        <p class="text-red-600 text-sm mt-2">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Profile Image -->
+                <div>
+                    {{ form.profile_image.label(class="block text-sm font-semibold text-gray-700 mb-2") }}
+
+                    {{ form.profile_image(
+                        class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary",
+                        placeholder="https://example.com/profile.jpg"
+                    ) }}
+
+                    {% for error in form.profile_image.errors %}
+                        <p class="text-red-600 text-sm mt-2">{{ error }}</p>
+                    {% endfor %}
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Enter a publicly accessible image URL.
+                    </p>
+                </div>
+
+                <!-- Biography -->
+                <div>
+                    {{ form.bio.label(class="block text-sm font-semibold text-gray-700 mb-2") }}
+
+                    {{ form.bio(
+                        rows="5",
+                        class="w-full px-4 py-3 border border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary",
+                        placeholder="Tell other students about yourself..."
+                    ) }}
+
+                    {% for error in form.bio.errors %}
+                        <p class="text-red-600 text-sm mt-2">{{ error }}</p>
+                    {% endfor %}
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Maximum 500 characters.
+                    </p>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-100">
+
+                    {{ form.submit(
+                        class="px-7 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-burgundy transition cursor-pointer"
+                    ) }}
+
+                    <a href="{{ url_for('profiles.view_profile') }}"
+                       class="px-7 py-3 text-center border border-gray-200 rounded-lg font-semibold text-gray-600 hover:bg-gray-50 transition">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 text-sm text-gray-400">
+        © 2026 BookLoop. Give your books a second life.
+    </footer>
+
+</body>
+</html>
