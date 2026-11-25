@@ -22,6 +22,9 @@ from decimal import Decimal, InvalidOperation
 from sqlalchemy import or_
 from src.bookloop.models import Category
 
+from sqlalchemy.exc import IntegrityError
+from src.bookloop.models import Favorite
+
 @listings_bp.before_request
 def protect_listing_routes():
     protected_endpoints = {
@@ -31,6 +34,9 @@ def protect_listing_routes():
         "listings.my_listings",
         "listings.upload_image",
         "listings.delete_image",
+        "listings.add_favorite",
+        "listings.remove_favorite",
+        "listings.my_favorites",
     }
 
     if (
@@ -214,12 +220,23 @@ def detail(listing_id):
 
     images = ListingImage.query.filter_by(
         listing_id=listing.id
-    ).order_by(ListingImage.id).all()
+    ).order_by(
+        ListingImage.id
+    ).all()
+
+    is_favorite = False
+
+    if current_user.is_authenticated:
+        is_favorite = Favorite.query.filter_by(
+            user_id=current_user.id,
+            listing_id=listing.id,
+        ).first() is not None
 
     return render_template(
         "listings/detail.html",
         listing=listing,
         images=images,
+        is_favorite=is_favorite,
     )
 
 
@@ -465,4 +482,90 @@ def delete_image(image_id):
             "listings.detail",
             listing_id=listing_id,
         )
+    )
+
+@listings_bp.route(
+    "/listings/<int:listing_id>/favorite",
+    methods=["POST"],
+)
+@login_required
+def add_favorite(listing_id):
+    listing = db.session.get(Listing, listing_id)
+
+    if listing is None:
+        abort(404)
+
+    if listing.status != "active":
+        abort(400)
+
+    existing = Favorite.query.filter_by(
+        user_id=current_user.id,
+        listing_id=listing.id,
+    ).first()
+
+    if existing is None:
+        favorite = Favorite(
+            user_id=current_user.id,
+            listing_id=listing.id,
+        )
+
+        try:
+            db.session.add(favorite)
+            db.session.commit()
+
+            flash("Listing added to favorites.", "success")
+
+        except IntegrityError:
+            db.session.rollback()
+
+            flash("Listing is already in favorites.", "info")
+
+    else:
+        flash("Listing is already in favorites.", "info")
+
+    return redirect(
+        url_for(
+            "listings.detail",
+            listing_id=listing.id,
+        )
+    )
+
+
+@listings_bp.route(
+    "/listings/<int:listing_id>/favorite/remove",
+    methods=["POST"],
+)
+@login_required
+def remove_favorite(listing_id):
+    favorite = Favorite.query.filter_by(
+        user_id=current_user.id,
+        listing_id=listing_id,
+    ).first()
+
+    if favorite is None:
+        abort(404)
+
+    db.session.delete(favorite)
+    db.session.commit()
+
+    flash("Listing removed from favorites.", "success")
+
+    return redirect(
+        url_for("listings.my_favorites")
+    )
+
+
+@listings_bp.route("/my-favorites")
+@login_required
+def my_favorites():
+    favorites = Favorite.query.filter_by(
+        user_id=current_user.id
+    ).order_by(
+        Favorite.created_at.desc(),
+        Favorite.id.desc(),
+    ).all()
+
+    return render_template(
+        "listings/favorites.html",
+        favorites=favorites,
     )

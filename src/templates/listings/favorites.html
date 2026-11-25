@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Favorites | BookLoop</title>
+</head>
+<body>
+
+    <h1>My Favorites</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <a href="{{ url_for('listings.index') }}">
+        Back to Listings
+    </a>
+
+    <hr>
+
+    {% for favorite in favorites %}
+
+        {% set listing = favorite.listing %}
+
+        <article>
+
+            <h2>{{ listing.book.title }}</h2>
+
+            <p>Author: {{ listing.book.author }}</p>
+
+            <p>Seller: {{ listing.seller.name }}</p>
+
+            <p>
+                Status: {{ listing.status.title() }}
+            </p>
+
+            {% if listing.price is not none %}
+                <p>Price: ${{ listing.price }}</p>
+            {% else %}
+                <p>Available for exchange</p>
+            {% endif %}
+
+            <a href="{{ url_for(
+                'listings.detail',
+                listing_id=listing.id
+            ) }}">
+                View Details
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for(
+                      'listings.remove_favorite',
+                      listing_id=listing.id
+                  ) }}">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit">
+                    Remove from Favorites
+                </button>
+
+            </form>
+
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No favorites found.</p>
+
+    {% endfor %}
+
+</body>
+</html>

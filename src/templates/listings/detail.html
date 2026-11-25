@@ -5,19 +5,76 @@
     <title>{{ listing.book.title }} | BookLoop</title>
 </head>
 <body>
+
     <h1>{{ listing.book.title }}</h1>
 
     {% for message in get_flashed_messages() %}
         <p>{{ message }}</p>
     {% endfor %}
 
+    {% if current_user.is_authenticated %}
+
+        {% if is_favorite %}
+
+            <form method="POST"
+                  action="{{ url_for(
+                      'listings.remove_favorite',
+                      listing_id=listing.id
+                  ) }}">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit">
+                    Remove from Favorites
+                </button>
+
+            </form>
+
+        {% elif listing.status == 'active' %}
+
+            <form method="POST"
+                  action="{{ url_for(
+                      'listings.add_favorite',
+                      listing_id=listing.id
+                  ) }}">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit">
+                    Add to Favorites
+                </button>
+
+            </form>
+
+        {% endif %}
+
+        <a href="{{ url_for('listings.my_favorites') }}">
+            My Favorites
+        </a>
+
+    {% endif %}
+
+    <hr>
+
     <h2>Book Images</h2>
 
     {% for image in images %}
+
         <div>
+
             <img
-                src="{{ url_for('static',
-                                filename=image.image_path) }}"
+                src="{{ url_for(
+                    'static',
+                    filename=image.image_path
+                ) }}"
                 alt="{{ listing.book.title }}"
                 width="200"
                 loading="lazy"
@@ -32,10 +89,13 @@
 
                 <form
                     method="POST"
-                    action="{{ url_for('listings.delete_image',
-                                       image_id=image.id) }}"
+                    action="{{ url_for(
+                        'listings.delete_image',
+                        image_id=image.id
+                    ) }}"
                     onsubmit="return confirm('Remove this image?');"
                 >
+
                     <input
                         type="hidden"
                         name="csrf_token"
@@ -45,13 +105,17 @@
                     <button type="submit">
                         Remove Image
                     </button>
+
                 </form>
 
             {% endif %}
+
         </div>
 
     {% else %}
+
         <p>No images available.</p>
+
     {% endfor %}
 
     {% if current_user.is_authenticated
@@ -63,9 +127,12 @@
         <form
             method="POST"
             enctype="multipart/form-data"
-            action="{{ url_for('listings.upload_image',
-                               listing_id=listing.id) }}"
+            action="{{ url_for(
+                'listings.upload_image',
+                listing_id=listing.id
+            ) }}"
         >
+
             <input
                 type="hidden"
                 name="csrf_token"
@@ -82,6 +149,7 @@
             <button type="submit">
                 Upload Image
             </button>
+
         </form>
 
         <small>
@@ -124,12 +192,16 @@
     </p>
 
     {% if listing.price is not none %}
+
         <p>
             <strong>Price:</strong>
             ${{ listing.price }}
         </p>
+
     {% else %}
+
         <p>Available for exchange</p>
+
     {% endif %}
 
     <p>
@@ -140,18 +212,24 @@
     {% if current_user.is_authenticated
           and current_user.id == listing.seller_id %}
 
-        <a href="{{ url_for('listings.edit',
-                            listing_id=listing.id) }}">
+        <a href="{{ url_for(
+            'listings.edit',
+            listing_id=listing.id
+        ) }}">
             Edit Listing
         </a>
 
         {% if listing.status != 'unavailable' %}
+
             <form
                 method="POST"
-                action="{{ url_for('listings.delete',
-                                   listing_id=listing.id) }}"
+                action="{{ url_for(
+                    'listings.delete',
+                    listing_id=listing.id
+                ) }}"
                 onsubmit="return confirm('Remove this listing?');"
             >
+
                 <input
                     type="hidden"
                     name="csrf_token"
@@ -161,7 +239,9 @@
                 <button type="submit">
                     Delete Listing
                 </button>
+
             </form>
+
         {% endif %}
 
     {% endif %}
@@ -171,5 +251,6 @@
     <a href="{{ url_for('listings.index') }}">
         Back to Listings
     </a>
+
 </body>
 </html>
