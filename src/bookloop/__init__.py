@@ -9,22 +9,23 @@ from src.bookloop.extensions import (
     login_manager,
     migrate,
 )
+
 from src.book_routes import books_bp
 from src.bookloop.auth import auth_bp
+from src.bookloop.profiles import profiles_bp
+from src.bookloop.listings import listings_bp
+from src.bookloop.exchanges import exchanges_bp
+from src.bookloop.catalogue import catalogue_bp
 
 
 @login_manager.user_loader
 def load_user(user_id):
-    """Load a user from the database using their ID."""
-
-    from src.bookloop.models.user import User
+    from src.bookloop.models import User
 
     try:
-        user_id = int(user_id)
-    except (TypeError, ValueError):
+        return db.session.get(User, int(user_id))
+    except (ValueError, TypeError):
         return None
-
-    return db.session.get(User, user_id)
 
 
 def create_app(config_class=Config):
@@ -39,27 +40,26 @@ def create_app(config_class=Config):
 
     os.makedirs(app.instance_path, exist_ok=True)
 
-    # Initialize database
     db.init_app(app)
 
-    # Import models so SQLAlchemy and Flask-Migrate can discover them
     from src.bookloop import models
 
-    # Initialize database migrations
     migrate.init_app(app, db)
 
-    # Initialize authentication
     login_manager.login_view = "auth.login"
     login_manager.login_message = "Please log in to access this page."
     login_manager.login_message_category = "info"
-    login_manager.init_app(app)
 
-    # Initialize CSRF protection
+    login_manager.init_app(app)
     csrf.init_app(app)
 
-    # Register existing book routes
+    # Register blueprints
     app.register_blueprint(books_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(profiles_bp)
+    app.register_blueprint(listings_bp)
+    app.register_blueprint(exchanges_bp)
+    app.register_blueprint(catalogue_bp)
 
     @app.route("/")
     def index():
@@ -67,6 +67,6 @@ def create_app(config_class=Config):
 
     @app.route("/greet/<name>")
     def greet(name):
-        return f"Hello, {name}! Welcome to BookLoop."
+        return f"Hello, {name}!"
 
     return app

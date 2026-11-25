@@ -28,3 +28,6 @@ htmlcov/
 
 # Python virtual environment
 /.venv/
+
+# User-uploaded listing images
+/src/bookloop/static/uploads/listings/
