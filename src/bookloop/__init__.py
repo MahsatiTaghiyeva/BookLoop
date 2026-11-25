@@ -12,6 +12,7 @@ from src.bookloop.extensions import (
 
 from src.book_routes import books_bp
 from src.bookloop.auth import auth_bp
+from src.bookloop.profiles import profiles_bp
 from src.bookloop.listings import listings_bp
 from src.bookloop.exchanges import exchanges_bp
 from src.bookloop.catalogue import catalogue_bp
@@ -52,8 +53,10 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
     csrf.init_app(app)
 
+    # Register blueprints
     app.register_blueprint(books_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(profiles_bp)
     app.register_blueprint(listings_bp)
     app.register_blueprint(exchanges_bp)
     app.register_blueprint(catalogue_bp)

@@ -15,50 +15,41 @@
     {% if current_user.is_authenticated %}
 
         {% if is_favorite %}
-
             <form method="POST"
-                  action="{{ url_for(
-                      'listings.remove_favorite',
-                      listing_id=listing.id
-                  ) }}">
-
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="{{ csrf_token() }}"
-                >
-
-                <button type="submit">
-                    Remove from Favorites
-                </button>
-
+                  action="{{ url_for('listings.remove_favorite', listing_id=listing.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Remove from Favorites</button>
             </form>
 
         {% elif listing.status == 'active' %}
-
             <form method="POST"
-                  action="{{ url_for(
-                      'listings.add_favorite',
-                      listing_id=listing.id
-                  ) }}">
-
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="{{ csrf_token() }}"
-                >
-
-                <button type="submit">
-                    Add to Favorites
-                </button>
-
+                  action="{{ url_for('listings.add_favorite', listing_id=listing.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Add to Favorites</button>
             </form>
-
         {% endif %}
 
         <a href="{{ url_for('listings.my_favorites') }}">
             My Favorites
         </a>
+
+        |
+
+        <a href="{{ url_for('exchanges.index') }}">
+            My Exchanges
+        </a>
+
+        {% if current_user.id != listing.seller_id
+              and listing.status == 'active'
+              and listing.listing_type in ['for_exchange', 'sale_or_exchange'] %}
+
+            <p>
+                <a href="{{ url_for('exchanges.create', listing_id=listing.id) }}">
+                    Request Exchange
+                </a>
+            </p>
+
+        {% endif %}
 
     {% endif %}
 
@@ -69,17 +60,12 @@
     {% for image in images %}
 
         <div>
-
             <img
-                src="{{ url_for(
-                    'static',
-                    filename=image.image_path
-                ) }}"
+                src="{{ url_for('static', filename=image.image_path) }}"
                 alt="{{ listing.book.title }}"
                 width="200"
                 loading="lazy"
-                onerror="this.hidden=true;
-                         this.nextElementSibling.hidden=false;"
+                onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
             >
 
             <span hidden>Image unavailable.</span>
@@ -87,29 +73,17 @@
             {% if current_user.is_authenticated
                   and current_user.id == listing.seller_id %}
 
-                <form
-                    method="POST"
-                    action="{{ url_for(
-                        'listings.delete_image',
-                        image_id=image.id
-                    ) }}"
-                    onsubmit="return confirm('Remove this image?');"
-                >
+                <form method="POST"
+                      action="{{ url_for('listings.delete_image', image_id=image.id) }}"
+                      onsubmit="return confirm('Remove this image?');">
 
-                    <input
-                        type="hidden"
-                        name="csrf_token"
-                        value="{{ csrf_token() }}"
-                    >
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-                    <button type="submit">
-                        Remove Image
-                    </button>
+                    <button type="submit">Remove Image</button>
 
                 </form>
 
             {% endif %}
-
         </div>
 
     {% else %}
@@ -124,31 +98,18 @@
 
         <h3>Upload Image</h3>
 
-        <form
-            method="POST"
-            enctype="multipart/form-data"
-            action="{{ url_for(
-                'listings.upload_image',
-                listing_id=listing.id
-            ) }}"
-        >
+        <form method="POST"
+              enctype="multipart/form-data"
+              action="{{ url_for('listings.upload_image', listing_id=listing.id) }}">
 
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="{{ csrf_token() }}"
-            >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-            <input
-                type="file"
-                name="image"
-                accept=".jpg,.jpeg,.png,.webp"
-                required
-            >
+            <input type="file"
+                   name="image"
+                   accept=".jpg,.jpeg,.png,.webp"
+                   required>
 
-            <button type="submit">
-                Upload Image
-            </button>
+            <button type="submit">Upload Image</button>
 
         </form>
 
@@ -192,16 +153,12 @@
     </p>
 
     {% if listing.price is not none %}
-
         <p>
             <strong>Price:</strong>
             ${{ listing.price }}
         </p>
-
     {% else %}
-
         <p>Available for exchange</p>
-
     {% endif %}
 
     <p>
@@ -212,33 +169,19 @@
     {% if current_user.is_authenticated
           and current_user.id == listing.seller_id %}
 
-        <a href="{{ url_for(
-            'listings.edit',
-            listing_id=listing.id
-        ) }}">
-            Edit Listing
-        </a>
+        {% if listing.status == 'active' %}
 
-        {% if listing.status != 'unavailable' %}
+            <a href="{{ url_for('listings.edit', listing_id=listing.id) }}">
+                Edit Listing
+            </a>
 
-            <form
-                method="POST"
-                action="{{ url_for(
-                    'listings.delete',
-                    listing_id=listing.id
-                ) }}"
-                onsubmit="return confirm('Remove this listing?');"
-            >
+            <form method="POST"
+                  action="{{ url_for('listings.delete', listing_id=listing.id) }}"
+                  onsubmit="return confirm('Remove this listing?');">
 
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="{{ csrf_token() }}"
-                >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-                <button type="submit">
-                    Delete Listing
-                </button>
+                <button type="submit">Delete Listing</button>
 
             </form>
 

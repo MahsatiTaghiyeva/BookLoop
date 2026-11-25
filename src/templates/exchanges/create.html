@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Exchange | BookLoop</title>
+</head>
+<body>
+
+    <h1>Request Book Exchange</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <h2>Requested Book</h2>
+
+    <p>{{ requested.book.title }}</p>
+    <p>Author: {{ requested.book.author }}</p>
+    <p>Owner: {{ requested.seller.name }}</p>
+
+    <hr>
+
+    {% if offered_listings %}
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Select your offered book:</label>
+
+            <select name="offered_listing_id" required>
+
+                {% for listing in offered_listings %}
+
+                    <option value="{{ listing.id }}">
+                        {{ listing.book.title }}
+                        - {{ listing.book.author }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Send Exchange Request
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p>You have no active exchange listings.</p>
+
+        <a href="{{ url_for('listings.create') }}">
+            Create Listing
+        </a>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="{{ url_for(
+        'listings.detail',
+        listing_id=requested.id
+    ) }}">
+        Back to Listing
+    </a>
+
+</body>
+</html>
