@@ -9,6 +9,7 @@ from wtforms.validators import (
 
 
 class RegistrationForm(FlaskForm):
+
     name = StringField(
         "Full Name",
         validators=[
@@ -57,3 +58,27 @@ class RegistrationForm(FlaskForm):
     )
 
     submit = SubmitField("Create Account")
+
+
+class LoginForm(FlaskForm):
+
+    email = StringField(
+        "Email Address",
+        filters=[
+            lambda value: value.strip().lower() if value else value
+        ],
+        validators=[
+            DataRequired(message="Please enter your email address."),
+            Email(message="Please enter a valid email address."),
+            Length(max=150),
+        ],
+    )
+
+    password = PasswordField(
+        "Password",
+        validators=[
+            DataRequired(message="Please enter your password."),
+        ],
+    )
+
+    submit = SubmitField("Log In")

@@ -5,44 +5,27 @@ from src.bookloop.repositories.user_repository import UserRepository
 
 
 class EmailAlreadyRegisteredError(Exception):
-    """
-    Raised when someone attempts to register
-    with an email address that already exists.
-    """
+    """Raised when an email address is already registered."""
+    pass
+
+
+class InvalidCredentialsError(Exception):
+    """Raised when login credentials are incorrect."""
     pass
 
 
 class AuthService:
     """
-    Service responsible for authentication-related business logic.
+    Service responsible for registration and authentication.
+
+    Business logic belongs here rather than in Flask routes.
     """
 
     def __init__(self, user_repository=None):
-        """
-        Initialize the service.
-
-        A repository can be injected for testing.
-        If none is provided, use the real UserRepository.
-        """
         self.user_repository = user_repository or UserRepository()
 
     def register_user(self, name, email, password):
-        """
-        Register a new user.
-
-        Steps:
-        1. Normalize the user's information.
-        2. Check whether the email is already registered.
-        3. Create a User object.
-        4. Hash the password.
-        5. Save the user through UserRepository.
-
-        Returns:
-            The newly created User object.
-
-        Raises:
-            EmailAlreadyRegisteredError if the email already exists.
-        """
+        """Register a new user."""
 
         name = name.strip()
         email = email.strip().lower()
@@ -65,11 +48,31 @@ class AuthService:
             self.user_repository.save(user)
 
         except IntegrityError:
-            # Handles a possible duplicate-email race condition:
-            # another registration may have inserted the email
-            # after our initial check.
             raise EmailAlreadyRegisteredError(
                 "An account with this email address already exists."
+            )
+
+        return user
+
+    def authenticate_user(self, email, password):
+        """
+        Authenticate a user using email and password.
+
+        Returns:
+            The authenticated User object.
+
+        Raises:
+            InvalidCredentialsError:
+                If the email does not exist or the password is incorrect.
+        """
+
+        email = email.strip().lower()
+
+        user = self.user_repository.get_by_email(email)
+
+        if user is None or not user.check_password(password):
+            raise InvalidCredentialsError(
+                "Invalid email address or password."
             )
 
         return user
