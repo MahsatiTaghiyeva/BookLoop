@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;500;700&amp;family=Nunito+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {"secondary-fixed-dim": "#d4ccbf", "surface-container-high": "#eae6de", "error-container": "#ffdad8", "on-secondary-container": "#5e5548", "surface-tint": "#4a7c59", "on-tertiary": "#ffffff", "surface-variant": "#e4e0d8", "surface-bright": "#faf6f0", surface: "#faf6f0", "on-secondary-fixed": "#1e1a13", "secondary-container": "#f0e8db", primary: "#4a7c59", "surface-container-low": "#f5f1ea", "on-error-container": "#690005", "tertiary-container": "#c4a66a", "surface-container-lowest": "#ffffff", "on-secondary-fixed-variant": "#4a4538", "primary-container": "#78a886", secondary: "#6b6358", "surface-dim": "#dbd7cf", "on-surface": "#2e3230", tertiary: "#705c30", "tertiary-fixed-dim": "#dcc48e", "primary-fixed-dim": "#8ecf9e", "surface-container-highest": "#e4e0d8", "on-primary-fixed": "#002110", outline: "#74796e", "on-background": "#2e3230", error: "#b83230", "on-primary": "#ffffff", "on-tertiary-fixed": "#221a05", "on-tertiary-container": "#554020", background: "#faf6f0", "on-primary-fixed-variant": "#2a6038", "on-surface-variant": "#4a4e4a", "on-secondary": "#ffffff", "tertiary-fixed": "#f8e0a8", "on-primary-container": "#d8f0de", "inverse-primary": "#8ecf9e", "inverse-surface": "#2e3230", "surface-container": "#f0ece4", "inverse-on-surface": "#f5f0e8", "on-tertiary-fixed-variant": "#554020", "on-error": "#ffffff", "primary-fixed": "#c8e8d0", "outline-variant": "#c4c8bc", "secondary-fixed": "#f0e8db"}, borderRadius: {DEFAULT: "0.5rem", lg: "1rem", xl: "1.5rem", full: "9999px"}, spacing: {gutter: "1.5rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "gutter-mobile": "1rem", margin: "3rem", "space-sm": "0.5rem", "space-md": "1rem", "margin-mobile": "1.25rem", "margin-tablet": "2rem", "space-lg": "1.5rem"}, fontFamily: {"body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Playfair Display"], "headline-xl-mobile": ["Playfair Display"], "headline-xl": ["Playfair Display"], "headline-lg": ["Playfair Display"], "display-lg-mobile": ["Playfair Display"], "body-xl": ["Plus Jakarta Sans"], "headline-md": ["Playfair Display"], "label-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-lg": ["Playfair Display"], "body-md": ["Plus Jakarta Sans"], headline: ["Literata"], display: ["Literata"], body: ["Nunito Sans"], label: ["Nunito Sans"]}, fontSize: {"body-sm": ["12px", {lineHeight: "18px", fontWeight: "400"}], "headline-sm": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-xl-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-xl": ["36px", {lineHeight: "44px", letterSpacing: "-0.015em", fontWeight: "600"}], "headline-lg": ["30px", {lineHeight: "38px", fontWeight: "600"}], "display-lg-mobile": ["36px", {lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "700"}], "body-xl": ["18px", {lineHeight: "28px", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "label-md": ["12px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-lg": ["14px", {lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600"}], "label-sm": ["11px", {lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-md": ["14px", {lineHeight: "22px", fontWeight: "400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased" style="background-color: rgb(250, 249, 246);"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" style="background-color: rgba(250, 249, 246, 0.95); border-bottom: 1px solid rgb(235, 231, 223);"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-4"><a class="flex items-center gap-3" data-path="home" href="#"><img alt="BookLoop Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UqbYZqjrZCQL9Uy71FEfXaYOn_MOM4Spup8v_LWEldHQTfWTeJVmW2HTFgUNRbVnGm9M0leSRoFtGHgh3CcuTpMca0yt8MOhW54HE6Kz2AFDsJY3lpptXaIEvAqQ1AwuVLzWbV3mz4181JCqnRaawWyRc6187QDd-cYrjxHqC0xkCe4MGc-u_1RatBJcAUDe-XZ2RFs9_Y9Yv3qHEftbRjcj0pW6XpjZ3IAxzYbcGblg"/><span class="font-headline-md text-headline-md tracking-tight text-primary">BookLoop</span></a><span class="hidden xl:inline-block font-body-sm text-body-sm text-secondary pl-3">Marketplace for Pre-Loved Books</span></div><nav class="hidden md:flex items-center gap-2 lg:gap-3" data-active-classes="bg-primary-container text-on-primary font-bold rounded-lg"><a aria-current="page" class="px-3 py-2 transition-colors bg-primary-container text-on-primary font-bold rounded-lg" data-path="home" href="#">Home</a><a class="px-3 py-2 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore-books" href="#">Explore Books</a><a class="px-3 py-2 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How It Works</a></nav><div class="flex items-center gap-3 lg:gap-4"><a class="hidden sm:inline-flex px-3 py-2 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#">Login</a><a class="hidden sm:inline-flex px-3 py-2 font-label-lg text-label-lg text-secondary hover:text-on-surface transition-colors" data-path="sign-up" href="#">Sign Up</a><a class="inline-flex items-center px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all shadow-[0_4px_14px_rgba(27,67,50,0.2)]" data-path="sell-a-book" href="#">Sell a Book</a><div class="flex items-center"><a class="inline-block" data-path="user-profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9abwjMb2fT6FHVXbD3oIJ5cqEr3MESInDRNNvzhtYIVAVuqSnMTSD1uP2n2MHLVv139OYATgjBIduqV1wy5NKveTscql-zKbllVOSYqJlr46rKO-N6bC3nfz11OOkuaf_ux6ow90IVux4LFM_oHXiNufhEii3y4K8_uTqV3-YKWEfvMTfNIOcl-uY9nIHBJ53Jr2BoZ4G0hIHZCwiL1eEfDwuUHtZBEkdOxrP31qI"/></a></div><button aria-label="Open navigation menu" class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined">menu</span></button></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]" style="background-color: rgb(250, 249, 246);"><div class="flex flex-col w-full">
+<!-- 1. CINEMATIC FEATURED BOOK CAROUSEL HERO SECTION -->
+<div class="relative w-full overflow-hidden bg-surface-container-low" id="heroCarouselWrapper">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 sm:pt-6 pb-8 md:pb-12">
+<!-- Carousel Frame -->
+<div class="relative w-full min-h-[540px] sm:min-h-[500px] lg:h-[520px] rounded-3xl overflow-hidden shadow-2xl bg-stone-900" id="heroCarousel">
+<!-- Slide 1: Fantasy (The Hobbit) -->
+<div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10 pointer-events-auto" data-slide="0">
+<!-- Background Image Container with publisher grade cinematic gradient overlay -->
+<div class="absolute inset-0 w-full h-full">
+<img alt="Epic fantasy mountains and dragon silhouette" class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmMKLZpv2rjFB4KLfCSRVUlSgQSphn-fWhwpIXJ2pL9yVXSjhh3DcoM5yl0m5ZxfomiyM7C3DB3ATcnLROGx5gfv7QlJCTbVoD39xv8DyLsg-wv9blaB6GeD6_BlbVeg2THgnt326Pf-4jBHYBAQQ5aaGYTygIHzvX8apM2TEKVImQ90ooU7gJT1Fzdo6fZC2TYfxmqSqfHDl9ka7TJx99k9rUNdb-u1deAaLfaby9"/>
+<div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-stone-950/95 via-stone-950/80 sm:via-stone-950/70 to-stone-950/30 sm:to-transparent"></div>
+<div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+</div>
+<!-- Content Container -->
+<div class="relative z-10 w-full h-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+<!-- Left side Editorial Information -->
+<div class="w-full lg:max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left text-white space-y-4 sm:space-y-5">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/80 border border-emerald-400/30 text-emerald-200 shadow-md backdrop-blur-md">
+<span class="material-symbols-outlined text-[16px] text-amber-300">auto_stories</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Fantasy Classic · Collector's Copy</span>
+</div>
+<h1 class="font-display-lg text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+              The Hobbit <br/><span class="italic font-headline text-2xl sm:text-3xl text-amber-200/90 font-normal">(Illustrated Slipcase)</span>
+</h1>
+<p class="font-body-lg text-sm sm:text-base text-stone-200/90 leading-relaxed max-w-lg">
+              Bilbo Baggins's perilous journey to the Lonely Mountain in an heirloom illustrated edition.
+            </p>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-stone-100 font-label-md">
+<span class="text-amber-300 font-bold">$14.00</span>
+<span class="text-stone-300/80 text-xs line-through">$30.00</span>
+<span class="text-emerald-300 text-xs font-semibold pl-1">Save $16</span>
+</div>
+<div class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/30 backdrop-blur-md text-stone-300 text-xs">
+<span class="material-symbols-outlined text-[15px] text-emerald-400">verified</span>
+<span>Slipcase Protected · Fine</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-center lg:justify-start gap-4">
+<a class="px-6 sm:px-7 py-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg font-bold transition-all shadow-[0_8px_24px_rgba(0,0,0,0.4)] flex items-center gap-2 group" data-path="explore-books" href="#">
+<span>Explore Book</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="px-4 sm:px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-label-md backdrop-blur-md transition-all border border-white/20 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+<span class="hidden sm:inline">Wishlist</span>
+</a>
+</div>
+</div>
+<!-- Right side 3D Hardcover Book Showcase -->
+<div class="relative w-48 sm:w-56 lg:w-64 shrink-0 flex items-center justify-center py-4 lg:py-0">
+<div class="relative group cursor-pointer" style="perspective: 1200px;">
+<!-- Warm Cast Drop Shadow -->
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-48 sm:w-56 h-8 bg-black/60 blur-xl rounded-full transform -rotate-1"></div>
+<!-- 3D Book Object -->
+<div class="relative w-44 sm:w-52 lg:w-56 aspect-[2/3] rounded-r-lg rounded-l-sm bg-stone-900 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] transform -rotate-y-[14deg] rotate-[-2deg] hover:rotate-0 hover:rotate-y-0 transition-transform duration-500 ease-out border-t border-r border-b border-white/10">
+<img alt="The Hobbit illustrated edition pre-loved cover" class="w-full h-full object-cover rounded-r-lg rounded-l-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxXXMfxwCp_IH79tlrpd8tym7I7V0m_5X45k7cAom2NigUsvqEJ0VgNQ540yIkegXhdevX-d_mlafZOr7vADgXPv6MsTwg7RvtruCUEZ74yc9Iszcef_dLBsG9Nj9cQjQyBUbiYbvxx3My34atmI-VULc9rpGjSMb0QIyadMlxgON1Xh1e3JRv7TBrfMvumEEEEfhj2SLdr15aMx9VmtdC8u1uoA38EWz9GRgkgbTn"/>
+<!-- Spine shadow and highlight illusion -->
+<div class="absolute left-0 top-0 bottom-0 w-3.5 bg-gradient-to-r from-black/60 via-black/20 to-transparent rounded-l-sm pointer-events-none"></div>
+<div class="absolute left-3 top-0 bottom-0 w-1 bg-white/20 blur-[1px] pointer-events-none"></div>
+<!-- Collector Badge -->
+<span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 font-label-sm text-[10px] font-bold shadow-md uppercase tracking-wider">Collector</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 2: Mystery & Thriller (The Secret History) -->
+<div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 pointer-events-none" data-slide="1">
+<div class="absolute inset-0 w-full h-full">
+<img alt="Atmospheric dusk cobbled street with vintage streetlamp" class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCDiq1WHHC-jMjNVFQVMUm8Mtgv_x8BtZRaGEMV9qEJLfaWP7X6dQ8dmfpdRUMlD8kROek0zENKQflvgB05TQWiy9FiUAY7NmCg9IfJEdSucMhQYUVAO-kpqCnSh82px2SLq7j-Ou_3eRJi4dubXnuGHg50Fc2h5CcDVKL7DkqCUbDU9NRwuJT85jsKnHUTda7DJUiRyuss_moQjNRfuXdizswT4tYq7TNd1N_SXIg"/>
+<div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-stone-950/95 via-stone-950/85 sm:via-stone-950/75 to-stone-950/40 sm:to-transparent"></div>
+<div class="absolute inset-0 bg-emerald-950/30 mix-blend-multiply"></div>
+</div>
+<div class="relative z-10 w-full h-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+<div class="w-full lg:max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left text-white space-y-4 sm:space-y-5">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900/80 border border-stone-600/40 text-stone-200 shadow-md backdrop-blur-md">
+<span class="material-symbols-outlined text-[16px] text-emerald-400">psychology</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Editor's Pick · Dark Academia Thriller</span>
+</div>
+<h1 class="font-display-lg text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+              The Secret History <br/><span class="italic font-headline text-2xl sm:text-3xl text-stone-300 font-normal">By Donna Tartt</span>
+</h1>
+<p class="font-body-lg text-sm sm:text-base text-stone-300 leading-relaxed max-w-lg">
+              Under the influence of an eccentric classics professor, an elite group of students discover a dangerous new way of thinking.
+            </p>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-stone-100 font-label-md">
+<span class="text-emerald-300 font-bold">$9.75</span>
+<span class="text-stone-300/80 text-xs line-through">$18.00</span>
+<span class="text-emerald-300 text-xs font-semibold pl-1">Save 46%</span>
+</div>
+<div class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/30 backdrop-blur-md text-stone-300 text-xs">
+<span class="material-symbols-outlined text-[15px] text-amber-300">verified</span>
+<span>Annotated Copy · Very Good</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-center lg:justify-start gap-4">
+<a class="px-6 sm:px-7 py-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg font-bold transition-all shadow-[0_8px_24px_rgba(0,0,0,0.4)] flex items-center gap-2 group" data-path="explore-books" href="#">
+<span>Explore Book</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="px-4 sm:px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-label-md backdrop-blur-md transition-all border border-white/20 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+<span class="hidden sm:inline">Wishlist</span>
+</a>
+</div>
+</div>
+<!-- Right side 3D Hardcover Book Showcase -->
+<div class="relative w-48 sm:w-56 lg:w-64 shrink-0 flex items-center justify-center py-4 lg:py-0">
+<div class="relative group cursor-pointer" style="perspective: 1200px;">
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-48 sm:w-56 h-8 bg-black/60 blur-xl rounded-full transform -rotate-1"></div>
+<div class="relative w-44 sm:w-52 lg:w-56 aspect-[2/3] rounded-r-lg rounded-l-sm bg-stone-900 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] transform -rotate-y-[14deg] rotate-[-2deg] hover:rotate-0 hover:rotate-y-0 transition-transform duration-500 ease-out border-t border-r border-b border-white/10">
+<img alt="Donna Tartt The Secret History pre-loved photographed book cover" class="w-full h-full object-cover rounded-r-lg rounded-l-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUgVCzxfeMY-OgXbW52UFiRgRSihEENr8TUW5b30sx635wuNDbLFYZ_1QTJLTMXsH4vdiEoaZlzmtHJO_omxwSHnzaYQJtTDpcCg4dOC-UJ9zOu2M9bOzqKZNLh2EOQ9hE-oE6LrqOQFae1AO316GtMzpCa1MP09AYEhhzv2ohd9to4As18YBVAmFreOBpoOHEkUJ5AHR_S_018IcfkDohNuOuUv4GE_OVDhqoqD0"/>
+<div class="absolute left-0 top-0 bottom-0 w-3.5 bg-gradient-to-r from-black/60 via-black/20 to-transparent rounded-l-sm pointer-events-none"></div>
+<div class="absolute left-3 top-0 bottom-0 w-1 bg-white/20 blur-[1px] pointer-events-none"></div>
+<span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-label-sm text-[10px] font-bold shadow-md uppercase tracking-wider">Like New</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 3: Romance & Literary Drama (Pachinko) -->
+<div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 pointer-events-none" data-slide="2">
+<div class="absolute inset-0 w-full h-full">
+<img alt="Sun-drenched romantic floral rose garden" class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6_1M3UJbdSzF1vApD648oVzjsRxqCpeFkeYyTilOLoRHXRdMLvSiUWPW9LrxP_Y5tP2vw6xPcVtCtc5AyECQSoZdo-LVfPNRxMHuZHpB6Y6kF34kW2e_pEjSZqeoHQllCGfE-WYoScNPuArPH6uRW-R80lmsubuA6ceTnYxLmS2Evlkx7wGyVP1WnDKtcM_L_v2Klnjfu9Du21vr5PzEeRETdEzTL0WjgaNlOAsEu"/>
+<div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-stone-950/95 via-stone-950/80 sm:via-stone-950/70 to-stone-950/30 sm:to-transparent"></div>
+<div class="absolute inset-0 bg-amber-950/20 mix-blend-multiply"></div>
+</div>
+<div class="relative z-10 w-full h-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+<div class="w-full lg:max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left text-white space-y-4 sm:space-y-5">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-950/80 border border-rose-400/30 text-rose-200 shadow-md backdrop-blur-md">
+<span class="material-symbols-outlined text-[16px] text-rose-300">favorite</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">New York Times Bestseller</span>
+</div>
+<h1 class="font-display-lg text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+              Pachinko <br/><span class="italic font-headline text-2xl sm:text-3xl text-rose-200 font-normal">By Min Jin Lee</span>
+</h1>
+<p class="font-body-lg text-sm sm:text-base text-stone-200 leading-relaxed max-w-lg">
+              An unforgettable epic of love, resilience, and identity across four generations of a Korean family.
+            </p>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-stone-100 font-label-md">
+<span class="text-rose-200 font-bold">$10.50</span>
+<span class="text-stone-300/80 text-xs line-through">$18.00</span>
+<span class="text-emerald-300 text-xs font-semibold pl-1">Save $7.50</span>
+</div>
+<div class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/30 backdrop-blur-md text-stone-300 text-xs">
+<span class="material-symbols-outlined text-[15px] text-rose-300">workspace_premium</span>
+<span>National Book Award Finalist</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-center lg:justify-start gap-4">
+<a class="px-6 sm:px-7 py-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg font-bold transition-all shadow-[0_8px_24px_rgba(0,0,0,0.4)] flex items-center gap-2 group" data-path="explore-books" href="#">
+<span>Explore Book</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="px-4 sm:px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-label-md backdrop-blur-md transition-all border border-white/20 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+<span class="hidden sm:inline">Wishlist</span>
+</a>
+</div>
+</div>
+<!-- Right side 3D Hardcover Book Showcase -->
+<div class="relative w-48 sm:w-56 lg:w-64 shrink-0 flex items-center justify-center py-4 lg:py-0">
+<div class="relative group cursor-pointer" style="perspective: 1200px;">
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-48 sm:w-56 h-8 bg-black/60 blur-xl rounded-full transform -rotate-1"></div>
+<div class="relative w-44 sm:w-52 lg:w-56 aspect-[2/3] rounded-r-lg rounded-l-sm bg-stone-900 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] transform -rotate-y-[14deg] rotate-[-2deg] hover:rotate-0 hover:rotate-y-0 transition-transform duration-500 ease-out border-t border-r border-b border-white/10">
+<img alt="Pachinko catalog edition pre-loved cover" class="w-full h-full object-cover rounded-r-lg rounded-l-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ7mrZiZfrG6Tn1KxuLcpoAK34llK1wQlovQTAvAbG7LroyNa1EMneJiRHxfK5b_-Ejcs4gBCxGQLKrRb7Rp-g_2txciHHTx7A8ZyjEurzISM_QnibU-b22DY12chOFa1IgTYBE8TUgfKXaqCVzaNkka-hhq1kPLpR5OiSgjD-vgWWjLpT2HzXybhA0n6_OWyI4pXBNYkEHlQus7rYZUo5EgK6DQn3JxJ0WXNRIcPS"/>
+<div class="absolute left-0 top-0 bottom-0 w-3.5 bg-gradient-to-r from-black/60 via-black/20 to-transparent rounded-l-sm pointer-events-none"></div>
+<div class="absolute left-3 top-0 bottom-0 w-1 bg-white/20 blur-[1px] pointer-events-none"></div>
+<span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-rose-400 text-stone-950 font-label-sm text-[10px] font-bold shadow-md uppercase tracking-wider">Bestseller</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 4: Literary Fiction (Circe) -->
+<div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 pointer-events-none" data-slide="3">
+<div class="absolute inset-0 w-full h-full">
+<img alt="Cozy dark academia private library interior with mahogany shelves" class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApvro4kxtPz7kA4434Fh17kZQ9BA7Ch0QnAf9a9_42IXaSL0SfZOpUA9hWPjdo45r3dVluQMwSAX48DFEAQqaDlOpulmi0CE1PWkcBhu-3gzu0GwoqbD4szHKifa4Y5U6uAK-nN6LyNbgIneQGYxkX9iuTDgAuYRf_U2rtM4bHh7oHvu1yNuBgKAhVlmkiDUNxTWa88R7ceHuNJgiiviAuYtxFkK3AEVP5RKdc9pem"/>
+<div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-stone-950/95 via-stone-950/85 sm:via-stone-950/75 to-stone-950/40 sm:to-transparent"></div>
+<div class="absolute inset-0 bg-amber-950/30 mix-blend-multiply"></div>
+</div>
+<div class="relative z-10 w-full h-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+<div class="w-full lg:max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left text-white space-y-4 sm:space-y-5">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/80 border border-amber-500/30 text-amber-200 shadow-md backdrop-blur-md">
+<span class="material-symbols-outlined text-[16px] text-amber-400">hotel_class</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Curator's Selection · #1 Bestseller</span>
+</div>
+<h1 class="font-display-lg text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+              Circe <br/><span class="italic font-headline text-2xl sm:text-3xl text-amber-200 font-normal">By Madeline Miller</span>
+</h1>
+<p class="font-body-lg text-sm sm:text-base text-stone-200 leading-relaxed max-w-lg">
+              In the house of Helios, god of the sun, an unusual child is born with the power to challenge gods.
+            </p>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-stone-100 font-label-md">
+<span class="text-amber-300 font-bold">$9.00</span>
+<span class="text-stone-300/80 text-xs line-through">$16.00</span>
+<span class="text-emerald-300 text-xs font-semibold pl-1">Save $7</span>
+</div>
+<div class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/30 backdrop-blur-md text-stone-300 text-xs">
+<span class="material-symbols-outlined text-[15px] text-amber-300">bookmark</span>
+<span>Illustrated Bronze Edition</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-center lg:justify-start gap-4">
+<a class="px-6 sm:px-7 py-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg font-bold transition-all shadow-[0_8px_24px_rgba(0,0,0,0.4)] flex items-center gap-2 group" data-path="explore-books" href="#">
+<span>Explore Book</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="px-4 sm:px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-label-md backdrop-blur-md transition-all border border-white/20 flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+<span class="hidden sm:inline">Wishlist</span>
+</a>
+</div>
+</div>
+<!-- Right side 3D Hardcover Book Showcase -->
+<div class="relative w-48 sm:w-56 lg:w-64 shrink-0 flex items-center justify-center py-4 lg:py-0">
+<div class="relative group cursor-pointer" style="perspective: 1200px;">
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-48 sm:w-56 h-8 bg-black/60 blur-xl rounded-full transform -rotate-1"></div>
+<div class="relative w-44 sm:w-52 lg:w-56 aspect-[2/3] rounded-r-lg rounded-l-sm bg-stone-900 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] transform -rotate-y-[14deg] rotate-[-2deg] hover:rotate-0 hover:rotate-y-0 transition-transform duration-500 ease-out border-t border-r border-b border-white/10">
+<img alt="Circe catalog illustrated cover" class="w-full h-full object-cover rounded-r-lg rounded-l-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9BPpKTGbuPetjwnmmaED_VDeZEfiSWIiHfg0MDVT9eCm2itofs_nhNAyzOocFDn09E1F0yAIdsa3_SGzCHmADiAS-nq566-TFxX6Y_wGKpns8EtZkyJJrriVJEGnamqLx1V4rZiPx7wM_NjrWK0IcETp09DVRcbirpOy2D_M4tUs0fkI6LfVmBLut1WlKz1jiZI5kKVVnKgZ-39XyWzg2kDP145vaH7g1aspiD29c"/>
+<div class="absolute left-0 top-0 bottom-0 w-3.5 bg-gradient-to-r from-black/60 via-black/20 to-transparent rounded-l-sm pointer-events-none"></div>
+<div class="absolute left-3 top-0 bottom-0 w-1 bg-white/20 blur-[1px] pointer-events-none"></div>
+<span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 font-label-sm text-[10px] font-bold shadow-md uppercase tracking-wider">Top Pick</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Arrow Controls -->
+<button aria-label="Previous Slide" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-black/75 text-white/90 hover:text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition-all shadow-lg focus:outline-none" id="carouselPrevBtn" type="button">
+<span class="material-symbols-outlined text-[24px]">chevron_left</span>
+</button>
+<button aria-label="Next Slide" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/40 hover:bg-black/75 text-white/90 hover:text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition-all shadow-lg focus:outline-none" id="carouselNextBtn" type="button">
+<span class="material-symbols-outlined text-[24px]">chevron_right</span>
+</button>
+<!-- Pagination Indicators & Progress state -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10" id="carouselDots">
+<button aria-label="Go to slide 1" class="carousel-dot h-2 rounded-full transition-all duration-300 w-8 bg-white" data-index="0" type="button"></button>
+<button aria-label="Go to slide 2" class="carousel-dot h-2 rounded-full transition-all duration-300 w-2.5 bg-white/40 hover:bg-white/70" data-index="1" type="button"></button>
+<button aria-label="Go to slide 3" class="carousel-dot h-2 rounded-full transition-all duration-300 w-2.5 bg-white/40 hover:bg-white/70" data-index="2" type="button"></button>
+<button aria-label="Go to slide 4" class="carousel-dot h-2 rounded-full transition-all duration-300 w-2.5 bg-white/40 hover:bg-white/70" data-index="3" type="button"></button>
+</div>
+</div>
+<!-- Quick Search Pill Bar under Carousel -->
+<div class="mt-4 p-2 sm:p-2.5 rounded-2xl bg-surface-container-lowest shadow-[0_4px_20px_rgba(27,67,50,0.06)] border border-stone-200/60 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-low rounded-xl flex-1">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" placeholder="Search by title, author, ISBN, or genre across all catalog books..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative inline-block">
+<select class="appearance-none bg-surface-container px-3.5 py-2.5 pr-8 rounded-xl font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer">
+<option value="all">All Modes</option>
+<option value="buy">Direct Buy</option>
+<option value="exchange">Book Swap</option>
+<option value="vintage">Collector's Copy</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-outline text-[18px]">expand_more</span>
+</div>
+<button class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all shadow-sm flex items-center justify-center gap-1.5 shrink-0" type="button">
+<span>Search</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. STATS & VALUE TICKER -->
+<section class="w-full bg-surface-container-low py-6 shadow-[inset_0_1px_4px_rgba(0,0,0,0.02)]" style="background-color: rgb(245, 243, 239); border-top: 1px solid rgb(235, 231, 223); border-bottom: 1px solid rgb(235, 231, 223);">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 items-center text-center divide-y md:divide-y-0">
+<div class="flex flex-col items-center gap-1 py-2">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[20px] text-secondary">auto_stories</span>
+<span class="font-headline-md text-headline-md font-bold">45,000+</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Books Listed Live</span>
+</div>
+<div class="flex flex-col items-center gap-1 py-2">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[20px] text-secondary">shield_with_heart</span>
+<span class="font-headline-md text-headline-md font-bold">100%</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Buyer Protection Guarantee</span>
+</div>
+<div class="flex flex-col items-center gap-1 py-2">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[20px] text-secondary">payments</span>
+<span class="font-headline-md text-headline-md font-bold">$8.40</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Avg. Savings per Copy</span>
+</div>
+<div class="flex flex-col items-center gap-1 py-2">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[20px] text-secondary">eco</span>
+<span class="font-headline-md text-headline-md font-bold">Zero Plastic</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Recycled Packaging Policy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. POPULAR CATEGORIES -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 w-full">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Curated Archives</span>
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary mt-1">Browse by Literary World</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">
+          Find your next captivating read across reader-curated collections, sourced from personal libraries nationwide.
+        </p>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-secondary transition-colors self-start md:self-auto" href="#">
+<span class="">View all 34 genres</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- Category 1 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">book_4</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">12.4k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Fiction &amp; Classics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Contemporary literary titles, beloved modern novels, and historical epics.</p>
+</div>
+</a>
+<!-- Category 2 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">auto_stories</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">9.1k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Fantasy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Epic worldbuilding, high magic, folk mythology, and dark academia sagas.</p>
+</div>
+</a>
+<!-- Category 3 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">rocket_launch</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">7.8k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Science Fiction</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Speculative futures, cosmic space operas, cyberpunk, and dystopias.</p>
+</div>
+</a>
+<!-- Category 4 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">search_insights</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">8.3k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Mystery &amp; Thriller</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Nail-biting suspense, cold case whodunits, and psychological twists.</p>
+</div>
+</a>
+<!-- Category 5 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">10.2k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Romance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Slow-burn love stories, witty romantic comedies, and period period pieces.</p>
+</div>
+</a>
+<!-- Category 6 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">draw</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">4.5k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Graphic Novels</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Visual memoirs, indie graphic novels, and imported Japanese manga sets.</p>
+</div>
+</a>
+<!-- Category 7 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">6.7k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">Academic &amp; Thought</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Philosophy, behavioral science, art history, and university textbooks.</p>
+</div>
+</a>
+<!-- Category 8 -->
+<a class="group p-6 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-[0_4px_16px_-2px_rgba(27,67,50,0.05)] hover:shadow-[0_12px_28px_-4px_rgba(27,67,50,0.12)] flex flex-col justify-between h-56" href="#">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">history_edu</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">5.9k books</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-primary-container transition-colors">History &amp; Memoir</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">Primary archival accounts, literary biographies, and intimate memoirs.</p>
+</div>
+</a>
+</div>
+</section>
+<!-- 4. FEATURED BOOKS (Curated Selections) -->
+<section class="w-full bg-surface-container-low py-20" style="background-color: rgb(250, 249, 246);">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<!-- Section Header with Filter Tabs -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div>
+<div class="inline-flex items-center gap-1.5 text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="">Curator's Shelf</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary">Staff Picks &amp; Community Gems</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Inspected copies with detailed annotations and guaranteed edition conditions.</p>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+<button class="px-4 py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md shrink-0 shadow-sm" type="button">All Curations</button>
+<button class="px-4 py-2 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md shrink-0" type="button">Under $10</button>
+<button class="px-4 py-2 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md shrink-0" type="button">Rare &amp; Vintage</button>
+<button class="px-4 py-2 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md shrink-0" type="button">Direct Exchange</button>
+</div>
+</div>
+<!-- 4 Curated Book Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Book 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_8px_24px_-4px_rgba(27,67,50,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(27,67,50,0.12)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative h-64 rounded-xl overflow-hidden bg-primary mb-3">
+<img class="w-full h-full object-cover" data-alt="Editorial book cover photography of Donna Tartt's The Secret History in deep forest green and gold typography, clean book spine, soft studio daylight lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB09EbpUMobgPm7hwtqlP_pGf6WxOO3RfZpQk5VekidBnhPH3-3oMKsvQXPExqJeXjKyC9x80UrlOErLGEtODxjWbwfk83hBsm9yFsP-Bj91ZkVHQYJPymQSb2nLiMbtaEL-2mWHhsJQZC68i4_s8hR9AhcOqbFcEYHpRZE2gNlbq-fNB6SJ7wDDmBCyqv_4MPlH6Yzo_jEUkZMUEI5INQmXFsTgt4VBbFtkwe40-Mf"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm">Like New</span>
+<button class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/90 text-primary hover:text-tertiary flex items-center justify-center transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+</div>
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-headline-sm text-headline-sm text-primary">$11.50</span>
+<span class="font-body-sm text-body-sm text-outline line-through">$26.00</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary line-clamp-1">The Secret History</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Donna Tartt</p>
+<div class="mt-3 py-2 px-2.5 rounded-lg bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">account_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Eleanor C. • Verified Reader</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all text-center" type="button">View Details</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-primary hover:bg-secondary-fixed transition-colors flex items-center justify-center" title="Request Quick Swap" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</button>
+</div>
+</div>
+<!-- Book 2 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_8px_24px_-4px_rgba(27,67,50,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(27,67,50,0.12)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative h-64 rounded-xl overflow-hidden bg-surface-variant mb-3">
+<img class="w-full h-full object-cover" data-alt="Kazuo Ishiguro's Klara and the Sun book edition cover with minimalist warm amber yellow sun motif and clean elegant typography, natural paper grain on cream background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6anUvYKZF6ybGv_k6T5fs6xP8IILvWkr9oxJOiZSj1sV5LRPzRwQ-IgquE1FZ6obZtpjSsXnwsxitqGPfZbBD8ai-fJ-XF0LBOQ_G0ZeLez0URVntMxC-MLG87zmziCST7WmWsRCjEmZomx_yLH-vBEaSsdvefmW2iY9sxh2GATnvAPMU4V38Qkw5AKLHjgWAhdm9lKz2yeSHnkY3ubftxBiZOY6TlIcRUhUfVmG8"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm">Very Good</span>
+<button class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/90 text-primary hover:text-tertiary flex items-center justify-center transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+</div>
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-headline-sm text-headline-sm text-primary">$8.25</span>
+<span class="font-body-sm text-body-sm text-outline line-through">$22.00</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary line-clamp-1">Klara and the Sun</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kazuo Ishiguro</p>
+<div class="mt-3 py-2 px-2.5 rounded-lg bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">military_tech</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Marcus T. • 48 Trades</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all text-center" type="button">View Details</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-primary hover:bg-secondary-fixed transition-colors flex items-center justify-center" title="Request Quick Swap" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</button>
+</div>
+</div>
+<!-- Book 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_8px_24px_-4px_rgba(27,67,50,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(27,67,50,0.12)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative h-64 rounded-xl overflow-hidden bg-tertiary-container mb-3">
+<img class="w-full h-full object-cover" data-alt="Dune Deluxe Collector Edition with embossed warm terracotta sand dune patterns and foil gilded serif lettering, vintage book aesthetic on dark leather background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxXXMfxwCp_IH79tlrpd8tym7I7V0m_5X45k7cAom2NigUsvqEJ0VgNQ540yIkegXhdevX-d_mlafZOr7vADgXPv6MsTwg7RvtruCUEZ74yc9Iszcef_dLBsG9Nj9cQjQyBUbiYbvxx3My34atmI-VULc9rpGjSMb0QIyadMlxgON1Xh1e3JRv7TBrfMvumEEEEfhj2SLdr15aMx9VmtdC8u1uoA38EWz9GRgkgbTn"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold shadow-sm">Collector's Copy</span>
+<button class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/90 text-primary hover:text-tertiary flex items-center justify-center transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+</div>
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-headline-sm text-headline-sm text-primary">$18.00</span>
+<span class="font-body-sm text-body-sm text-outline line-through">$40.00</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary line-clamp-1">Dune (Deluxe Edition)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Frank Herbert</p>
+<div class="mt-3 py-2 px-2.5 rounded-lg bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">storefront</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Antiquity Books Inc.</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all text-center" type="button">View Details</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-primary hover:bg-secondary-fixed transition-colors flex items-center justify-center" title="Request Quick Swap" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</button>
+</div>
+</div>
+<!-- Book 4 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_8px_24px_-4px_rgba(27,67,50,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(27,67,50,0.12)] transition-all flex flex-col justify-between">
+<div>
+<div class="relative h-64 rounded-xl overflow-hidden bg-surface-dim mb-3">
+<img class="w-full h-full object-cover" data-alt="Editorial book cover of A Swim in a Pond in the Rain by George Saunders, literary soft blue and muted cream geometric jacket art, crisp matte paper textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ9hsi65-asAk4fs7WAdu5Hv08wrGXZVh0kM1tJSjr0p1pcwIKwlE5YXWoM8Ktpt41FRiMmFTeSc-H_04p0pa30FUHJ3GoxUn2jPea8sZtrD8uYIQt1v2FGxm_nJtfYhBDk6I9ue5ifn7PvWnfe5F7O_MYWHJbppxWZl7PrzUTF7wfBGYv7mXS-wCRGfXxHboj0doCkE1E6TT0U6Nwf1elan4FpO2CfMKqwfcHhbnC"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold shadow-sm">Gently Read</span>
+<button class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/90 text-primary hover:text-tertiary flex items-center justify-center transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+</div>
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-headline-sm text-headline-sm text-primary">$9.75</span>
+<span class="font-body-sm text-body-sm text-outline line-through">$19.00</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary line-clamp-1">A Swim in a Pond in the Rain</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">George Saunders</p>
+<div class="mt-3 py-2 px-2.5 rounded-lg bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">account_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Clara D. • 12 Reviews</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all text-center" type="button">View Details</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-primary hover:bg-secondary-fixed transition-colors flex items-center justify-center" title="Request Quick Swap" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. RECENTLY ADDED BOOKS -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 w-full">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<div class="inline-flex items-center gap-1.5 text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="">Live Marketplace Drop</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary">Fresh on the Shelves</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">New pre-loved copies listed by members in the last few hours.</p>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" href="#">
+<span class="">See all live listings</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- 4-Column Recent Listings -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- Recent 1: Pachinko -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(27,67,50,0.04)] hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary mb-3">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="">12m ago</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">Like New</span>
+</div>
+<div class="flex gap-3">
+<div class="w-16 h-22 rounded-lg bg-surface-container-high shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Pachinko book cover by Min Jin Lee showing delicate patterned traditional floral motifs and clean typography on cream canvas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ7mrZiZfrG6Tn1KxuLcpoAK34llK1wQlovQTAvAbG7LroyNa1EMneJiRHxfK5b_-Ejcs4gBCxGQLKrRb7Rp-g_2txciHHTx7A8ZyjEurzISM_QnibU-b22DY12chOFa1IgTYBE8TUgfKXaqCVzaNkka-hhq1kPLpR5OiSgjD-vgWWjLpT2HzXybhA0n6_OWyI4pXBNYkEHlQus7rYZUo5EgK6DQn3JxJ0WXNRIcPS"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-primary truncate">Pachinko</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Min Jin Lee</p>
+<p class="font-headline-sm text-headline-sm text-primary mt-2">$7.50</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-all" type="button">Buy Now</button>
+<button class="px-3 py-2 rounded-lg bg-surface-container text-primary font-label-sm text-label-sm hover:bg-secondary-fixed transition-colors" type="button">Swap</button>
+</div>
+</div>
+<!-- Recent 2: The Overstory -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(27,67,50,0.04)] hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary mb-3">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="">45m ago</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">Very Good</span>
+</div>
+<div class="flex gap-3">
+<div class="w-16 h-22 rounded-lg bg-surface-container-high shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="The Overstory by Richard Powers book cover displaying tree ring cross-sections with elegant green and cream forest botanical aesthetics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSfLVn0QPDNe_8Dh8Q_48hmVSlle4La__svYfLre2VxOHP-irxTu_1hPoJTZTAoPRMx9NaWcF4yDZXgea3LLzT3HqNzgUIi3joENWGduVMmYMQFgvP9mNYkv0AcLwEH1KPM11qizGiYkccOsLL3H72J4C3Z_juo__ntXEgoVnUFsze6gL496mrgdoHc_C_Na_HaV0HWvs-3yahyPk66hbiMJ7h4zJtNUYsLQFa2LKm"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-primary truncate">The Overstory</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Richard Powers</p>
+<p class="font-headline-sm text-headline-sm text-primary mt-2">$10.00</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-all" type="button">Buy Now</button>
+<button class="px-3 py-2 rounded-lg bg-surface-container text-primary font-label-sm text-label-sm hover:bg-secondary-fixed transition-colors" type="button">Swap</button>
+</div>
+</div>
+<!-- Recent 3: Circe -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(27,67,50,0.04)] hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary mb-3">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="">1h ago</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">Like New</span>
+</div>
+<div class="flex gap-3">
+<div class="w-16 h-22 rounded-lg bg-surface-container-high shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Circe by Madeline Miller hardcover book cover showing gilded bronze snake and mythological motifs against a deep charcoal background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9BPpKTGbuPetjwnmmaED_VDeZEfiSWIiHfg0MDVT9eCm2itofs_nhNAyzOocFDn09E1F0yAIdsa3_SGzCHmADiAS-nq566-TFxX6Y_wGKpns8EtZkyJJrriVJEGnamqLx1V4rZiPx7wM_NjrWK0IcETp09DVRcbirpOy2D_M4tUs0fkI6LfVmBLut1WlKz1jiZI5kKVVnKgZ-39XyWzg2kDP145vaH7g1aspiD29c"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-primary truncate">Circe</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Madeline Miller</p>
+<p class="font-headline-sm text-headline-sm text-primary mt-2">$8.50</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-all" type="button">Buy Now</button>
+<button class="px-3 py-2 rounded-lg bg-surface-container text-primary font-label-sm text-label-sm hover:bg-secondary-fixed transition-colors" type="button">Swap</button>
+</div>
+</div>
+<!-- Recent 4: Thinking, Fast and Slow -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(27,67,50,0.04)] hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary mb-3">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="">2h ago</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface">Good</span>
+</div>
+<div class="flex gap-3">
+<div class="w-16 h-22 rounded-lg bg-surface-container-high shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Thinking Fast and Slow by Daniel Kahneman iconic white paperback book cover with solitary graphite pencil artwork and bold red accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9pXg0TDcxw-OY7VdfY4-hoJNE67fM-QXdIR_pd3J7ZEf8HtbvTgajpr0rfdLRfe4M4FYCcLhalGPWU3-TcNSODMMKnTvIM-rJ0JYAJS01G5e6jRe8Fdo2xyqPVWcd_YgkKmhBP0_aOmf-psbVihbPYvkvrYW-_zotTXJl-fSDtI7-n2DnTZj55vHJARJ8Oc7Zix0MZowXiyL_6iTtdpGHBtBTChCQ7sm6pUm7bHEd"/>
+</div>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-primary truncate">Thinking, Fast and Slow</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Daniel Kahneman</p>
+<p class="font-headline-sm text-headline-sm text-primary mt-2">$9.00</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:bg-primary transition-all" type="button">Buy Now</button>
+<button class="px-3 py-2 rounded-lg bg-surface-container text-primary font-label-sm text-label-sm hover:bg-secondary-fixed transition-colors" type="button">Swap</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. HOW BOOKLOOP WORKS -->
+<section class="w-full bg-surface-container-low relative overflow-hidden pt-16 pb-12" style="background-color: rgb(250, 249, 246);">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">The Circular Journey</span>
+<h2 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary mt-1">Circular Reading Made Effortless</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+          A sustainable literary ecosystem designed for readers who cherish physical pages, community dialogue, and zero waste.
+        </p>
+</div>
+<!-- 3-Step Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Step 1 -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-[0_8px_28px_-4px_rgba(27,67,50,0.06)] flex flex-col justify-between h-full">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-display-lg text-display-lg text-secondary-fixed-dim/60 font-bold">01</span>
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">explore</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Discover Books</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Explore thousands of verified pre-loved titles with honest condition ratings and reader notes.
+    </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-[0_8px_28px_-4px_rgba(27,67,50,0.06)] flex flex-col justify-between h-full">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-display-lg text-display-lg text-secondary-fixed-dim/60 font-bold">02</span>
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">forum</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Connect with Readers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Chat directly with fellow bookworms to ask questions, trade copies, or match wishlists.
+    </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-[0_8px_28px_-4px_rgba(27,67,50,0.06)] flex flex-col justify-between h-full">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-display-lg text-display-lg text-secondary-fixed-dim/60 font-bold">03</span>
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Buy, Sell or Exchange</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Checkout securely with automated prepaid labels, escrow protection, or indie cafe swaps.
+    </p>
+</div>
+</div></div>
+<!-- Bottom Interactive Seller Banner -->
+<div class="mt-10 p-6 md:p-8 rounded-3xl bg-primary text-on-primary shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex flex-col gap-1.5 max-w-xl text-center md:text-left">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed">Ready to clear your shelves?</span>
+<h4 class="font-headline-lg text-headline-lg font-bold text-on-primary">List a book in under 90 seconds.</h4>
+<p class="font-body-md text-body-md text-on-primary-container">
+      Scan the ISBN barcode with your phone, confirm the condition, and list at your price.
+    </p>
+</div>
+<div class="flex items-center shrink-0">
+<a class="px-6 py-3.5 rounded-xl bg-secondary-container text-on-secondary-container font-label-lg text-label-lg hover:bg-secondary-fixed transition-all font-bold shadow-md" href="#">
+      Start Selling Today
+    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. COMMUNITY TESTIMONIAL / EDITORIAL SPOTLIGHT -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 w-full py-12">
+<div class="p-6 md:p-10 rounded-3xl bg-surface-container shadow-[0_12px_40px_-6px_rgba(27,67,50,0.06)] relative overflow-hidden" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 229, 228); box-shadow: rgba(46, 50, 48, 0.06) 0px 12px 36px -6px;">
+<!-- Quote watermark icon -->
+<div class="absolute -right-6 -bottom-8 pointer-events-none text-surface-container-high/40 select-none">
+<span class="material-symbols-outlined text-[180px]">format_quote</span>
+</div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+<!-- Photo Spotlight -->
+<div class="lg:col-span-4 flex items-center justify-center lg:justify-start">
+<div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shadow-md bg-surface-container-highest shrink-0">
+<img class="w-full h-full object-cover" data-alt="Warm portrait of Elena Vance reading an annotated paper edition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDknQnusRcNQcxH5Q6sSDDBYz5yWs4MFMeAwwCnH1LUuq5FUtiLVGpt_HpuwO0jogwFW5vf7e-g77_WKdNcr_JLVqk0wjUXioGftOqUKFrOf-OurXVoNqf6wpP2pIFHnckAxcd572m9NHU4FsvTy-3P2vLY3_YHECv8H-jZ9qi7VikfbKFtzYgHKJgm0qONxTBoPy6mQZwv7SoZLGooJRoDaQQsd92AO28On1REN4qZ"/>
+<div class="absolute bottom-2 left-2 right-2 py-1 px-2.5 rounded-lg bg-surface/90 backdrop-blur text-center font-label-sm text-label-sm text-primary">
+          Reader of the Month
+        </div>
+</div>
+</div>
+<!-- Quote Content -->
+<div class="lg:col-span-8 flex flex-col gap-3.5">
+<div class="flex items-center gap-1 text-tertiary-container">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<blockquote class="font-headline-lg text-headline-md md:text-headline-lg text-primary italic leading-relaxed">
+        “Finding a second-hand edition with a handwritten note tucked inside gave me goosebumps. BookLoop isn't just a bookstore—it's a living archive of people who truly love reading.”
+      </blockquote>
+<div class="pt-1">
+<p class="font-headline-sm text-headline-sm text-primary">Elena Vance</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Active Member since 2023 · Portland, OR</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Carousel Implementation
+  (function initCarousel() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.getElementById('carouselPrevBtn');
+    const nextBtn = document.getElementById('carouselNextBtn');
+    const wrapper = document.getElementById('heroCarousel');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let timer = null;
+
+    function goToSlide(index) {
+      if (index === currentIndex) return;
+      // Hide current slide
+      slides[currentIndex].classList.remove('opacity-100', 'z-10', 'pointer-events-auto');
+      slides[currentIndex].classList.add('opacity-0', 'z-0', 'pointer-events-none');
+      // Update dot
+      dots[currentIndex].classList.remove('w-8', 'bg-white');
+      dots[currentIndex].classList.add('w-2.5', 'bg-white/40');
+
+      // Show target slide
+      currentIndex = (index + totalSlides) % totalSlides;
+      slides[currentIndex].classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+      slides[currentIndex].classList.add('opacity-100', 'z-10', 'pointer-events-auto');
+
+      // Update target dot
+      dots[currentIndex].classList.remove('w-2.5', 'bg-white/40');
+      dots[currentIndex].classList.add('w-8', 'bg-white');
+    }
+
+    function nextSlide() {
+      goToSlide((currentIndex + 1) % totalSlides);
+    }
+
+    function prevSlide() {
+      goToSlide((currentIndex - 1 + totalSlides) % totalSlides);
+    }
+
+    function startTimer() {
+      stopTimer();
+      timer = setInterval(nextSlide, 5000);
+    }
+
+    function stopTimer() {
+      if (timer) clearInterval(timer);
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startTimer(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); startTimer(); });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        const idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
+        goToSlide(idx);
+        startTimer();
+      });
+    });
+
+    if (wrapper) {
+      wrapper.addEventListener('mouseenter', stopTimer);
+      wrapper.addEventListener('mouseleave', startTimer);
+      wrapper.addEventListener('touchstart', stopTimer, { passive: true });
+      wrapper.addEventListener('touchend', startTimer, { passive: true });
+    }
+
+    startTimer();
+  })();
+
+  // Simple micro-interactions for favorite toggling
+  document.querySelectorAll('button[type="button"]').forEach(button => {
+    if (button.querySelector('.material-symbols-outlined')?.textContent.trim() === 'favorite_border') {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const icon = button.querySelector('.material-symbols-outlined');
+        if (icon.textContent.trim() === 'favorite_border') {
+          icon.textContent = 'favorite';
+          icon.classList.add('text-error');
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          icon.textContent = 'favorite_border';
+          icon.classList.remove('text-error');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    }
+  });
+</script></main><footer class="w-full bg-surface-container-low" style="background-color: rgb(250, 249, 246); border-top: 1px solid rgb(235, 231, 223);"><div class="max-w-7xl mx-auto px-6 lg:px-12 pt-16 pb-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16"><div class="lg:col-span-4 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<img alt="BookLoop Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UqbYZqjrZCQL9Uy71FEfXaYOn_MOM4Spup8v_LWEldHQTfWTeJVmW2HTFgUNRbVnGm9M0leSRoFtGHgh3CcuTpMca0yt8MOhW54HE6Kz2AFDsJY3lpptXaIEvAqQ1AwuVLzWbV3mz4181JCqnRaawWyRc6187QDd-cYrjxHqC0xkCe4MGc-u_1RatBJcAUDe-XZ2RFs9_Y9Yv3qHEftbRjcj0pW6XpjZ3IAxzYbcGblg"/>
+<span class="font-headline-md text-headline-md tracking-tight text-primary">BookLoop</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+    Connecting book lovers, giving stories a second life, and making reading sustainable.
+  </p>
+<div class="flex items-center gap-3 pt-2">
+<a aria-label="Community Stories" class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary flex items-center justify-center transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">import_contacts</span>
+</a>
+<a aria-label="Community Exchange" class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary flex items-center justify-center transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+</a>
+<a aria-label="Book Club Forum" class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-primary flex items-center justify-center transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+</a>
+</div>
+</div>
+<!-- Column 1: Explore -->
+<div class="lg:col-span-2 lg:col-start-6 flex flex-col gap-3">
+<span class="font-label-lg text-label-lg text-on-surface uppercase tracking-wider font-bold">Explore</span>
+<nav class="flex flex-col gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-on-surface transition-colors" data-path="fiction" href="#">Fiction</a>
+<a class="hover:text-on-surface transition-colors" data-path="non-fiction" href="#">Non-Fiction</a>
+<a class="hover:text-on-surface transition-colors" data-path="curated-collections" href="#">Curated Collections</a>
+<a class="hover:text-on-surface transition-colors" data-path="rare-editions" href="#">Rare Editions</a>
+</nav>
+</div>
+<!-- Column 2: Community & Sellers -->
+<div class="lg:col-span-3 flex flex-col gap-3">
+<span class="font-label-lg text-label-lg text-on-surface uppercase tracking-wider font-bold">Community &amp; Sellers</span>
+<nav class="flex flex-col gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How It Works</a>
+<a class="hover:text-on-surface transition-colors" data-path="exchange-guidelines" href="#">Exchange Guidelines</a>
+<a class="hover:text-on-surface transition-colors" data-path="book-clubs" href="#">Book Clubs</a>
+<a class="hover:text-on-surface transition-colors" data-path="seller-guide" href="#">Seller Guide</a>
+</nav>
+</div>
+<!-- Column 3: About & Support -->
+<div class="lg:col-span-2 flex flex-col gap-3">
+<span class="font-label-lg text-label-lg text-on-surface uppercase tracking-wider font-bold">About &amp; Support</span>
+<nav class="flex flex-col gap-2.5 font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-on-surface transition-colors" data-path="about-us" href="#">Our Story</a>
+<a class="hover:text-on-surface transition-colors" data-path="sustainability-impact" href="#">Sustainability Impact</a>
+<a class="hover:text-on-surface transition-colors" data-path="buyer-protection" href="#">Buyer Protection</a>
+<a class="hover:text-on-surface transition-colors" data-path="contact" href="#">Contact Us</a>
+</nav>
+</div></div><div class="rounded-xl bg-surface p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_4px_20px_-2px_rgba(27,67,50,0.05)]" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(231, 229, 228);"><div class="flex flex-col gap-1"><span class="font-headline-sm text-headline-sm text-primary">The Chapter Notes</span><p class="font-body-md text-body-md text-on-surface-variant">Curated book drops and community stories delivered to your reading room.</p></div><div class="w-full md:w-auto flex flex-col sm:flex-row gap-3"><input class="px-4 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] focus:outline-none" placeholder="Your email address" type="email"/><button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all" type="button">Subscribe</button></div></div><div class="pt-8 mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant"><p class="">© 2025 BookLoop Inc. All rights reserved.</p><div class="flex items-center gap-6"><a class="hover:text-on-surface transition-colors" data-path="privacy-and-terms" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" data-path="privacy-and-terms" href="#">Terms of Service</a><a class="hover:text-on-surface transition-colors" data-path="how-it-works" href="#">Cookie Preferences</a></div></div></div></footer>
+</body></html>
