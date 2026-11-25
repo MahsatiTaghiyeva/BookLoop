@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Catalogue | BookLoop</title>
+</head>
+<body>
+
+    <h1>Manage Catalogue</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <a href="{{ url_for('listings.index') }}">
+        Back to Marketplace
+    </a>
+
+    <hr>
+
+    <h2>Categories</h2>
+
+    <a href="{{ url_for('catalogue.category_form') }}">
+        Add Category
+    </a>
+
+    {% for category in categories %}
+
+        <article>
+
+            <h3>{{ category.name }}</h3>
+
+            <p>{{ category.description or '' }}</p>
+
+            <a href="{{ url_for('catalogue.category_form', category_id=category.id) }}">
+                Edit Category
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('catalogue.delete_category', category_id=category.id) }}"
+                  onsubmit="return confirm('Delete this category?');">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button type="submit">Delete Category</button>
+
+            </form>
+
+        </article>
+
+    {% else %}
+
+        <p>No categories found.</p>
+
+    {% endfor %}
+
+    <hr>
+
+    <h2>Books</h2>
+
+    <a href="{{ url_for('catalogue.book_form') }}">
+        Add Book
+    </a>
+
+    {% for book in books %}
+
+        <article>
+
+            <h3>{{ book.title }}</h3>
+
+            <p>Author: {{ book.author }}</p>
+            <p>Category: {{ book.category.name }}</p>
+            <p>ISBN: {{ book.isbn or 'Not provided' }}</p>
+
+            <a href="{{ url_for('catalogue.book_form', book_id=book.id) }}">
+                Edit Book
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('catalogue.delete_book', book_id=book.id) }}"
+                  onsubmit="return confirm('Delete this book?');">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button type="submit">Delete Book</button>
+
+            </form>
+
+        </article>
+
+    {% else %}
+
+        <p>No books found.</p>
+
+    {% endfor %}
+
+</body>
+</html>

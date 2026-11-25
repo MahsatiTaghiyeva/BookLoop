@@ -7,11 +7,30 @@
 <body>
     <h1>{{ book.title }}</h1>
 
-    <p><strong>Author:</strong> {{ book.author }}</p>
-    <p><strong>Category:</strong> {{ book.category }}</p>
-    <p><strong>Condition:</strong> {{ book.condition }}</p>
-    <p><strong>Price:</strong> ${{ book.price }}</p>
-    <p><strong>Description:</strong> {{ book.description }}</p>
+    <p>
+        <strong>Author:</strong>
+        {{ book.author }}
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        {{ book.category.name }}
+    </p>
+
+    <p>
+        <strong>ISBN:</strong>
+        {{ book.isbn or 'Not available' }}
+    </p>
+
+    <p>
+        <strong>Publisher:</strong>
+        {{ book.publisher or 'Not available' }}
+    </p>
+
+    <p>
+        <strong>Publication Year:</strong>
+        {{ book.publication_year or 'Not available' }}
+    </p>
 
     <a href="{{ url_for('books.explore_books') }}">
         Back to Explore Books

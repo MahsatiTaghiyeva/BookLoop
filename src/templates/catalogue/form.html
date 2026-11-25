@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue Form | BookLoop</title>
+</head>
+<body>
+
+    <h1>
+        {{ 'Edit' if item else 'Add' }}
+        {{ kind.title() }}
+    </h1>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        {% if kind == 'book' %}
+
+            <p>
+                <label>Title:</label>
+
+                <input type="text"
+                       name="title"
+                       maxlength="200"
+                       value="{{ request.form.get('title', item.title if item else '') }}"
+                       required>
+            </p>
+
+            <p>
+                <label>Author:</label>
+
+                <input type="text"
+                       name="author"
+                       maxlength="150"
+                       value="{{ request.form.get('author', item.author if item else '') }}"
+                       required>
+            </p>
+
+            <p>
+                <label>ISBN:</label>
+
+                <input type="text"
+                       name="isbn"
+                       maxlength="20"
+                       value="{{ request.form.get('isbn', (item.isbn or '') if item else '') }}">
+            </p>
+
+            <p>
+                <label>Publisher:</label>
+
+                <input type="text"
+                       name="publisher"
+                       maxlength="150"
+                       value="{{ request.form.get('publisher', (item.publisher or '') if item else '') }}">
+            </p>
+
+            <p>
+                <label>Publication Year:</label>
+
+                <input type="number"
+                       name="publication_year"
+                       min="1"
+                       value="{{ request.form.get('publication_year', (item.publication_year or '') if item else '') }}">
+            </p>
+
+            <p>
+                <label>Category:</label>
+
+                <select name="category_id" required>
+
+                    {% for category in categories %}
+
+                        <option value="{{ category.id }}"
+                            {% if request.form.get('category_id', (item.category_id if item else '') | string) == category.id | string %}
+                                selected
+                            {% endif %}>
+
+                            {{ category.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+            </p>
+
+        {% else %}
+
+            <p>
+                <label>Category Name:</label>
+
+                <input type="text"
+                       name="name"
+                       maxlength="100"
+                       value="{{ request.form.get('name', item.name if item else '') }}"
+                       required>
+            </p>
+
+            <p>
+                <label>Description:</label>
+
+                <textarea name="description"
+                          maxlength="2000"
+                          rows="5"
+                          cols="50">{{ request.form.get('description', (item.description or '') if item else '') }}</textarea>
+            </p>
+
+        {% endif %}
+
+        <button type="submit">Save</button>
+
+    </form>
+
+    <hr>
+
+    <a href="{{ url_for('catalogue.index') }}">
+        Cancel
+    </a>
+
+</body>
+</html>

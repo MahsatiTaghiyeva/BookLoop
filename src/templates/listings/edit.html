@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Listing | BookLoop</title>
+</head>
+<body>
+    <h1>Edit Listing</h1>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.book_id.label }}<br>
+            {{ form.book_id() }}
+
+            {% for error in form.book_id.errors %}
+                <span style="color: red;">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.listing_type.label }}<br>
+            {{ form.listing_type() }}
+
+            {% for error in form.listing_type.errors %}
+                <span style="color: red;">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.condition.label }}<br>
+            {{ form.condition() }}
+
+            {% for error in form.condition.errors %}
+                <span style="color: red;">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.price.label }}<br>
+            {{ form.price(step="0.01", min="0.01") }}
+
+            <small>
+                Leave empty for exchange-only listings.
+            </small>
+
+            {% for error in form.price.errors %}
+                <span style="color: red;">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.description.label }}<br>
+            {{ form.description(rows=5, cols=50) }}
+
+            {% for error in form.description.errors %}
+                <span style="color: red;">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        {{ form.submit(value="Update Listing") }}
+    </form>
+
+    <hr>
+
+    <a href="{{ url_for('listings.detail',
+                        listing_id=listing.id) }}">
+        Cancel
+    </a>
+</body>
+</html>

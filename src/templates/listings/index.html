@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Listings | BookLoop</title>
+</head>
+<body>
+
+    <h1>Book Listings</h1>
+
+    <a href="{{ url_for('books.explore_books') }}">
+        Explore Books
+    </a>
+
+    {% if current_user.is_authenticated %}
+
+        |
+        <a href="{{ url_for('listings.create') }}">Create Listing</a>
+
+        |
+        <a href="{{ url_for('listings.my_listings') }}">My Listings</a>
+
+        |
+        <a href="{{ url_for('listings.my_favorites') }}">My Favorites</a>
+
+        |
+        <a href="{{ url_for('exchanges.index') }}">My Exchanges</a>
+
+    {% endif %}
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Search and Filters</h2>
+
+    <form method="GET" action="{{ url_for('listings.index') }}">
+
+        <p>
+            <label>Search:</label>
+            <input type="text"
+                   name="q"
+                   value="{{ filters.q }}"
+                   placeholder="Title, author or ISBN">
+        </p>
+
+        <p>
+            <label>Category:</label>
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for category in categories %}
+                    <option value="{{ category.id }}"
+                        {% if filters.category == category.id %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label>Condition:</label>
+
+            <select name="condition">
+                <option value="">All Conditions</option>
+
+                {% for value in ['new', 'like_new', 'good', 'acceptable', 'poor'] %}
+                    <option value="{{ value }}"
+                        {% if filters.condition == value %}selected{% endif %}>
+                        {{ value.replace('_', ' ').title() }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label>Listing Type:</label>
+
+            <select name="listing_type">
+                <option value="">All Types</option>
+
+                {% for value in ['for_sale', 'for_exchange', 'sale_or_exchange'] %}
+                    <option value="{{ value }}"
+                        {% if filters.listing_type == value %}selected{% endif %}>
+                        {{ value.replace('_', ' ').title() }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label>Status:</label>
+
+            <select name="status">
+
+                {% for value in ['active', 'reserved', 'sold', 'exchanged'] %}
+                    <option value="{{ value }}"
+                        {% if filters.status == value %}selected{% endif %}>
+                        {{ value.title() }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </p>
+
+        <p>
+            <label>Minimum Price:</label>
+
+            <input type="number"
+                   name="min_price"
+                   min="0"
+                   step="0.01"
+                   value="{{ filters.min_price }}">
+
+            <label>Maximum Price:</label>
+
+            <input type="number"
+                   name="max_price"
+                   min="0"
+                   step="0.01"
+                   value="{{ filters.max_price }}">
+        </p>
+
+        <p>
+            <label>Sort By:</label>
+
+            <select name="sort">
+
+                {% for value, label in [
+                    ('newest', 'Newest First'),
+                    ('oldest', 'Oldest First'),
+                    ('price_low', 'Lowest Price'),
+                    ('price_high', 'Highest Price')
+                ] %}
+                    <option value="{{ value }}"
+                        {% if filters.sort == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </p>
+
+        <button type="submit">Apply Filters</button>
+
+        <a href="{{ url_for('listings.index') }}">Reset Filters</a>
+
+    </form>
+
+    <hr>
+
+    <p>{{ pagination.total }} listing(s) found.</p>
+
+    {% for listing in listings %}
+
+        <article>
+
+            <h2>{{ listing.book.title }}</h2>
+
+            <p>
+                <strong>Author:</strong>
+                {{ listing.book.author }}
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                {{ listing.book.category.name }}
+            </p>
+
+            <p>
+                <strong>Seller:</strong>
+                {{ listing.seller.name }}
+            </p>
+
+            <p>
+                <strong>Type:</strong>
+                {{ listing.listing_type.replace('_', ' ').title() }}
+            </p>
+
+            <p>
+                <strong>Condition:</strong>
+                {{ listing.condition.replace('_', ' ').title() }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ listing.status.title() }}
+            </p>
+
+            {% if listing.price is not none %}
+                <p>
+                    <strong>Price:</strong>
+                    ${{ listing.price }}
+                </p>
+            {% else %}
+                <p>Available for exchange</p>
+            {% endif %}
+
+            <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
+                View Details
+            </a>
+
+            {% if current_user.is_authenticated
+                  and current_user.id != listing.seller_id
+                  and listing.status == 'active'
+                  and listing.listing_type in ['for_exchange', 'sale_or_exchange'] %}
+
+                |
+                <a href="{{ url_for('exchanges.create', listing_id=listing.id) }}">
+                    Request Exchange
+                </a>
+
+            {% endif %}
+
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No listings found.</p>
+
+    {% endfor %}
+
+    {% if pagination.pages > 1 %}
+
+        <nav>
+
+            {% if pagination.has_prev %}
+                <a href="{{ url_for('listings.index', page=pagination.prev_num, **filters) }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            {% for page_num in pagination.iter_pages() %}
+
+                {% if page_num %}
+
+                    {% if page_num == pagination.page %}
+                        <strong>{{ page_num }}</strong>
+                    {% else %}
+                        <a href="{{ url_for('listings.index', page=page_num, **filters) }}">
+                            {{ page_num }}
+                        </a>
+                    {% endif %}
+
+                {% else %}
+                    ...
+                {% endif %}
+
+            {% endfor %}
+
+            {% if pagination.has_next %}
+                <a href="{{ url_for('listings.index', page=pagination.next_num, **filters) }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </nav>
+
+        <p>Page {{ pagination.page }} of {{ pagination.pages }}</p>
+
+    {% endif %}
+
+</body>
+</html>
