@@ -12,6 +12,11 @@ from src.bookloop.extensions import db
 from src.bookloop.models import Book, Listing
 from src.bookloop.listings import listings_bp
 from src.bookloop.listings.forms import ListingForm
+from src.bookloop.models import ListingImage
+from src.bookloop.listings.image_service import (
+    save_listing_image,
+    delete_listing_image,
+)
 
 @listings_bp.before_request
 def protect_listing_routes():
@@ -20,6 +25,8 @@ def protect_listing_routes():
         "listings.edit",
         "listings.delete",
         "listings.my_listings",
+        "listings.upload_image",
+        "listings.delete_image",
     }
 
     if (
@@ -59,9 +66,14 @@ def detail(listing_id):
     if listing is None:
         abort(404)
 
+    images = ListingImage.query.filter_by(
+        listing_id=listing.id
+    ).order_by(ListingImage.id).all()
+
     return render_template(
         "listings/detail.html",
         listing=listing,
+        images=images,
     )
 
 
@@ -190,4 +202,121 @@ def my_listings():
     return render_template(
         "listings/my_listings.html",
         listings=listings,
+    )
+
+@listings_bp.route(
+    "/listings/<int:listing_id>/images/upload",
+    methods=["POST"],
+)
+@login_required
+def upload_image(listing_id):
+    listing = db.session.get(Listing, listing_id)
+
+    if listing is None:
+        abort(404)
+
+    if listing.seller_id != current_user.id:
+        abort(403)
+
+    if listing.status == "unavailable":
+        abort(400)
+
+    image_count = ListingImage.query.filter_by(
+        listing_id=listing.id
+    ).count()
+
+    if image_count >= 5:
+        flash(
+            "A listing can have a maximum of 5 images.",
+            "error",
+        )
+
+        return redirect(
+            url_for(
+                "listings.detail",
+                listing_id=listing.id,
+            )
+        )
+
+    file = request.files.get("image")
+
+    try:
+        image_path = save_listing_image(file)
+
+    except ValueError as error:
+        flash(str(error), "error")
+
+        return redirect(
+            url_for(
+                "listings.detail",
+                listing_id=listing.id,
+            )
+        )
+
+    image = ListingImage(
+        listing_id=listing.id,
+        image_path=image_path,
+    )
+
+    try:
+        db.session.add(image)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        delete_listing_image(image_path)
+        raise
+
+    flash("Image uploaded successfully!", "success")
+
+    return redirect(
+        url_for(
+            "listings.detail",
+            listing_id=listing.id,
+        )
+    )
+
+
+@listings_bp.route(
+    "/listings/images/<int:image_id>/delete",
+    methods=["POST"],
+)
+@login_required
+def delete_image(image_id):
+    image = db.session.get(ListingImage, image_id)
+
+    if image is None:
+        abort(404)
+
+    listing = db.session.get(
+        Listing,
+        image.listing_id,
+    )
+
+    if listing is None:
+        abort(404)
+
+    if listing.seller_id != current_user.id:
+        abort(403)
+
+    listing_id = listing.id
+    image_path = image.image_path
+
+    db.session.delete(image)
+    db.session.commit()
+
+    try:
+        delete_listing_image(image_path)
+    except (OSError, ValueError):
+        current_app.logger.exception(
+            "Could not remove listing image file."
+        )
+
+    flash("Image deleted successfully!", "success")
+
+    return redirect(
+        url_for(
+            "listings.detail",
+            listing_id=listing_id,
+        )
     )

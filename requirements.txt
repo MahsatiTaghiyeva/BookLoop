@@ -22,3 +22,4 @@ WTForms==3.3.2
 email-validator==2.4.0
 dnspython==2.9.2
 idna==3.20
+pillow==13.0.0
