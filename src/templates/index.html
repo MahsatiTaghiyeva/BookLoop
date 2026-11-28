@@ -1,26 +1,25 @@
-{% extends "base.html" %}
-{% block title %}BookLoop — Give Your Books a Second Life{% endblock %}
-{% block content %}
-<div class="w-full bg-white text-on-surface">
-<!-- 1. TOP HERO PROMOTIONAL BANNER CAROUSEL (EXACTLY 6 LIBRAFF-STYLE BESTSELLER SLIDES) -->
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;background-color:#ffffff;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#800020", "inverse-on-surface": "#f3f0ef", "on-error": "#ffffff", "surface-container-high": "#eae7e7", "primary": "#570013", "on-tertiary-fixed": "#400013", "on-secondary-fixed-variant": "#891a2c", "on-error-container": "#93000a", "tertiary-fixed": "#ffd9dd", "inverse-primary": "#ffb3b5", "primary-fixed": "#ffdada", "surface-tint": "#af2b3e", "on-primary-container": "#ff828a", "surface-dim": "#dcd9d9", "secondary-fixed": "#ffdada", "on-surface-variant": "#584141", "on-secondary-container": "#73061e", "secondary-container": "#ff7480", "on-surface": "#1b1c1c", "inverse-surface": "#303030", "surface-variant": "#e5e2e1", "surface-container-low": "#f6f3f2", "on-secondary-fixed": "#40000c", "surface-container": "#f0eded", "tertiary-fixed-dim": "#ffb2bc", "surface": "#ffffff", "on-primary-fixed": "#40000b", "on-secondary": "#ffffff", "surface-container-highest": "#e5e2e1", "surface-bright": "#ffffff", "secondary": "#a93342", "on-background": "#1b1c1c", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "background": "#ffffff", "on-primary-fixed-variant": "#8e0f28", "primary-fixed-dim": "#ffb3b5", "error": "#ba1a1a", "outline": "#8c7071", "outline-variant": "#e0bfbf", "on-tertiary-container": "#f4889a", "tertiary": "#53071e", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ffb3b5", "tertiary-container": "#702032", "on-tertiary-fixed-variant": "#7c293b", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "margin": "3rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "space-xl": "2.5rem" }, "fontFamily": { "body-sm": [ "Inter" ], "headline-sm": [ "Playfair Display" ], "display-lg": [ "Playfair Display" ], "body-md": [ "Inter" ], "headline-md": [ "Playfair Display" ], "label-lg": [ "Inter" ], "headline-lg": [ "Playfair Display" ], "label-sm": [ "Inter" ], "body-lg": [ "Inter" ], "title-lg": [ "Playfair Display" ], "headline-lg-mobile": [ "Playfair Display" ], "display-lg-mobile": [ "Playfair Display" ], "label-md": [ "Inter" ] } } } };</script></head><body class="bg-white font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm"><div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><a class="flex items-center gap-2 focus:outline-none" data-path="home" href="#"><img alt="BookLoop Logo" class="h-9 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-QTEnbGexsHz9YszrGltj-vL9LP-JJ12fVqVQxWJfLbTRGG6nLvez1Ev2LBnB0r-bcf0cfACA2xHCJrE7LAsTTIJ8z0QGpaa8cLc4RzbIU0RiK4eBIqzj7pZmstWDNgv2ESQIqGQDY3_gt75Baj3OungH_ItRw2W6v13AgMfw92DFWAO9m8-o_7ifVYaHzRLwE_23nL2RDSnrWXsDxrSaa18VtPA7vAt4GdTg8LooOi_iAPsK6nUCA"/><span class="font-title-lg text-title-lg text-primary tracking-tight hidden sm:inline-block font-semibold">BookLoop</span></a></div><div class="flex-1 max-w-xl hidden lg:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-gray-400 pointer-events-none text-[20px]">search</span><input class="w-full pl-11 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-gray-400 focus:outline-none focus:border-primary-container focus:bg-white transition-colors" placeholder="Search by title, author, ISBN..." type="search"/><button class="absolute right-1.5 p-1.5 bg-primary-container hover:bg-primary text-on-primary rounded transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div><nav class="hidden xl:flex items-center gap-7"><a aria-current="page" class="transition-colors text-primary font-semibold text-sm border-b-2 border-primary-container pb-1" data-path="home" href="#">Home</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="browse-books" href="#">Browse Books</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="categories" href="#">Categories</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="book-exchange" href="#">Book Exchange</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="about-us" href="#">About Us</a></nav><div class="flex items-center gap-3 shrink-0"><button class="lg:hidden p-2 text-gray-700 hover:text-primary rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span></a><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="shopping-cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span></a><a class="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-primary-container hover:bg-primary text-white rounded-lg text-sm font-medium transition-colors" data-path="book-exchange" href="#">Sell / Exchange</a><a class="pl-1 flex items-center" data-path="user-profile" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-gray-200 hover:ring-primary transition-all"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></a></div></div></header><main class="w-full pt-20 bg-white min-h-[calc(100vh-20rem)]"><div class="w-full bg-white text-on-surface">
+<!-- 1. TOP HERO PROMOTIONAL BANNER CAROUSEL (FAMOUS BESTSELLERS, REST-BOUND MODEL) -->
 <section class="w-full pt-4 md:pt-6 pb-4">
 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-<div class="relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-[16/10] sm:aspect-[2.4/1] lg:aspect-[3.5/1] min-h-[390px] lg:h-[440px] bg-gray-950 group" id="hero-carousel-container" onmouseenter="pauseHeroTimer()" onmouseleave="startHeroTimer()">
-<!-- Slide 1: Fourth Wing - Rebecca Yarros -->
+<div class="relative w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-lg aspect-[16/10] sm:aspect-[2.4/1] lg:aspect-[3.4/1] min-h-[380px] lg:h-[430px] bg-gray-950 group" id="hero-carousel-container">
+<!-- Slide 1: The Silent Patient - Alex Michaelides -->
 <a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-100 z-10" data-path="browse-books" href="#">
-<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3OLCDXaG10K_8Vd7CkQkSksyjb41lFZaLkanKcDtOwf4y5Oc1XqoBA-x-HSfLOUPGk4bHgaMdaYqtze8yhg92eV1GqgQGsBP87QBF2fD1XE0LDeILlygvpZ563it52b20J2AvrsHJe0tIrJJssgxUv7cuEwgqeGjjQAtMftCyyW5zpRwkBnCviP_Z5IGM9QkuIEaGrKyWR9_7WupWiUcQ0-OKsUxjJuXoqeKM-hOy');"></div>
-<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-transparent"></div>
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSfKS7K4hDdf20sxvU8GDjqMVoATEpSxsZQsOo4gFBDXsMLHgdLPfL5ZhVqARoCZHU6TSZ-e9qWs9iZA_0HBQk4ty2Pk8wGqnHl46yW2YxJiGQXgu0HV6XaJHivrgCK86PjdfR1urzP0YZ448S8weB4AHm5FkoySiA1TGDJhT6qF5-hATqUFmWkkRyo7k7V4pnc1ZDcB0vduagifvtsy--wAAE6_GF7R2l8JxqCh-z');"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
 <div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
 <div class="max-w-xl text-white py-6 z-20">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-container/90 border border-primary-container/40 text-white rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
-<span class="material-symbols-outlined text-[14px]">bolt</span>
-              GLOBAL PHENOMENON &amp; #1 BESTSELLER
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-container/90 border border-primary-container/40 text-white rounded-full text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+              Psychological Thriller
             </span>
 <h1 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
-              FOURTH WING
+              THE SILENT PATIENT
             </h1>
-<p class="text-white/85 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
-              Enter the brutal and elite world of Basgiath War College where dragon riders must fly or die. By Rebecca Yarros.
+<p class="text-white/80 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
+              Unlock the silence of Alicia Berenson. Alex Michaelides' multi-million copy psychological phenomenon.
             </p>
 <div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
 <span>Explore Book</span>
@@ -28,30 +27,61 @@
 </div>
 </div>
 <div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
-<div class="relative w-44 lg:w-56 aspect-[2/3] transform rotate-3 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.7)]">
+<div class="relative w-44 lg:w-56 aspect-[2/3] transform rotate-3 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.6)]">
 <div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-white/20">
-<img alt="Fourth Wing by Rebecca Yarros" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkGEnZyCG6h5CPD7miyLSU0Dc9RHs2NW9U80o4_WlogOtZy_IIYsn3zw2N-WHNuWVQJe_iHTFOQ6akqzrdMaR5czytm_kg9eLvM6o9ajax3LhvVdd905WAquGxu4nWlWZRIkJ40y9ZzZEOYoRotuxZP57w1ssgxtg3mQ9jV8f3FLqOvVxiYgDdu1-biKpm8zvWrCB6YxqlDtkkeRq-ZJzDSChQn4RJqX-IOPzD75Iu"/>
+<img alt="The Silent Patient by Alex Michaelides" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBNwF5HLs2xsw9x8YxUa92ioqDiMJuy2j4Jty7XFMMIRgBxEj37P4LbV5kLEtW8OVbX3vgIkJzViQu7ZXn85SfSQ_hL1-ME2bu5qgCbnsZs0y1j-FdRM96ausX1erTtkrW5_YKz95CfgYw6QdHHiutLUuQow7wa-09WPM5tI1VzLELE86a1JMC2C0_mIdcE_d3oE7X2GwlIWldHeY3fNATvKxGfar06xw7s-P1W4Ld"/>
 </div>
 <div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
 </div>
 </div>
 </div>
 </a>
-<!-- Slide 2: The Housemaid - Freida McFadden -->
+<!-- Slide 2: Atomic Habits - James Clear -->
 <a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-path="browse-books" href="#">
-<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrAzQ6WJsos2wXhJffPAQOmZJc3PNAOiotiJyy7qNHKtCTZhvMx6xWBCW8nZMb_GciqLRp-grmcTwY9n3GsXck7RMhLsBy79XGOz85ag4-5NGscT1T8JAhuR5Ja_UeZImQYj02xEG0b2zobxtzDlvtfQfnlbl57Y5uEAdgvCeFVocuhkPlb8cwanxWTmhX1lWdrfEva2DJN7H8TpcDTekpzPFNGwI3J4yAsltZyMWabv');"></div>
-<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-amber-950/40"></div>
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrAmUu3psVxjHMW3NbHYi81M4sAnwvaURTi6E7KPrZWhcfixEEp9VDRaX0QL6hNH2azcIr_2mPkUjY_rvcBTuqL9SEI6vZOVdBIdEZ0StGRIfRB-t3co-uo3uomMg0zKi43tzPhnj5affvHDK8CT0xEU9m2JCERSE8bQYxhOyCkGrcLEBy39dTOBNJ7tkWoBscOVNVJJ4d2d2JdYaThPXz1jo62Q_YLMDd4bcir77ALiGw');"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
 <div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
 <div class="max-w-xl text-white py-6 z-20">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-900/90 border border-amber-600/40 text-amber-200 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-900/90 border border-amber-600/40 text-amber-200 rounded-full text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]">auto_graph</span>
+              Global #1 Bestseller
+            </span>
+<h2 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
+              ATOMIC HABITS
+            </h2>
+<p class="text-white/80 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
+              Tiny changes, remarkable results. James Clear's definitive framework for breaking bad routines and mastering good ones.
+            </p>
+<div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
+<span>Explore Book</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+<div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
+<div class="relative w-44 lg:w-56 aspect-[2/3] transform -rotate-2 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.6)]">
+<div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-amber-200/30">
+<img alt="Atomic Habits by James Clear" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxwiHJwFNhQNRQ22fgsM3qSWz3aDdgQC06laS9XZ4sMat3746FokOqRvFlTeda3-RI85jckrIFhSoE1Qwj_QRMHe6IZ7fpUzHaxmvUCLDW9Xzom3eOdPjqcrlBK4JWaLifmV77KGjQb2xfZezMqavtwicwTHZzYkEgAYmOwhfdeyhuO8upTwNGh6jZOFvoBCvqXplvGXQHKxUN9i26CDtzff69ILYOCt-lxAWLVxsw"/>
+</div>
+<div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
+</div>
+</div>
+</div>
+</a>
+<!-- Slide 3: The Housemaid - Freida McFadden -->
+<a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-path="browse-books" href="#">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrAKZc8XbUHiCaEttTAB-c89NVPVQMFP-0NRMD6DGzd8xvccwoXxdOP_QlXFhWF-sjF1ILnlyIrjjc7bVf99LTuhQr51UmeUX2nT4RmNFXjyHa-IA2dVn8R1nJZKzrIVPVGDMKxefpT4LyJfLz17wAdFnSCOtL4gFRWaonyR4GcbXVGVRayn8XL-NafuxhidNfJXh3L3fW30GjwT2mXRvKgwV6pPzEXL86XBOXvCtWx3sg');"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-transparent"></div>
+<div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
+<div class="max-w-xl text-white py-6 z-20">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-container/90 border border-primary-container/40 text-white rounded-full text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
 <span class="material-symbols-outlined text-[14px]">door_front</span>
-              NEW YORK TIMES BESTSELLER
+              Suspense Phenomenon
             </span>
 <h2 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
               THE HOUSEMAID
             </h2>
-<p class="text-white/85 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
-              An addictive psychological thriller packed with shocking twists behind the locked doors of the Winchester estate.
+<p class="text-white/80 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
+              Welcome to the Winchester family. Freida McFadden's jaw-dropping domestic thriller that kept millions awake.
             </p>
 <div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
 <span>Explore Book</span>
@@ -59,123 +89,61 @@
 </div>
 </div>
 <div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
-<div class="relative w-44 lg:w-56 aspect-[2/3] transform -rotate-2 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.7)]">
+<div class="relative w-44 lg:w-56 aspect-[2/3] transform rotate-2 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.6)]">
 <div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-white/20">
-<img alt="The Housemaid by Freida McFadden" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD18RR48sWLo3OMKOSxLoT3aFUTs7UyGQImiaCEJRwNBIS5jLQZNOVDqQ2wfDALoOua2woW3X4F56F_cFfdq5lcHaegS5XLSuy_AhuId5SraVzJ7Y47grnAjOW1HqVbGRCaEMq2GiQT2gASgEvvSwap7546MNClqM5wiw932_PMk7OBIN-uqfpN49GNHyTxh4yR6FVHjCaFRnWulhRme5SKiFXboLuLTKj2Ugd82vZQ"/>
+<img alt="The Housemaid by Freida McFadden" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAB65-hQ0DxbcycJ_OKNJsnz4lwmz_HkpQtQPAy6SmhWyLbG4jP5UVgzqBGeMhxp3Ue_f24RjrYXomtFiWEk6tgJJD0SAoGTOp1VuyZWytD1RFYAQlSYnKpBpK24zPDGVlMO3lM8hSY-uaFig-jxcq6cxtAIWDdYXBTv7zj7ol8b6xwtRljFgZNkX198YMh1bi0lG2lODJ9xdOCyX9QYSt0AOpzFoEs6DwbTmbOZHh"/>
 </div>
 <div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
 </div>
 </div>
 </div>
 </a>
-<!-- Slide 3: A Court of Thorns and Roses - Sarah J. Maas -->
-<a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-path="browse-books" href="#">
-<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDT8TOFZCqa6DWZAtr0p2k9ehjyWz9s8vWITZcHYCSBHHAzrL8A_Sm7hyMqACGEwL_yk8T0ddyXEfHv4Tv4YHfRPHvQFvzmVMm1DQFa1ZtbgpgZ7W2TyjCwy0kqXtBQ6IO7Gv41b8oQGHB2FCfX2LQBzzM6T9CkvlepyR4aI-VpaZxLwE8GISMGpqm1Ff1zPIKEttLjRUVvxAaSP4HWNANCpQZ1rPv3jSAa7QBcj5Dv');"></div>
-<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
-<div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
-<div class="max-w-xl text-white py-6 z-20">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-950/90 border border-rose-600/40 text-rose-200 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
-<span class="material-symbols-outlined text-[14px]">auto_stories</span>
-              THE BLOCKBUSTER FANTASY SENSATION
-            </span>
-<h2 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
-              A COURT OF THORNS &amp; ROSES
-            </h2>
-<p class="text-white/85 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
-              Passionate, dangerous, and intoxicating. Journey into the treacherous, beautiful realm of the Fae with Feyre Archeron.
-            </p>
-<div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
-<span>Explore Book</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</div>
-</div>
-<div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
-<div class="relative w-44 lg:w-56 aspect-[2/3] transform rotate-2 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.7)]">
-<div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-white/20">
-<img alt="A Court of Thorns and Roses by Sarah J. Maas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdCzB2QVYJiy0WHWynPEEI5fLWZJYIZGZT2OJWEa1q4CgnAeR6NUbgGNfuyNA0GrTVDBp3rMl51QAv1kGKsdSNAMK6o7J5TGQVTOl4g9F_GekIRBnowfAhQ-z7_-XNYhtDCctuAkts9WUvac-8tBLWJtE_0JQsR0yeRVEcnhd0Cz-OeS7cc4BujkFDSrru1HOrg_EQNMxYmtXYZWRLNU3u_CWbevP8uIYt9X2Fa5y5"/>
-</div>
-<div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
-</div>
-</div>
-</div>
-</a>
-<!-- Slide 4: The Hunger Games - Suzanne Collins -->
-<a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-path="browse-books" href="#">
-<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAokweFnR0vIxPAkkekMCh-r_0XWlYZrItO4MHV7DRHwPId_CKKVqTQQ2_YJD_NBKFJw7KNYz9buMBFWzheS4EUq4ikYslnXU1o5n4NbXq8O-BHtukx4Cd9P6NIFK40y-rvQk2R9Imth9CCWlU57GzquxIXixCX4W4n4MTlT6ggJB13oIiu9iCceNR2OmFTdErSopo-jrT2E-bRUi6BLh2_SBDVVhdT4wqzxrGalvam');"></div>
-<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
-<div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
-<div class="max-w-xl text-white py-6 z-20">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-950/90 border border-amber-500/40 text-amber-200 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
-<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
-              SPECIAL ANNIVERSARY EDITION
-            </span>
-<h2 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
-              THE HUNGER GAMES
-            </h2>
-<p class="text-white/85 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
-              Twenty-four tributes enter the arena. Only one can survive. Suzanne Collins's genre-defining masterpiece.
-            </p>
-<div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
-<span>Explore Book</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</div>
-</div>
-<div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
-<div class="relative w-44 lg:w-56 aspect-[2/3] transform -rotate-3 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.7)]">
-<div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-white/20">
-<img alt="The Hunger Games by Suzanne Collins" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZkL0vQQ1jDPvuMpK79SlWXueeuR90oGiXYDJJgLHBfTK9Mte9tO1zRTIqWoJz1i_n64sKOwivTE-xtKO6CpMSfyiHfB2DMlXW61nE_KRJIXuwrtIZFxUPfSWCcciNjGZ7A7XTzDlUVMIEHN33jACHd7SFUKKuMfmET1Hd_FlzbfTTQgk4w7NWKmKlaOTzqs3icQPoPOELMLT50FIse7MTHAP_DSE7GHc0huWwRyV"/>
-</div>
-<div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
-</div>
-</div>
-</div>
-</a>
-<!-- Slide 5: Harry Potter and the Philosopher's Stone - J.K. Rowling -->
-<a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-path="browse-books" href="#">
-<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbDk5xpJc5cRv4TylMXgxb6-UWnIHuxSA9MpU24tS_6XfcsA47dHHyesxTtGJyZNZmxu91jKKMnzZQycmjmMVxqEKdvPYTc_qfHuEtgeVtXRhBVU6_QuVoWNiraiEfajpjzuBt146rKqnaZVIzfQqAVGD2rp1FCwzcr0PHU1_k2zJo1hq7VEdYDL7YpFZD-F7p17xjYCTpVDp0wrGsj3pW1tCLKJ07sVyQnmysnIRa');"></div>
-<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
-<div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
-<div class="max-w-xl text-white py-6 z-20">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-container/90 border border-primary-container/40 text-white rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
-<span class="material-symbols-outlined text-[14px]">auto_fix_high</span>
-              TIMELESS MAGIC &amp; DELUXE EDITION
-            </span>
-<h2 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
-              HARRY POTTER &amp; THE PHILOSOPHER'S STONE
-            </h2>
-<p class="text-white/85 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
-              Rediscover the boy who lived in an extraordinary deluxe illustrated edition with golden foil details.
-            </p>
-<div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
-<span>Explore Book</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</div>
-</div>
-<div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
-<div class="relative w-44 lg:w-56 aspect-[2/3] transform rotate-2 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.7)]">
-<div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-white/20">
-<img alt="Harry Potter and the Philosopher's Stone by J.K. Rowling" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-y1kcgfdhiTsX3jVKzU-7AgpV5KxnKoR2QvF23mxyuyXPArNydu3petxnFUHyvHqbjQN79IR3xgoqB3HMP2ThvxmYUQMsthGssFW_iTsOQREuayHFBoFhYjZLsTnZjyHI_rIA_1Xjf4ak1Pfr_gZtz2MoJzfuNRJwxd_XMhsyxtELP84iCoMzDrc2oJXosgAusAAHHuhGTCUSNrAvFhpk1SL-Tz-Xvs6OH0aol4lD"/>
-</div>
-<div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
-</div>
-</div>
-</div>
-</a>
-<!-- Slide 6: It Ends with Us - Colleen Hoover -->
+<!-- Slide 4: The Alchemist - Paulo Coelho -->
 <a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-path="browse-books" href="#">
 <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrCLvQeJ6_nQNm4h2ymCGGiGDk4hZNl8L35kqU8KMAlrqggIarKdWtbhBQO2VT-ozsyf_HdABJSzcBEy4ncjJAQN0jeDCfgdgANUDH8cmNFYcV9Gm7T_BsquWrs6b3eiu384ba1NYtMuc_l3SnCdI4efZLhVl1p0HdSHZPU1rY3BssrIIGfoPMQW8H46IQZUfD3Ir5IyLT8jIHf2QccTmQBBO9pRNON6Ay-thpk97lEr');"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+<div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
+<div class="max-w-xl text-white py-6 z-20">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-container/90 border border-primary-container/40 text-white rounded-full text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]">auto_stories</span>
+              Timeless Philosophical Fable
+            </span>
+<h2 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
+              THE ALCHEMIST
+            </h2>
+<p class="text-white/80 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
+              To realize one's Personal Legend. Paulo Coelho's magical journey of listening to your heart across Egyptian sands.
+            </p>
+<div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
+<span>Explore Book</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+<div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
+<div class="relative w-44 lg:w-56 aspect-[2/3] transform -rotate-3 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.6)]">
+<div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-white/20">
+<img alt="The Alchemist by Paulo Coelho" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIP9UWsxB63jPHtEs8d52MhA1nkuKYPpnEMuedNvp4t7LgGp8KPGu-dBX1UvJbZBUX9_RymZQJxOoXvmTgc3gWNPxJT3JOQaDgY38huWCEn1xRJ04lXIfnOeT_AvTwxUq364otPm3LBYASP03xcLYXPlpIeNog4VSvuBdwAqW8p7z__80Ye83l4O4CIkNa6KYSu11vlFJvJRkMChQpGzLv-ly4uNXI4vCZNOI3ykfg"/>
+</div>
+<div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
+</div>
+</div>
+</div>
+</a>
+<!-- Slide 5: It Ends with Us - Colleen Hoover -->
+<a class="hero-carousel-slide absolute inset-0 block w-full h-full cursor-pointer transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-path="browse-books" href="#">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrAmUu3psVxjHMW3NbHYi81M4sAnwvaURTi6E7KPrZWhcfixEEp9VDRaX0QL6hNH2azcIr_2mPkUjY_rvcBTuqL9SEI6vZOVdBIdEZ0StGRIfRB-t3co-uo3uomMg0zKi43tzPhnj5affvHDK8CT0xEU9m2JCERSE8bQYxhOyCkGrcLEBy39dTOBNJ7tkWoBscOVNVJJ4d2d2JdYaThPXz1jo62Q_YLMDd4bcir77ALiGw');"></div>
 <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-transparent"></div>
 <div class="relative h-full max-w-[1240px] mx-auto px-6 sm:px-12 flex items-center justify-between">
 <div class="max-w-xl text-white py-6 z-20">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-pink-950/90 border border-pink-500/40 text-pink-200 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-container/90 border border-primary-container/40 text-white rounded-full text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-sm">
 <span class="material-symbols-outlined text-[14px]">favorite</span>
-              INTERNATIONAL BESTSELLING PHENOMENON
+              Contemporary Romance
             </span>
 <h2 class="font-display-lg text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-white font-bold tracking-tight leading-tight mb-2 drop-shadow-md">
               IT ENDS WITH US
             </h2>
-<p class="text-white/85 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
-              Sometimes the one who loves you is the one who hurts you the most. A poignant, unforgettable story by Colleen Hoover.
+<p class="text-white/80 font-body-md text-sm sm:text-base max-w-md mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
+              Sometimes the one who loves you hurts you the most. Colleen Hoover's emotionally resonant worldwide sensation.
             </p>
 <div class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container hover:bg-primary text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg">
 <span>Explore Book</span>
@@ -183,9 +151,9 @@
 </div>
 </div>
 <div class="hidden md:flex items-center justify-end pr-4 lg:pr-12 relative z-10 shrink-0">
-<div class="relative w-44 lg:w-56 aspect-[2/3] transform rotate-3 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.7)]">
+<div class="relative w-44 lg:w-56 aspect-[2/3] transform rotate-3 hover:rotate-0 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.6)]">
 <div class="absolute inset-0 rounded-r-md rounded-l-sm overflow-hidden bg-gray-900 border-r-2 border-white/20">
-<img alt="It Ends with Us by Colleen Hoover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL-OyItWGW-JbuKVNU2Nbj29vfRrBEUo9gjlBT8kLZ3-EV6uGswjONsOQcFBuKBui7VsIYud1Bzkbge4DNx6L9BCG2j5gLIhGrPWCvu4RM1Gtu0xllCmllo9Y2sxtZreovDOSCV0cTtGUdWYL-uaRzYMhAJwRV4vib4F8xkgjBKIAIEelZHhYDvjuirA_9DffKQyCmgbduqUspCcgoXTKN_GxDZbMUSyVqk7VsChcz"/>
+<img alt="It Ends with Us by Colleen Hoover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEBZoCv-hxSWnoSjqOH26t_mdKiKB9DXEOl1ZPzBNo5_LB1Y0vPJQmlTO4tb-300s_Z9aVBGzGUnlkIkvq0GNarvSyWZkItNcbxFT7D4zumaaUFCwfq1jlFp29Ww38pZrDL0E5HTctC5_KBEDNcLp9PVsIxAdFHU5_zlBQJCkgjgumkJ-qy2a70cd9mUkO7LvmWFJkhn0RsoFhMz4_Od0-F4qbaydy0HXbLElert4h"/>
 </div>
 <div class="absolute -left-2 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/60 to-black/10 rounded-l-sm"></div>
 </div>
@@ -200,14 +168,13 @@
 <button aria-label="Next slide" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all z-30 opacity-80 hover:opacity-100" onclick="nextHeroSlide(event)">
 <span class="material-symbols-outlined text-[20px]">chevron_right</span>
 </button>
-<!-- Centered Navigation Dots: Exactly 6 Dots -->
-<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/35 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+<!-- Centered Navigation Dots -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
 <button aria-label="Slide 1" class="hero-dot w-6 h-1.5 rounded-full bg-white transition-all" onclick="goToHeroSlide(0, event)"></button>
 <button aria-label="Slide 2" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all" onclick="goToHeroSlide(1, event)"></button>
 <button aria-label="Slide 3" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all" onclick="goToHeroSlide(2, event)"></button>
 <button aria-label="Slide 4" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all" onclick="goToHeroSlide(3, event)"></button>
 <button aria-label="Slide 5" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all" onclick="goToHeroSlide(4, event)"></button>
-<button aria-label="Slide 6" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all" onclick="goToHeroSlide(5, event)"></button>
 </div>
 </div>
 </div>
@@ -416,7 +383,7 @@
 </button>
 <div>
 <div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Housemaid" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD18RR48sWLo3OMKOSxLoT3aFUTs7UyGQImiaCEJRwNBIS5jLQZNOVDqQ2wfDALoOua2woW3X4F56F_cFfdq5lcHaegS5XLSuy_AhuId5SraVzJ7Y47grnAjOW1HqVbGRCaEMq2GiQT2gASgEvvSwap7546MNClqM5wiw932_PMk7OBIN-uqfpN49GNHyTxh4yR6FVHjCaFRnWulhRme5SKiFXboLuLTKj2Ugd82vZQ"/>
+<img alt="The Housemaid" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOf0-PaNxE9tZDbQOQgWSGiZdzrol5RbhI7EKdGZ8Ed2HAJGvslRGvUi7eOb4eYeiESB-nVp_l_pfjxlbq29rLmIQWC-EUv-rCR2l6VlBwg7Hj8J-wdtmLw5XD_fNQANyG_4MNcXbYBVLbqEtpNnJZg3fFU0FXMWhigogi25-Z71HxqkzBeVZgT9bRcnbbTAOKQjsbjawRfsgJ5Puc1AbTac96rfWrhNergbN-qqhM"/>
 </div>
 <h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Housemaid</h3>
 <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Freida McFadden</p>
@@ -432,7 +399,7 @@
 </button>
 <div>
 <div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Philosopher's Stone" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-y1kcgfdhiTsX3jVKzU-7AgpV5KxnKoR2QvF23mxyuyXPArNydu3petxnFUHyvHqbjQN79IR3xgoqB3HMP2ThvxmYUQMsthGssFW_iTsOQREuayHFBoFhYjZLsTnZjyHI_rIA_1Xjf4ak1Pfr_gZtz2MoJzfuNRJwxd_XMhsyxtELP84iCoMzDrc2oJXosgAusAAHHuhGTCUSNrAvFhpk1SL-Tz-Xvs6OH0aol4lD"/>
+<img alt="Philosopher's Stone" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiUfint9iL3W1QmXKrRJdnEVMb-K04CqzDk9ch6IRQD7-ivyAZq5ddt4re-CnqOZfQ4xyT1NTZ2hcfsQR09ud3LpNAwUjQ63KZfBtUwuM6lNsjL7RhoOKTo-hNfWSv-WTnqN2mT1J9fMEvKIjEBrPNnHh93vWvHeoU3CtPFReQSPF5qPTXaebIDUjX56LOGUN0B6hqDGKvmaOEpVh3o-m-IkZ0Vc4y0WynlWuT12it"/>
 </div>
 <h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Philosopher's Stone</h3>
 <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">J.K. Rowling · MinaLima</p>
@@ -466,7 +433,7 @@
 </button>
 <div>
 <div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="It Ends with Us" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL-OyItWGW-JbuKVNU2Nbj29vfRrBEUo9gjlBT8kLZ3-EV6uGswjONsOQcFBuKBui7VsIYud1Bzkbge4DNx6L9BCG2j5gLIhGrPWCvu4RM1Gtu0xllCmllo9Y2sxtZreovDOSCV0cTtGUdWYL-uaRzYMhAJwRV4vib4F8xkgjBKIAIEelZHhYDvjuirA_9DffKQyCmgbduqUspCcgoXTKN_GxDZbMUSyVqk7VsChcz"/>
+<img alt="It Ends with Us" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEBZoCv-hxSWnoSjqOH26t_mdKiKB9DXEOl1ZPzBNo5_LB1Y0vPJQmlTO4tb-300s_Z9aVBGzGUnlkIkvq0GNarvSyWZkItNcbxFT7D4zumaaUFCwfq1jlFp29Ww38pZrDL0E5HTctC5_KBEDNcLp9PVsIxAdFHU5_zlBQJCkgjgumkJ-qy2a70cd9mUkO7LvmWFJkhn0RsoFhMz4_Od0-F4qbaydy0HXbLElert4h"/>
 </div>
 <h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">It Ends with Us</h3>
 <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Colleen Hoover</p>
@@ -662,7 +629,7 @@
 </button>
 <div>
 <div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Philosopher's Stone" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-y1kcgfdhiTsX3jVKzU-7AgpV5KxnKoR2QvF23mxyuyXPArNydu3petxnFUHyvHqbjQN79IR3xgoqB3HMP2ThvxmYUQMsthGssFW_iTsOQREuayHFBoFhYjZLsTnZjyHI_rIA_1Xjf4ak1Pfr_gZtz2MoJzfuNRJwxd_XMhsyxtELP84iCoMzDrc2oJXosgAusAAHHuhGTCUSNrAvFhpk1SL-Tz-Xvs6OH0aol4lD"/>
+<img alt="Philosopher's Stone" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiUfint9iL3W1QmXKrRJdnEVMb-K04CqzDk9ch6IRQD7-ivyAZq5ddt4re-CnqOZfQ4xyT1NTZ2hcfsQR09ud3LpNAwUjQ63KZfBtUwuM6lNsjL7RhoOKTo-hNfWSv-WTnqN2mT1J9fMEvKIjEBrPNnHh93vWvHeoU3CtPFReQSPF5qPTXaebIDUjX56LOGUN0B6hqDGKvmaOEpVh3o-m-IkZ0Vc4y0WynlWuT12it"/>
 </div>
 <h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Philosopher's Stone</h3>
 <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">J.K. Rowling · MinaLima</p>
@@ -766,6 +733,7 @@
 </section>
 </div>
 <script>
+  // Simple Vanilla JS Carousel for Featured Banners (clean, modular, easily connected to /api/featured-banners)
   let heroCurrentIndex = 0;
   const heroSlides = document.querySelectorAll('.hero-carousel-slide');
   const heroDots = document.querySelectorAll('.hero-dot');
@@ -797,33 +765,92 @@
   function nextHeroSlide(e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
     setHeroSlide(heroCurrentIndex + 1);
-    startHeroTimer();
+    resetHeroTimer();
   }
 
   function prevHeroSlide(e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
     setHeroSlide(heroCurrentIndex - 1);
-    startHeroTimer();
+    resetHeroTimer();
   }
 
   function goToHeroSlide(index, e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
     setHeroSlide(index);
-    startHeroTimer();
+    resetHeroTimer();
   }
 
-  function startHeroTimer() {
+  function resetHeroTimer() {
     clearInterval(heroTimer);
     heroTimer = setInterval(() => {
       setHeroSlide(heroCurrentIndex + 1);
-    }, 5000);
-  }
-
-  function pauseHeroTimer() {
-    clearInterval(heroTimer);
+    }, 5500);
   }
 
   // Start auto play
-  startHeroTimer();
+  resetHeroTimer();
 </script>
-{% endblock %}
+</main>
+<!-- CLEAN 4-COLUMN FOOTER WITH NEWSLETTER -->
+<footer class="w-full bg-white border-t border-gray-200">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center gap-2">
+<img alt="BookLoop Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-QTEnbGexsHz9YszrGltj-vL9LP-JJ12fVqVQxWJfLbTRGG6nLvez1Ev2LBnB0r-bcf0cfACA2xHCJrE7LAsTTIJ8z0QGpaa8cLc4RzbIU0RiK4eBIqzj7pZmstWDNgv2ESQIqGQDY3_gt75Baj3OungH_ItRw2W6v13AgMfw92DFWAO9m8-o_7ifVYaHzRLwE_23nL2RDSnrWXsDxrSaa18VtPA7vAt4GdTg8LooOi_iAPsK6nUCA"/>
+<span class="font-title-lg text-title-lg text-primary tracking-tight font-bold">BookLoop</span>
+</div>
+<p class="text-sm text-gray-500 max-w-sm leading-relaxed">
+          A curated literary salon and authenticated circular exchange for discerning readers, bibliophiles, and rare volume collectors.
+        </p>
+<div class="pt-2">
+<p class="text-sm font-semibold text-gray-900 mb-1">The Chapter Notes</p>
+<p class="text-xs text-gray-500 mb-2">Curated dispatches, rare catalog entries, and community trades.</p>
+<form class="flex max-w-md gap-2" onsubmit="event.preventDefault();">
+<input class="flex-1 px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-primary" placeholder="Enter your email address..." type="email"/>
+<button class="px-4 py-2 bg-primary-container hover:bg-primary text-white text-xs font-semibold rounded-lg transition-colors shrink-0" type="submit">Subscribe</button>
+</form>
+</div>
+</div>
+<div>
+<p class="text-sm font-semibold text-gray-900 mb-3">Explore Books</p>
+<ul class="space-y-2 text-xs text-gray-600">
+<li data-path="browse-books"><a class="hover:text-primary transition-colors" href="#">First Editions</a></li>
+<li data-path="categories"><a class="hover:text-primary transition-colors" href="#">Fine Bindings</a></li>
+<li data-path="browse-books"><a class="hover:text-primary transition-colors" href="#">Modern Classics</a></li>
+<li data-path="browse-books"><a class="hover:text-primary transition-colors" href="#">Critical Essays</a></li>
+<li data-path="categories"><a class="hover:text-primary transition-colors" href="#">Curator's Vault</a></li>
+</ul>
+</div>
+<div>
+<p class="text-sm font-semibold text-gray-900 mb-3">Community &amp; Exchange</p>
+<ul class="space-y-2 text-xs text-gray-600">
+<li data-path="book-exchange"><a class="hover:text-primary transition-colors" href="#">Exchange Ledger</a></li>
+<li data-path="book-exchange"><a class="hover:text-primary transition-colors" href="#">Provenance Verification</a></li>
+<li data-path="book-exchange"><a class="hover:text-primary transition-colors" href="#">Trade Valuation</a></li>
+<li data-path="about-us"><a class="hover:text-primary transition-colors" href="#">Literary Salons</a></li>
+<li data-path="book-exchange"><a class="hover:text-primary transition-colors" href="#">Collector Guidelines</a></li>
+</ul>
+</div>
+<div>
+<p class="text-sm font-semibold text-gray-900 mb-3">Support &amp; Protection</p>
+<ul class="space-y-2 text-xs text-gray-600">
+<li data-path="order-tracking"><a class="hover:text-primary transition-colors" href="#">Condition Guarantee</a></li>
+<li data-path="order-tracking"><a class="hover:text-primary transition-colors" href="#">White-Glove Shipping</a></li>
+<li data-path="about-us"><a class="hover:text-primary transition-colors" href="#">Provenance Claims</a></li>
+<li data-path="contact"><a class="hover:text-primary transition-colors" href="#">Concierge Support</a></li>
+<li data-path="privacy-policy"><a class="hover:text-primary transition-colors" href="#">Terms of Exchange</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-10 pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+<p class="text-xs text-gray-500">© 2025 BookLoop Inc. All rights reserved.</p>
+<div class="flex items-center gap-4 text-xs text-gray-500">
+<a class="hover:text-primary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" data-path="terms-of-service" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" data-path="provenance-standards" href="#">Provenance Standards</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

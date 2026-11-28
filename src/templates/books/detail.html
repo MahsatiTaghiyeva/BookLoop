@@ -1,39 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>{{ book.title }} | BookLoop</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fourth Wing — BookLoop</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#C8102E',
+            brandDark: '#222222',
+            brandGray: '#777777',
+            brandLightGray: '#F8F8F8',
+            brandBorder: '#EEEEEE',
+            brandBorderDark: '#DDDDDD'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #222222;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
 </head>
-<body>
-    <h1>{{ book.title }}</h1>
+<body class="bg-white text-brandDark min-h-screen flex flex-col antialiased">
 
-    <p>
-        <strong>Author:</strong>
-        {{ book.author }}
-    </p>
+  <!-- ================= TOP NAVIGATION (EXACT BOOKLOOP LIBRAFF STYLE) ================= -->
+  <header class="sticky top-0 z-50 bg-white border-b border-brandBorder">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-8 h-20 flex items-center justify-between gap-6">
+      
+      <!-- Brand Logo -->
+      <a href="/home" class="flex-shrink-0 flex items-center group">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMpFA2Ugg1NIPd3Tqa8d7egEvKEUssDV_IgNWehdiR_gpkuq9BMzNuLs3nvabFvVMgJgL13s6IoOSOtmRYvskDprzJKprK2uJP088uE9wIYWtsc94iDPP5msDeY28S4qMqxbD0LAclOiZ4wcoA4UqYWIiNw5aYYVW1ayumW8XeRbMb5hnGRz_7B0BItyNNpT1U9_LxZwoMDNA-CqIf1eu8uUOQKPiqenazYTnPtdiaM1Z3pCnxhc2zcg" alt="BookLoop" class="h-9 w-auto object-contain">
+      </a>
 
-    <p>
-        <strong>Category:</strong>
-        {{ book.category.name }}
-    </p>
+      <!-- Search Input -->
+      <div class="hidden md:flex flex-1 max-w-xl mx-4">
+        <div class="relative w-full">
+          <input 
+            type="text" 
+            placeholder="Search by title, author, ISBN..." 
+            class="w-full bg-[#FBFBFB] border border-brandBorder rounded-full py-2.5 pl-11 pr-12 text-sm text-brandDark placeholder-brandGray focus:outline-none focus:border-brandRed focus:bg-white transition-colors"
+          >
+          <svg class="w-4 h-4 text-brandGray absolute left-4 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <button class="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-brandRed text-white rounded-full flex items-center justify-center hover:bg-[#a60b24] transition-colors" aria-label="Search">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-    <p>
-        <strong>ISBN:</strong>
-        {{ book.isbn or 'Not available' }}
-    </p>
+      <!-- Navigation Links -->
+      <nav class="hidden xl:flex items-center space-x-7 text-sm font-medium text-brandDark">
+        <a href="/home" class="hover:text-brandRed transition-colors">Home</a>
+        <a href="/books" class="text-brandRed font-semibold border-b-2 border-brandRed pb-0.5">Browse Books</a>
+        <a href="/categories" class="hover:text-brandRed transition-colors">Categories</a>
+        <a href="/exchange" class="hover:text-brandRed transition-colors">Book Exchange</a>
+        <a href="/about" class="hover:text-brandRed transition-colors">About Us</a>
+      </nav>
 
-    <p>
-        <strong>Publisher:</strong>
-        {{ book.publisher or 'Not available' }}
-    </p>
+      <!-- User Actions / Badges -->
+      <div class="flex items-center space-x-4 sm:space-x-5 flex-shrink-0">
+        <!-- Wishlist -->
+        <a href="/wishlist" class="relative p-2 text-brandDark hover:text-brandRed transition-colors" title="Favourites">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+          <span class="absolute 1 top-1 right-1 w-4 h-4 bg-brandRed text-white text-[10px] font-bold rounded-full flex items-center justify-center">3</span>
+        </a>
 
-    <p>
-        <strong>Publication Year:</strong>
-        {{ book.publication_year or 'Not available' }}
-    </p>
+        <!-- Shopping Bag -->
+        <a href="/bag" class="relative p-2 text-brandDark hover:text-brandRed transition-colors" title="Shopping Bag">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="absolute top-1 right-1 w-4 h-4 bg-brandRed text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+        </a>
 
-    <a href="{{ url_for('books.explore_books') }}">
+        <!-- Sell / Exchange CTA -->
+        <a href="/sell" class="hidden sm:inline-flex items-center px-4 py-2 bg-brandRed text-white text-xs font-semibold rounded-full hover:bg-[#a60b24] transition-colors shadow-sm">
+          Sell / Exchange
+        </a>
+
+        <!-- Profile -->
+        <a href="/profile" class="w-8 h-8 rounded-full border border-brandBorder bg-[#F4F4F4] text-brandDark flex items-center justify-center hover:border-brandRed transition-colors" title="User Profile">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= BREADCRUMB & BACK LINK ================= -->
+  <div class="max-w-[1360px] mx-auto px-4 lg:px-8 pt-6 pb-2 w-full">
+    <div class="flex items-center justify-between text-xs text-brandGray border-b border-brandBorder pb-4">
+      <div class="flex items-center space-x-2">
+        <a href="/home" class="hover:text-brandDark transition-colors">Home</a>
+        <span>/</span>
+        <a href="/books" class="hover:text-brandDark transition-colors">Explore Books</a>
+        <span>/</span>
+        <span class="text-brandDark font-medium">Fourth Wing</span>
+      </div>
+
+      <!-- Dedicated Return Link -->
+      <a href="/books" class="inline-flex items-center text-xs font-semibold text-brandDark hover:text-brandRed transition-colors group">
+        <svg class="w-3.5 h-3.5 mr-1.5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
         Back to Explore Books
-    </a>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= MAIN BOOK DETAILS SECTION (2 COLUMNS) ================= -->
+  <main class="max-w-[1360px] mx-auto px-4 lg:px-8 py-8 w-full flex-grow">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+      
+      <!-- ================= LEFT COLUMN: BOOK COVER (40% -> 5 cols on lg) ================= -->
+      <div class="lg:col-span-5 xl:col-span-5 flex flex-col items-center">
+        <div class="relative w-full max-w-[440px] bg-[#F8F8F8] border border-brandBorder rounded-2xl p-8 sm:p-10 flex items-center justify-center group">
+          
+          <!-- Subtle Floating Favorite Button -->
+          <button class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white border border-brandBorder flex items-center justify-center text-brandDark hover:text-brandRed hover:border-brandRed transition-all shadow-sm z-10" aria-label="Add to Favourites" title="Add to Favourites">
+            <svg class="w-5 h-5 transition-transform active:scale-125" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+          </button>
+
+          <!-- Book Cover Image -->
+          <div class="relative max-h-[520px] w-auto shadow-[0_16px_36px_rgba(0,0,0,0.12)] rounded-lg overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
+            <img 
+              src="https://lh3.googleusercontent.com/aida/ALJJyrCsiJ13YPlEGc65xidkbqR_DEBDrLdwAcSU_FrZYXvY7jN_I4M8nEjYCqvHQWsukYQYTvk5c-rWzr_fhK6qrO1Wlz9p2iBmOGMM20izAf_gh5RfWfZtNvTSE9v2hSR2v8MG1cM5lH3-inMlfWO2DYm5Qf_VHail7iJmsRhyEGo7kxwaXeuu5xQ95a4q-ILTKsmRqYJbMj19F-UWbTVeAYnU7EAj9KIGPGRzFryO8b0N" 
+              alt="Fourth Wing by Rebecca Yarros cover" 
+              class="w-full h-auto max-h-[500px] object-contain rounded-lg"
+            >
+          </div>
+
+          <!-- Subtle Verified Copy Tag at bottom corner -->
+          <div class="absolute bottom-4 left-6 flex items-center text-[11px] text-brandGray font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+            Verified Reader Copy
+          </div>
+        </div>
+
+        <!-- Quick Physical Specs Strip -->
+        <div class="w-full max-w-[440px] mt-4 grid grid-cols-3 gap-3 text-center">
+          <div class="p-2.5 bg-white border border-brandBorder rounded-xl">
+            <span class="block text-[10px] uppercase tracking-wider text-brandGray font-medium">Format</span>
+            <span class="text-xs font-semibold text-brandDark mt-0.5">Hardcover</span>
+          </div>
+          <div class="p-2.5 bg-white border border-brandBorder rounded-xl">
+            <span class="block text-[10px] uppercase tracking-wider text-brandGray font-medium">Pages</span>
+            <span class="text-xs font-semibold text-brandDark mt-0.5">528 Pages</span>
+          </div>
+          <div class="p-2.5 bg-white border border-brandBorder rounded-xl">
+            <span class="block text-[10px] uppercase tracking-wider text-brandGray font-medium">Language</span>
+            <span class="text-xs font-semibold text-brandDark mt-0.5">English</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= RIGHT COLUMN: BOOK INFORMATION & ACTIONS (60% -> 7 cols on lg) ================= -->
+      <div class="lg:col-span-7 xl:col-span-7 flex flex-col space-y-6">
+        
+        <!-- Header Meta & Title -->
+        <div>
+          <!-- Genre & Edition Pill -->
+          <div class="flex items-center space-x-2.5 mb-2.5">
+            <span class="text-xs font-semibold text-brandRed uppercase tracking-wider">Fantasy / Romance</span>
+            <span class="text-brandGray text-xs">•</span>
+            <span class="text-xs text-brandGray font-medium">The Empyrean Series, Book 1</span>
+          </div>
+
+          <!-- Large Book Title -->
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-brandDark tracking-tight leading-tight">
+            Fourth Wing
+          </h1>
+
+          <!-- Author -->
+          <p class="text-base sm:text-lg text-brandGray mt-2 font-normal">
+            By <span class="text-brandDark font-medium underline underline-offset-4 decoration-brandBorder hover:text-brandRed cursor-pointer transition-colors">Rebecca Yarros</span>
+          </p>
+        </div>
+
+        <!-- Price Display (Exact AZN Format: Prominent discounted + gray struck-through original, NO percentages) -->
+        <div class="py-4 border-y border-brandBorder flex items-baseline space-x-3.5">
+          <div class="flex items-baseline space-x-2.5">
+            <!-- Discounted Price: Prominent -->
+            <span class="text-3xl sm:text-4xl font-bold text-brandDark tracking-tight">
+              19.90 AZN
+            </span>
+            <!-- Original Price: Smaller, gray, crossed out -->
+            <span class="text-lg sm:text-xl text-brandGray line-through font-normal">
+              28.00 AZN
+            </span>
+          </div>
+          <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+            In Stock
+          </span>
+        </div>
+
+        <!-- Key Meta Attributes (Condition, Availability, ISBN) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 py-1">
+          <div>
+            <span class="text-xs text-brandGray block">Condition</span>
+            <span class="text-sm font-semibold text-brandDark mt-0.5 inline-flex items-center">
+              Like New
+              <svg class="w-3.5 h-3.5 ml-1 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+            </span>
+          </div>
+          <div>
+            <span class="text-xs text-brandGray block">Availability</span>
+            <span class="text-sm font-semibold text-brandDark mt-0.5">1 copy available</span>
+          </div>
+          <div>
+            <span class="text-xs text-brandGray block">ISBN</span>
+            <span class="text-sm font-semibold text-brandDark mt-0.5">978-1649374042</span>
+          </div>
+        </div>
+
+        <!-- Short Engaging Summary -->
+        <p class="text-sm sm:text-base text-brandDark/80 leading-relaxed font-normal">
+          Twenty-year-old Violet Sorrengail was supposed to enter the Scribe Quadrant. Instead, the commanding general orders her to join the deadly riders who bond dragons in the Navarre war college. In the Riders Quadrant, you either graduate or die.
+        </p>
+
+        <!-- Compact Seller Information Card -->
+        <div class="p-4 sm:p-5 bg-white border border-brandBorder rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#F4F4F4] text-brandDark font-semibold text-sm flex items-center justify-center border border-brandBorder">
+              RY
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <h4 class="text-sm font-semibold text-brandDark">Rasul Y.</h4>
+                <span class="text-[11px] text-brandGray bg-[#F6F6F6] px-2 py-0.5 rounded-full font-medium">Baku reader</span>
+              </div>
+              <p class="text-xs text-brandGray mt-0.5">
+                Book Condition: <span class="font-medium text-brandDark">Like New</span> • Crisp uncreased spine & clean pages
+              </p>
+            </div>
+          </div>
+          <div class="sm:text-right flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-brandBorder">
+            <span class="text-[11px] text-brandGray">Direct handoff / Courier</span>
+            <span class="text-xs font-semibold text-emerald-600 flex items-center mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Ready to dispatch
+            </span>
+          </div>
+        </div>
+
+        <!-- Action Buttons (Add to Bag, Propose Exchange, Favourites) -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <!-- Primary Action: Add to Bag (Red #C8102E, white text) -->
+          <button class="flex-1 h-12 bg-brandRed text-white text-sm font-semibold rounded-full hover:bg-[#a60b24] transition-colors flex items-center justify-center space-x-2 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <span>Add to Bag</span>
+          </button>
+
+          <!-- Secondary Action: Propose Exchange (White bg, thin gray border, dark text) -->
+          <button class="flex-1 h-12 bg-white border border-brandBorder text-brandDark text-sm font-semibold rounded-full hover:border-brandDark hover:bg-[#FAFAFA] transition-colors flex items-center justify-center space-x-2">
+            <svg class="w-4 h-4 text-brandDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+            </svg>
+            <span>Propose Exchange</span>
+          </button>
+
+          <!-- Add to Favourites (Outlined / Heart Button) -->
+          <button class="h-12 w-12 sm:w-12 flex-shrink-0 bg-white border border-brandBorder text-brandDark rounded-full hover:text-brandRed hover:border-brandRed transition-colors flex items-center justify-center" aria-label="Save to Wishlist" title="Save to Wishlist">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Simple Trust & Policy Note (Libraff style) -->
+        <div class="flex items-center space-x-6 pt-3 text-xs text-brandGray border-t border-brandBorder">
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-4 h-4 text-brandDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+            <span>Verified BookLoop Inspection</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-4 h-4 text-brandDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>100% Exchange Guarantee</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= SECTION 8: ABOUT THIS BOOK ================= -->
+    <section class="mt-16 pt-10 border-t border-brandBorder max-w-4xl">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brandDark mb-5">
+        About This Book
+      </h2>
+      <div class="space-y-4 text-sm sm:text-base text-brandDark/85 leading-relaxed font-normal">
+        <p>
+          Enter the brutal and elite world of a war college for dragon riders from USA Today bestselling author Rebecca Yarros.
+        </p>
+        <p>
+          Twenty-year-old Violet Sorrengail was destined for a quiet life in the Scribe Quadrant, surrounded by books and history. Now, the commanding general—also known as her tough-as-talons mother—has ordered Violet to join the hundreds of candidates striving to become the aeronautical elite of Navarre: dragon riders.
+        </p>
+        <p>
+          With fewer dragons willing to bond than cadets, most would kill Violet just to better their own chances. The rest would kill her just for being her mother's daughter—like Xaden Riorson, the most powerful and ruthless wingleader in the Riders Quadrant. Every day brings a new test of endurance, wits, and courage. Friends turn to foes, secrets lurk behind every fortress wall, and once you are in, there are only two ways out: graduate or die.
+        </p>
+      </div>
+
+      <!-- Additional Book Metadata Table -->
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 px-5 bg-[#FAFAFA] rounded-xl border border-brandBorder text-xs">
+        <div>
+          <span class="text-brandGray block">Publisher</span>
+          <span class="font-semibold text-brandDark mt-0.5 block">Entangled: Red Tower</span>
+        </div>
+        <div>
+          <span class="text-brandGray block">Publication Date</span>
+          <span class="font-semibold text-brandDark mt-0.5 block">May 2, 2023</span>
+        </div>
+        <div>
+          <span class="text-brandGray block">Dimensions</span>
+          <span class="font-semibold text-brandDark mt-0.5 block">6.3 x 1.7 x 9.3 inches</span>
+        </div>
+        <div>
+          <span class="text-brandGray block">Original Language</span>
+          <span class="font-semibold text-brandDark mt-0.5 block">English</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 9: YOU MAY ALSO LIKE (6 BOOKS IN A ROW) ================= -->
+    <section class="mt-20 pt-12 border-t border-brandBorder">
+      <div class="flex items-center justify-between mb-7">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brandDark">
+            You May Also Like
+          </h2>
+          <p class="text-xs text-brandGray mt-1">Readers of Fourth Wing also exchanged and purchased these editions.</p>
+        </div>
+        <a href="/books" class="text-xs font-semibold text-brandDark hover:text-brandRed transition-colors flex items-center group">
+          View all in Fantasy & Romance
+          <svg class="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- 6 Related Books Grid (Desktop: 6 cols, Tablet: 3 cols, Mobile: 2 cols) -->
+      <!-- Minimalist cards containing ONLY: Cover, Title, Author, Price, and Heart Icon -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+        
+        <!-- Book 1: A Court of Thorns and Roses -->
+        <div class="group relative flex flex-col bg-white">
+          <div class="relative w-full aspect-[2/3] bg-[#F8F8F8] rounded-lg overflow-hidden border border-brandBorder mb-3">
+            <a href="/books/acotar" class="block w-full h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGvivMOpltM66VICMz_giXYXUakun0qAyClI5Flj3nHJBnvdKsRcNcAULAr95MvxTLONAYOIU8vGIDSHpvfFYOUmcHwDaTKT6oxWGXmvc22QuBJ1kXNDmRGiElIDNiOMb8n4jKrQdGb8ZkHPBW22A1ZzHr2KDZ3ik3z8nZDQlJ8gu6wDQL8SZqrXO_yVxjv53-f_kqRI94lRoEl_8Ksm4c9Y44mE87E3JYb3D5daayEw" alt="A Court of Thorns and Roses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brandBorder flex items-center justify-center text-brandDark hover:text-brandRed transition-colors" title="Add to Favourites">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <h3 class="text-xs sm:text-sm font-semibold text-brandDark line-clamp-2 leading-tight group-hover:text-brandRed transition-colors">
+            <a href="/books/acotar">A Court of Thorns and Roses</a>
+          </h3>
+          <p class="text-[11px] text-brandGray mt-0.5">Sarah J. Maas</p>
+          <div class="mt-2 flex items-baseline space-x-1.5">
+            <span class="text-xs sm:text-sm font-bold text-brandDark">14.50 AZN</span>
+            <span class="text-[11px] text-brandGray line-through">19.00 AZN</span>
+          </div>
+        </div>
+
+        <!-- Book 2: The Hunger Games -->
+        <div class="group relative flex flex-col bg-white">
+          <div class="relative w-full aspect-[2/3] bg-[#F8F8F8] rounded-lg overflow-hidden border border-brandBorder mb-3">
+            <a href="/books/the-hunger-games" class="block w-full h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCemgCtxOtSuicL25aDFW_rjr8HhvpBWVbdunbCwrQliTHK_jk1ppYSsICFLU5w14oCzUglPTeZLE2yTMYHaeNRq_3BkuTPaUcDCxYFgYvgFhe7JVcWKnYmBJi663W-K2On_S64SSLVGmSJIREE8_lnUuViq1gbUt5umz9Q_KYbb-Dg9rYHzXOkGoUlh-1YRmNRpJ0iwIchcd_7VpAQYR5yt4B66NHU4eJClqpxgENF" alt="The Hunger Games" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brandBorder flex items-center justify-center text-brandDark hover:text-brandRed transition-colors" title="Add to Favourites">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <h3 class="text-xs sm:text-sm font-semibold text-brandDark line-clamp-2 leading-tight group-hover:text-brandRed transition-colors">
+            <a href="/books/the-hunger-games">The Hunger Games</a>
+          </h3>
+          <p class="text-[11px] text-brandGray mt-0.5">Suzanne Collins</p>
+          <div class="mt-2 flex items-baseline space-x-1.5">
+            <span class="text-xs sm:text-sm font-bold text-brandDark">11.00 AZN</span>
+            <span class="text-[11px] text-brandGray line-through">15.00 AZN</span>
+          </div>
+        </div>
+
+        <!-- Book 3: Harry Potter and the Philosopher's Stone -->
+        <div class="group relative flex flex-col bg-white">
+          <div class="relative w-full aspect-[2/3] bg-[#F8F8F8] rounded-lg overflow-hidden border border-brandBorder mb-3">
+            <a href="/books/harry-potter" class="block w-full h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWx-7n6TgmanURb7ypVW354Pc41civH6_XsfVna1UJp0ycb70eZCRNKO2MhJsV_XfeJpyFcX2xMuq6zvRRYRVBEvkrwIs7aLLEW2n2wxxyTEfREM3cDOR59Ig-Lj-d_CpWG55FfcUETTa76IXh6y-FHznDohGijuzbW841LVO9lTmXDkExL2oN8KWKr2j4ZTogc-E5W85jkQBbkLUOY3OuMbaWoClU9oK0PbRZD6dQYw" alt="Harry Potter and the Philosopher's Stone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brandBorder flex items-center justify-center text-brandDark hover:text-brandRed transition-colors" title="Add to Favourites">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <h3 class="text-xs sm:text-sm font-semibold text-brandDark line-clamp-2 leading-tight group-hover:text-brandRed transition-colors">
+            <a href="/books/harry-potter">Harry Potter & Philosopher's Stone</a>
+          </h3>
+          <p class="text-[11px] text-brandGray mt-0.5">J.K. Rowling</p>
+          <div class="mt-2 flex items-baseline space-x-1.5">
+            <span class="text-xs sm:text-sm font-bold text-brandDark">18.50 AZN</span>
+            <span class="text-[11px] text-brandGray line-through">24.00 AZN</span>
+          </div>
+        </div>
+
+        <!-- Book 4: The Housemaid -->
+        <div class="group relative flex flex-col bg-white">
+          <div class="relative w-full aspect-[2/3] bg-[#F8F8F8] rounded-lg overflow-hidden border border-brandBorder mb-3">
+            <a href="/books/the-housemaid" class="block w-full h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNqU2TNKpoQAbQk1QIYhaw0gXmoed9-sRNQHUjaWzMduYsgHqMUqZ3w6Uh14cFxQhMEmWwuAPckBIh9Lpb1-oMrz-O_fNzb4hJJ46hx1kIamxBBgYHlqVTpL6T-LJ9rwTrWLrQ8_aLjSFfB7v2itdOrg3y5CtgAvNnMl2Qq9LR_OHQUhdG3Km1ZYX2aPXWVnC-gnaLU3TpOwg1V8GUPlPR9tA4dnsmdfyUejNyzOH7Xg" alt="The Housemaid" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brandBorder flex items-center justify-center text-brandDark hover:text-brandRed transition-colors" title="Add to Favourites">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <h3 class="text-xs sm:text-sm font-semibold text-brandDark line-clamp-2 leading-tight group-hover:text-brandRed transition-colors">
+            <a href="/books/the-housemaid">The Housemaid</a>
+          </h3>
+          <p class="text-[11px] text-brandGray mt-0.5">Freida McFadden</p>
+          <div class="mt-2 flex items-baseline space-x-1.5">
+            <span class="text-xs sm:text-sm font-bold text-brandDark">12.00 AZN</span>
+            <span class="text-[11px] text-brandGray line-through">16.00 AZN</span>
+          </div>
+        </div>
+
+        <!-- Book 5: It Ends with Us -->
+        <div class="group relative flex flex-col bg-white">
+          <div class="relative w-full aspect-[2/3] bg-[#F8F8F8] rounded-lg overflow-hidden border border-brandBorder mb-3">
+            <a href="/books/it-ends-with-us" class="block w-full h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3icf3jVn5_27t0r0gvhJGfULPT7FJl83hFBFLiSK6cFYT7F0kJOquhtcOrMnLe6h-prv-JWTM-Ck3MluJuQrvpguprR87QiWr-yoLyC3C-ySinnkBYF0_cCTC3u_8fvFv7UQ_WBzZzWgWDBXdt-60PKJTpzOf0gWrL0mjs6ALhnHfPaK2YFqF80akN_SxqnjRpDtiBzgJuazcvis2ZsEPl6goFYXengyZY33D0VZscQ" alt="It Ends with Us" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brandBorder flex items-center justify-center text-brandDark hover:text-brandRed transition-colors" title="Add to Favourites">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <h3 class="text-xs sm:text-sm font-semibold text-brandDark line-clamp-2 leading-tight group-hover:text-brandRed transition-colors">
+            <a href="/books/it-ends-with-us">It Ends with Us</a>
+          </h3>
+          <p class="text-[11px] text-brandGray mt-0.5">Colleen Hoover</p>
+          <div class="mt-2 flex items-baseline space-x-1.5">
+            <span class="text-xs sm:text-sm font-bold text-brandDark">13.50 AZN</span>
+            <span class="text-[11px] text-brandGray line-through">17.00 AZN</span>
+          </div>
+        </div>
+
+        <!-- Book 6: The Silent Patient / Circe -->
+        <div class="group relative flex flex-col bg-white">
+          <div class="relative w-full aspect-[2/3] bg-[#F8F8F8] rounded-lg overflow-hidden border border-brandBorder mb-3">
+            <a href="/books/the-silent-patient" class="block w-full h-full">
+              <div class="w-full h-full bg-[#EFEFEF] flex flex-col items-center justify-center p-3 text-center">
+                <span class="text-[10px] text-brandGray uppercase tracking-wider">Bestseller</span>
+                <span class="text-xs font-serif font-bold text-brandDark mt-1">The Silent Patient</span>
+                <span class="text-[10px] text-brandGray mt-0.5">Alex Michaelides</span>
+              </div>
+            </a>
+            <button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border border-brandBorder flex items-center justify-center text-brandDark hover:text-brandRed transition-colors" title="Add to Favourites">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <h3 class="text-xs sm:text-sm font-semibold text-brandDark line-clamp-2 leading-tight group-hover:text-brandRed transition-colors">
+            <a href="/books/the-silent-patient">The Silent Patient</a>
+          </h3>
+          <p class="text-[11px] text-brandGray mt-0.5">Alex Michaelides</p>
+          <div class="mt-2 flex items-baseline space-x-1.5">
+            <span class="text-xs sm:text-sm font-bold text-brandDark">15.00 AZN</span>
+            <span class="text-[11px] text-brandGray line-through">20.00 AZN</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER (EXACT LIBRAFF-STYLE BOOKLOOP FOOTER) ================= -->
+  <footer class="bg-white border-t border-brandBorder mt-24">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        
+        <!-- Brand & Mission Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="/home" class="inline-block">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMpFA2Ugg1NIPd3Tqa8d7egEvKEUssDV_IgNWehdiR_gpkuq9BMzNuLs3nvabFvVMgJgL13s6IoOSOtmRYvskDprzJKprK2uJP088uE9wIYWtsc94iDPP5msDeY28S4qMqxbD0LAclOiZ4wcoA4UqYWIiNw5aYYVW1ayumW8XeRbMb5hnGRz_7B0BItyNNpT1U9_LxZwoMDNA-CqIf1eu8uUOQKPiqenazYTnPtdiaM1Z3pCnxhc2zcg" alt="BookLoop" class="h-8 w-auto object-contain">
+          </a>
+          <p class="text-xs text-brandGray max-w-sm leading-relaxed">
+            A curated literary marketplace and authenticated circular exchange for discerning readers, bibliophiles, and rare volume collectors across Azerbaijan.
+          </p>
+          <div class="pt-2">
+            <h5 class="text-xs font-semibold text-brandDark mb-2">The Chapter Notes</h5>
+            <p class="text-xs text-brandGray mb-3">Curated dispatches, rare catalog entries, and community trades.</p>
+            <form class="flex max-w-sm gap-2">
+              <input 
+                type="email" 
+                placeholder="Enter your email address..." 
+                class="flex-1 bg-[#FBFBFB] border border-brandBorder rounded-lg px-3.5 py-2 text-xs text-brandDark placeholder-brandGray focus:outline-none focus:border-brandRed transition-colors"
+              >
+              <button type="submit" class="px-4 py-2 bg-brandRed text-white text-xs font-semibold rounded-lg hover:bg-[#a60b24] transition-colors">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Explore Links -->
+        <div>
+          <h4 class="text-xs font-bold text-brandDark uppercase tracking-wider mb-4">Explore Books</h4>
+          <ul class="space-y-2.5 text-xs text-brandGray">
+            <li><a href="/books" class="hover:text-brandRed transition-colors">Browse All Books</a></li>
+            <li><a href="/books?filter=first-editions" class="hover:text-brandRed transition-colors">First Editions</a></li>
+            <li><a href="/books?filter=fine-bindings" class="hover:text-brandRed transition-colors">Fine Bindings</a></li>
+            <li><a href="/books?filter=modern-classics" class="hover:text-brandRed transition-colors">Modern Classics</a></li>
+            <li><a href="/books?filter=curators-vault" class="hover:text-brandRed transition-colors">Curator's Vault</a></li>
+          </ul>
+        </div>
+
+        <!-- Community Links -->
+        <div>
+          <h4 class="text-xs font-bold text-brandDark uppercase tracking-wider mb-4">Community & Exchange</h4>
+          <ul class="space-y-2.5 text-xs text-brandGray">
+            <li><a href="/exchange" class="hover:text-brandRed transition-colors">Exchange Ledger</a></li>
+            <li><a href="/exchange#provenance" class="hover:text-brandRed transition-colors">Provenance Verification</a></li>
+            <li><a href="/exchange#valuation" class="hover:text-brandRed transition-colors">Trade Valuation</a></li>
+            <li><a href="/exchange#salons" class="hover:text-brandRed transition-colors">Literary Salons</a></li>
+            <li><a href="/guidelines" class="hover:text-brandRed transition-colors">Collector Guidelines</a></li>
+          </ul>
+        </div>
+
+        <!-- Support & Protection -->
+        <div>
+          <h4 class="text-xs font-bold text-brandDark uppercase tracking-wider mb-4">Support & Protection</h4>
+          <ul class="space-y-2.5 text-xs text-brandGray">
+            <li><a href="/guarantee" class="hover:text-brandRed transition-colors">Condition Guarantee</a></li>
+            <li><a href="/shipping" class="hover:text-brandRed transition-colors">White-Glove Shipping</a></li>
+            <li><a href="/claims" class="hover:text-brandRed transition-colors">Provenance Claims</a></li>
+            <li><a href="/concierge" class="hover:text-brandRed transition-colors">Concierge Support</a></li>
+            <li><a href="/terms" class="hover:text-brandRed transition-colors">Terms of Exchange</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-brandBorder flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-brandGray">
+        <p>© 2025 BookLoop Inc. All rights reserved.</p>
+        <div class="flex items-center space-x-6">
+          <a href="/privacy" class="hover:text-brandDark transition-colors">Privacy Policy</a>
+          <a href="/terms" class="hover:text-brandDark transition-colors">Terms of Service</a>
+          <a href="/provenance" class="hover:text-brandDark transition-colors">Provenance Standards</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
