@@ -1,72 +1,253 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Request Exchange | BookLoop</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propose a Book Exchange — BookLoop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#C8102E',
+              dark: '#9E0A22',
+              light: '#FDF2F4',
+              soft: '#F8D7DC',
+            },
+            surface: {
+              cream: '#FAFAF8',
+              card: '#FFFFFF',
+              border: '#E8E6E1',
+              muted: '#F4F2EC'
+            },
+            content: {
+              primary: '#1F1E1C',
+              secondary: '#6E6B64',
+              subtle: '#99958C'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(31, 30, 28, 0.05), 0 2px 6px -1px rgba(31, 30, 28, 0.03)',
+            elevated: '0 12px 30px -4px rgba(31, 30, 28, 0.08), 0 4px 10px -2px rgba(31, 30, 28, 0.04)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAFAF8;
+      color: #1F1E1C;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236E6B64'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.15rem;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-surface-cream text-content-primary">
 
-    <h1>Request Book Exchange</h1>
+  <!-- Header -->
+  <header class="w-full bg-white border-b border-surface-border sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 group">
+        <span class="font-serif text-2xl font-bold tracking-tight text-brand group-hover:text-brand-dark transition-colors">BookLoop</span>
+        <svg class="w-6 h-4 text-brand transform group-hover:scale-105 transition-transform" viewBox="0 0 24 16" fill="currentColor">
+          <path d="M6 3C3.79086 3 2 4.79086 2 7C2 9.20914 3.79086 11 6 11C8.20914 11 9.5 9 12 7C14.5 5 15.7909 3 18 3C20.2091 3 22 4.79086 22 7C22 9.20914 20.2091 11 18 11C15.7909 11 14.5 9 12 7C9.5 5 8.20914 3 6 3ZM6 1C2.68629 1 0 3.68629 0 7C0 10.3137 2.68629 13 6 13C8.68629 13 10.5 11.5 12 9.5C13.5 11.5 15.3137 13 18 13C21.3137 13 24 10.3137 24 7C24 3.68629 21.3137 1 18 1C15.3137 1 13.5 2.5 12 4.5C10.5 2.5 8.68629 1 6 1Z"/>
+        </svg>
+      </a>
 
+      <a href="{{ url_for('listings.detail', listing_id=requested.id) }}" class="inline-flex items-center gap-2 text-sm font-medium text-content-secondary hover:text-brand transition-colors py-2 px-3 rounded-lg hover:bg-surface-cream">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        <span>Back to Listing</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-12 md:py-16">
+
+    <!-- Flash Messages Container -->
     {% for message in get_flashed_messages() %}
-        <p>{{ message }}</p>
+    <div class="mb-8 p-4 bg-brand-light border border-brand-soft text-brand-dark rounded-xl flex items-center gap-3 text-sm shadow-sm animate-fade-in">
+      <svg class="w-5 h-5 flex-shrink-0 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span class="font-medium">{{ message }}</span>
+    </div>
     {% endfor %}
 
-    <h2>Requested Book</h2>
-
-    <p>{{ requested.book.title }}</p>
-    <p>Author: {{ requested.book.author }}</p>
-    <p>Owner: {{ requested.seller.name }}</p>
-
-    <hr>
+    <!-- Page Heading -->
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h1 class="font-serif text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-content-primary mb-3">
+        Propose a Book Exchange
+      </h1>
+      <p class="text-base md:text-lg text-content-secondary font-normal">
+        Choose one of your books to offer in exchange.
+      </p>
+    </div>
 
     {% if offered_listings %}
+    <!-- Two-Column Exchange Form Container -->
+    <form method="POST" action="" class="w-full">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <form method="POST">
+      <div class="relative flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-8">
+        
+        <!-- Left Column: Requested Book -->
+        <div class="flex-1 bg-white border border-surface-border rounded-2xl p-7 md:p-9 shadow-card flex flex-col justify-between">
+          <div>
+            <!-- Card Header Badge -->
+            <div class="flex items-center justify-between pb-5 border-b border-surface-border mb-6">
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand bg-brand-light px-3 py-1 rounded-full">
+                Requested Book
+              </span>
+              <span class="text-xs text-content-subtle font-medium">Target Copy</span>
+            </div>
 
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{ csrf_token() }}">
+            <!-- Book Visual Placeholder & Details -->
+            <div class="flex items-start gap-5">
+              <div class="w-20 h-28 md:w-24 md:h-32 bg-surface-muted rounded-xl border border-surface-border flex-shrink-0 flex flex-col items-center justify-center p-3 text-center shadow-inner">
+                <svg class="w-8 h-8 text-brand mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span class="text-[10px] text-content-subtle uppercase tracking-wider font-semibold">BookLoop</span>
+              </div>
 
-            <label>Select your offered book:</label>
+              <div class="flex-1 min-w-0">
+                <h2 class="font-serif text-2xl font-bold text-content-primary leading-tight mb-2 truncate">
+                  {{ requested.book.title }}
+                </h2>
+                <p class="text-sm md:text-base text-content-secondary font-medium mb-4">
+                  by <span class="text-content-primary font-semibold">{{ requested.book.author }}</span>
+                </p>
 
-            <select name="offered_listing_id" required>
+                <div class="inline-flex items-center gap-2 bg-surface-cream px-3 py-1.5 rounded-lg border border-surface-border text-xs text-content-secondary">
+                  <span class="w-2 h-2 rounded-full bg-brand"></span>
+                  <span>Owner: <strong class="text-content-primary">{{ requested.seller.name }}</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                {% for listing in offered_listings %}
+        <!-- Center Exchange Visual Indicator (⇄) -->
+        <div class="flex items-center justify-center -my-2 lg:my-0 lg:-mx-4 z-10">
+          <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-surface-border text-brand flex items-center justify-center shadow-md transition-transform hover:scale-105">
+            <span class="text-2xl font-bold tracking-tight select-none">⇄</span>
+          </div>
+        </div>
 
-                    <option value="{{ listing.id }}">
-                        {{ listing.book.title }}
-                        - {{ listing.book.author }}
-                    </option>
+        <!-- Right Column: Your Offer -->
+        <div class="flex-1 bg-white border border-surface-border rounded-2xl p-7 md:p-9 shadow-card flex flex-col justify-between">
+          <div>
+            <!-- Card Header Badge -->
+            <div class="flex items-center justify-between pb-5 border-b border-surface-border mb-6">
+              <span class="text-xs font-semibold uppercase tracking-wider text-content-primary bg-surface-cream border border-surface-border px-3 py-1 rounded-full">
+                Your Offer
+              </span>
+              <span class="text-xs text-content-subtle font-medium">From Your Collection</span>
+            </div>
 
-                {% endfor %}
+            <!-- Selection Field -->
+            <div class="space-y-4">
+              <label for="offered_listing_id" class="block text-sm font-semibold text-content-primary">
+                Choose a book from your listings
+              </label>
 
-            </select>
+              <div class="relative">
+                <select id="offered_listing_id" name="offered_listing_id" required class="custom-select w-full appearance-none bg-surface-cream border border-surface-border rounded-xl px-4 py-3.5 text-sm md:text-base text-content-primary font-medium focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all cursor-pointer">
+                  <option value="" disabled selected>— Select a book to trade —</option>
+                  {% for listing in offered_listings %}
+                  <option value="{{ listing.id }}">
+                    {{ listing.book.title }} — {{ listing.book.author }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
 
-            <button type="submit">
-                Send Exchange Request
+              <p class="text-xs text-content-subtle leading-relaxed">
+                The chosen copy remains in your library until the book owner approves the proposal.
+              </p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="mt-8 pt-6 border-t border-surface-border/70 flex flex-col sm:flex-row items-center gap-3">
+            <button type="submit" class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-brand text-white font-medium text-sm md:text-base hover:bg-brand-dark active:scale-[0.99] transition-all shadow-sm flex items-center justify-center gap-2">
+              <span>Send Exchange Request</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
             </button>
 
-        </form>
+            <a href="{{ url_for('listings.detail', listing_id=requested.id) }}" class="w-full sm:w-auto text-center py-3.5 px-5 rounded-xl border border-surface-border text-content-secondary hover:text-content-primary hover:bg-surface-cream text-sm font-medium transition-colors">
+              Back to Listing
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </form>
 
     {% else %}
+    <!-- Empty State: When user has no active exchange listings -->
+    <div class="max-w-xl mx-auto bg-white border border-surface-border rounded-2xl p-9 md:p-12 text-center shadow-card">
+      <div class="w-16 h-16 bg-brand-light text-brand rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
 
-        <p>You have no active exchange listings.</p>
+      <h2 class="font-serif text-2xl md:text-3xl font-bold text-content-primary mb-3">
+        You have no active exchange listings.
+      </h2>
+      
+      <p class="text-sm md:text-base text-content-secondary mb-8 max-w-md mx-auto leading-relaxed">
+        To initiate a direct 1-to-1 swap with <span class="font-semibold text-content-primary">{{ requested.seller.name }}</span> for <em class="text-content-primary">"{{ requested.book.title }}"</em>, you need at least one book listed in your catalogue to offer.
+      </p>
 
-        <a href="{{ url_for('listings.create') }}">
-            Create Listing
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="{{ url_for('listings.create') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-xl bg-brand text-white font-medium text-sm md:text-base hover:bg-brand-dark transition-all shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Create Listing</span>
         </a>
 
+        <a href="{{ url_for('listings.detail', listing_id=requested.id) }}" class="w-full sm:w-auto py-3.5 px-6 rounded-xl border border-surface-border text-content-secondary hover:text-content-primary hover:bg-surface-cream text-sm font-medium transition-colors">
+          Back to Listing
+        </a>
+      </div>
+    </div>
     {% endif %}
 
-    <hr>
+  </main>
 
-    <a href="{{ url_for(
-        'listings.detail',
-        listing_id=requested.id
-    ) }}">
-        Back to Listing
-    </a>
+  <!-- Minimal Footer -->
+  <footer class="w-full bg-white border-t border-surface-border py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-xs text-content-subtle">
+        &copy; 2025 BookLoop. All rights reserved.
+      </p>
+    </div>
+  </footer>
 
 </body>
 </html>
