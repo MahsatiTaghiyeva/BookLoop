@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Listings | BookLoop</title>
+</head>
+<body>
+    <h1>My Listings</h1>
+
+    <a href="{{ url_for('listings.create') }}">
+        Create New Listing
+    </a>
+
+    |
+
+    <a href="{{ url_for('listings.index') }}">
+        All Listings
+    </a>
+
+    <hr>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    {% for listing in listings %}
+        <div>
+            <h2>{{ listing.book.title }}</h2>
+
+            <p>Author: {{ listing.book.author }}</p>
+
+            <p>
+                Type:
+                {{ listing.listing_type.replace('_', ' ').title() }}
+            </p>
+
+            <p>
+                Condition:
+                {{ listing.condition.replace('_', ' ').title() }}
+            </p>
+
+            <p>Status: {{ listing.status.title() }}</p>
+
+            {% if listing.price is not none %}
+                <p>Price: ${{ listing.price }}</p>
+            {% else %}
+                <p>Available for exchange</p>
+            {% endif %}
+
+            <a href="{{ url_for('listings.detail',
+                                listing_id=listing.id) }}">
+                View Details
+            </a>
+
+            |
+
+            <a href="{{ url_for('listings.edit',
+                                listing_id=listing.id) }}">
+                Edit
+            </a>
+
+            {% if listing.status != 'unavailable' %}
+                <form
+                    method="POST"
+                    action="{{ url_for('listings.delete',
+                                       listing_id=listing.id) }}"
+                    onsubmit="return confirm('Remove this listing?');"
+                >
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <button type="submit">
+                        Delete
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+        <hr>
+    {% else %}
+        <p>You have no listings yet.</p>
+    {% endfor %}
+</body>
+</html>

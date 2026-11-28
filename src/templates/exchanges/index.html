@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Exchanges | BookLoop</title>
+</head>
+<body>
+
+    <h1>My Exchange Requests</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <a href="{{ url_for('listings.index') }}">
+        Back to Listings
+    </a>
+
+    {% macro action_button(exchange, action, label) %}
+
+        <form method="POST"
+              action="{{ url_for(
+                  'exchanges.update_status',
+                  exchange_id=exchange.id,
+                  action=action
+              ) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit">
+                {{ label }}
+            </button>
+
+        </form>
+
+    {% endmacro %}
+
+    <hr>
+
+    <h2>Received Requests</h2>
+
+    {% for exchange in received %}
+
+        <article>
+
+            <p>
+                From: {{ exchange.proposer.name }}
+            </p>
+
+            <p>
+                Offered:
+                {{ exchange.offered_listing.book.title }}
+            </p>
+
+            <p>
+                Requested:
+                {{ exchange.requested_listing.book.title }}
+            </p>
+
+            <p>
+                Status: {{ exchange.status.title() }}
+            </p>
+
+            {% if exchange.status == 'pending' %}
+
+                {{ action_button(exchange, 'accept', 'Accept') }}
+
+                {{ action_button(exchange, 'reject', 'Reject') }}
+
+            {% elif exchange.status == 'accepted' %}
+
+                {{ action_button(exchange, 'complete', 'Complete Exchange') }}
+
+                {{ action_button(exchange, 'cancel', 'Cancel') }}
+
+            {% endif %}
+
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No received requests.</p>
+
+    {% endfor %}
+
+    <h2>Sent Requests</h2>
+
+    {% for exchange in sent %}
+
+        <article>
+
+            <p>
+                To: {{ exchange.receiver.name }}
+            </p>
+
+            <p>
+                Offered:
+                {{ exchange.offered_listing.book.title }}
+            </p>
+
+            <p>
+                Requested:
+                {{ exchange.requested_listing.book.title }}
+            </p>
+
+            <p>
+                Status: {{ exchange.status.title() }}
+            </p>
+
+            {% if exchange.status in ['pending', 'accepted'] %}
+
+                {{ action_button(exchange, 'cancel', 'Cancel') }}
+
+            {% endif %}
+
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No sent requests.</p>
+
+    {% endfor %}
+
+</body>
+</html>

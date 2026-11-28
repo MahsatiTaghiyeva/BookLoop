@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Login — BookLoop</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#C8102E',
+              dark: '#A00D24',
+              hover: '#B00E28',
+              light: '#FDF2F4'
+            },
+            charcoal: '#222222',
+            subtle: '#777777',
+            borderLight: '#EEEEEE',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #FFFFFF;
+      color: #222222;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .form-input-focus:focus {
+      outline: none;
+      border-color: #C8102E;
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.08);
+    }
+  </style>
+<meta content="web_standard" name="shell-type"></head>
+<body class="min-h-screen bg-white text-charcoal selection:bg-[#C8102E]/10 selection:text-[#C8102E]">
+<div class="min-h-screen w-full flex flex-col lg:flex-row">
+<!-- LEFT COLUMN: Editorial Parisian Bookstore Visual (Desktop only) -->
+<div class="hidden lg:flex lg:w-1/2 relative bg-[#F9F9F9] overflow-hidden flex-col justify-between p-10 xl:p-14 border-r border-[#EEEEEE]">
+<!-- Background Image with Clean Treatment -->
+<img alt="Parisian bookstore literary setting with open books on marble table" class="absolute inset-0 w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/ALJJyrDU-sj77R_IlaZckbmWwfcG1kqaL4-gPkxEVpE5f9S5CPw-fgrhnu4ev6oFyujKVGslC60FXn4g4rs1J_m-KZMRpKBqeMtsl2wbXsuk76WXXoDvyOeqKmOaoZjZmjZvzzVZBLLaNH7DFMnQffU_WAdWNIEAeURPxQMPNq8foZ3E1cixuTpNEJPF2lHVcrbhoTWPFpE6BpYQlMffStcdVEsfd2Q3aEgSFifjFSFZBTKo6w">
+<!-- Subtle Soft Gradient Overlay for Depth and Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/10"></div>
+<!-- Top Branding Pill on Image -->
+<div class="relative z-10">
+<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs font-medium text-charcoal tracking-wide shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#C8102E]"></span>
+          Parisian Literary Heritage
+        </span>
+</div>
+<!-- Bottom Editorial Quote Card -->
+<div class="relative z-10 max-w-lg">
+<div class="backdrop-blur-md bg-white/95 rounded-2xl p-7 xl:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-white/80">
+<svg class="w-8 h-8 text-[#C8102E]/30 mb-3" fill="currentColor" viewBox="0 0 24 24">
+<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z"></path>
+</svg>
+<blockquote class="font-serif text-xl xl:text-2xl text-charcoal italic leading-relaxed">
+            “Every book has a story. Continue yours.”
+          </blockquote>
+<p class="mt-3 text-xs uppercase tracking-widest font-semibold text-[#777777]">
+            BookLoop Curated Community
+          </p>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Authentication Form Area -->
+<div class="w-full lg:w-1/2 flex flex-col justify-between min-h-screen bg-white">
+<!-- Top Utility Header -->
+<header class="w-full px-6 sm:px-10 lg:px-14 py-6 flex items-center justify-between border-b border-[#EEEEEE] lg:border-transparent">
+<a class="inline-flex items-center group transition-opacity hover:opacity-90" href="/">
+<img alt="BookLoop" class="h-7 sm:h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGnL4we8tJIEy-QGOvWgqAa2LhHbioIx7bHOuuu-66B0eFaxDYJIYIXCyW5SgPl37Cje4XiHCkdcR3RL-uOeaG5cUy0SMPlEV3mL9UxNb3jUuPnf9uRw-Sb8FWjTbRFO1CejB-i-InyWG2xMEHehUskmZCZ2O_w5x8aur_2XmnAP1h6pT8RWTyA736DZ9AqJhPYJnM65cQEi_HQbKp0Ipk1yRj4443HEDOzxZps45DBXl6h1LOwGoi8Q">
+</a>
+<div class="flex items-center gap-4 sm:gap-6">
+<a class="text-xs sm:text-sm font-medium text-[#777777] hover:text-[#222222] transition-colors" href="/books">
+            Browse Books
+          </a>
+<a class="text-xs sm:text-sm font-semibold text-[#C8102E] hover:text-[#A00D24] transition-colors" href="{{ url_for('auth.register') if url_for('auth.register') is defined else '#' }}">
+            Create Account
+          </a>
+</div>
+</header>
+<!-- Centered Authentication Form -->
+<main class="flex-1 flex items-center justify-center px-6 sm:px-10 lg:px-14 py-8 sm:py-12"><div class="flex flex-col w-full">
+<div class="w-full max-w-md mx-auto py-2 sm:py-6">
+<!-- Header Greeting -->
+<div class="mb-8">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F9F9F9] text-[#777777] text-xs font-medium tracking-wide uppercase mb-3 border border-[#EEEEEE]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#C8102E]"></span>
+EST. 2024 · BIBLIOPHILE SALON
+</div>
+<h1 class="font-serif text-3xl sm:text-[34px] font-bold text-[#222222] tracking-tight mb-2">Create an Account</h1>
+<p class="text-sm text-[#777777]">Join BookLoop to buy, sell, and exchange pre-loved books.</p>
+</div>
+<!-- Registration Form -->
+<form action="#" class="space-y-4" method="POST" onsubmit="event.preventDefault();">
+<!-- Full Name -->
+<div>
+<label class="block text-xs font-semibold text-[#222222] tracking-wider uppercase mb-1.5" for="fullName">
+Full Name
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#777777]">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<input class="w-full pl-10 pr-4 py-3 bg-[#FFFFFF] border border-[#EEEEEE] text-sm text-[#222222] rounded-lg shadow-sm placeholder:text-[#777777]/60 transition-all focus:outline-none focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E]" id="fullName" name="name" placeholder="Elena Vance" required="" type="text">
+</div>
+</div>
+<!-- Email Address -->
+<div>
+<label class="block text-xs font-semibold text-[#222222] tracking-wider uppercase mb-1.5" for="email">
+Email Address
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#777777]">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<input class="w-full pl-10 pr-4 py-3 bg-[#FFFFFF] border border-[#EEEEEE] text-sm text-[#222222] rounded-lg shadow-sm placeholder:text-[#777777]/60 transition-all focus:outline-none focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E]" id="email" name="email" placeholder="you@example.com" required="" type="email">
+</div>
+</div>
+<!-- Password -->
+<div>
+<label class="block text-xs font-semibold text-[#222222] tracking-wider uppercase mb-1.5" for="regPassword">
+Password
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#777777]">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<input class="w-full pl-10 pr-11 py-3 bg-[#FFFFFF] border border-[#EEEEEE] text-sm text-[#222222] rounded-lg shadow-sm placeholder:text-[#777777]/60 transition-all focus:outline-none focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E]" id="regPassword" name="password" placeholder="••••••••••••" required="" type="password">
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#777777] hover:text-[#222222] transition-colors" id="toggleRegPassword" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eyeIconReg">visibility</span>
+<span class="material-symbols-outlined text-[20px] hidden" id="eyeSlashIconReg">visibility_off</span>
+</button>
+</div>
+<p class="mt-1 text-xs text-[#777777] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+Must be at least 8 characters with letters &amp; numbers
+</p>
+</div>
+<!-- Confirm Password -->
+<div>
+<label class="block text-xs font-semibold text-[#222222] tracking-wider uppercase mb-1.5" for="confirmPassword">
+Confirm Password
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#777777]">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</div>
+<input class="w-full pl-10 pr-11 py-3 bg-[#FFFFFF] border border-[#EEEEEE] text-sm text-[#222222] rounded-lg shadow-sm placeholder:text-[#777777]/60 transition-all focus:outline-none focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E]" id="confirmPassword" name="confirm_password" placeholder="••••••••••••" required="" type="password">
+<button aria-label="Toggle confirm password visibility" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#777777] hover:text-[#222222] transition-colors" id="toggleConfirmPassword" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eyeIconConfirm">visibility</span>
+<span class="material-symbols-outlined text-[20px] hidden" id="eyeSlashIconConfirm">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Terms & Conditions Checkbox -->
+<div class="pt-2">
+<label class="flex items-start gap-3 cursor-pointer group select-none">
+<div class="relative flex items-center pt-0.5">
+<input class="w-4 h-4 rounded text-[#C8102E] border-[#EEEEEE] bg-[#FFFFFF] focus:ring-[#C8102E] focus:ring-offset-0 cursor-pointer transition-all" id="agreeTerms" name="terms" required="" type="checkbox">
+</div>
+<span class="text-xs text-[#777777] leading-relaxed">
+I agree to BookLoop’s
+<a class="text-[#C8102E] hover:text-[#A00D24] font-medium underline underline-offset-2 transition-colors" href="/terms">Terms of Service</a>
+and
+<a class="text-[#C8102E] hover:text-[#A00D24] font-medium underline underline-offset-2 transition-colors" href="/privacy">Privacy Policy</a>.
+</span>
+</label>
+</div>
+<!-- Submit CTA Button -->
+<div class="pt-3">
+<button class="w-full py-3.5 px-6 rounded-lg bg-[#C8102E] text-white text-sm font-semibold tracking-wide hover:bg-[#A00D24] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2 group" type="submit">
+<span>Create Account</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Subtle Editorial Separator -->
+<div class="relative my-7 flex items-center justify-center">
+<div class="w-full h-px bg-[#EEEEEE]"></div>
+<span class="absolute px-3 bg-white text-xs font-medium text-[#777777] uppercase tracking-widest">or</span>
+</div>
+<!-- Alternate Action / Sign In Navigation -->
+<div class="bg-[#F9F9F9] border border-[#EEEEEE] rounded-xl p-4 text-center">
+<p class="text-xs sm:text-sm text-[#777777]">
+Already have a BookLoop shelf?
+<a class="font-semibold text-[#C8102E] hover:text-[#A00D24] ml-1.5 transition-colors" href="/login">
+Log In
+</a>
+</p>
+</div>
+<!-- Provenance Community Note -->
+<div class="mt-6 flex items-center justify-center gap-2.5 px-3 py-2 rounded-lg bg-[#F9F9F9] border border-[#EEEEEE] text-[#777777] text-xs">
+<span class="material-symbols-outlined text-[#C8102E] text-[18px]">verified</span>
+<span>Every member is verified to keep exchanges genuine &amp; secure.</span>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    function setupToggle(toggleId, inputId, showIconId, hideIconId) {
+      const toggleBtn = document.getElementById(toggleId);
+      const input = document.getElementById(inputId);
+      const showIcon = document.getElementById(showIconId);
+      const hideIcon = document.getElementById(hideIconId);
+
+      if (toggleBtn && input && showIcon && hideIcon) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const isPassword = input.getAttribute('type') === 'password';
+          if (isPassword) {
+            input.setAttribute('type', 'text');
+            showIcon.classList.add('hidden');
+            hideIcon.classList.remove('hidden');
+          } else {
+            input.setAttribute('type', 'password');
+            showIcon.classList.remove('hidden');
+            hideIcon.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    setupToggle('toggleRegPassword', 'regPassword', 'eyeIconReg', 'eyeSlashIconReg');
+    setupToggle('toggleConfirmPassword', 'confirmPassword', 'eyeIconConfirm', 'eyeSlashIconConfirm');
+  })();
+</script></main>
+<!-- Discreet Right Column Footer -->
+<footer class="w-full px-6 sm:px-10 lg:px-14 py-6 border-t border-[#EEEEEE] text-xs text-[#777777] flex flex-col sm:flex-row items-center justify-between gap-3">
+<p class="text-[#777777]">
+          BookLoop — Buy, Sell &amp; Exchange Books.
+        </p>
+<div class="flex items-center gap-5">
+<a class="hover:text-[#222222] transition-colors" href="/terms">Terms</a>
+<a class="hover:text-[#222222] transition-colors" href="/privacy">Privacy</a>
+<a class="hover:text-[#222222] transition-colors" href="/help">Help</a>
+</div>
+</footer>
+</div>
+</div>
+<!-- Client-side Password Visibility Toggle Script -->
+<script>
+    (function() {
+      const toggleBtn = document.getElementById('togglePassword');
+      const passwordInput = document.getElementById('password');
+      const eyeIcon = document.getElementById('eyeIcon');
+      const eyeSlashIcon = document.getElementById('eyeSlashIcon');
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function() {
+          const isPassword = passwordInput.getAttribute('type') === 'password';
+          if (isPassword) {
+            passwordInput.setAttribute('type', 'text');
+            eyeIcon.classList.add('hidden');
+            eyeSlashIcon.classList.remove('hidden');
+          } else {
+            passwordInput.setAttribute('type', 'password');
+            eyeIcon.classList.remove('hidden');
+            eyeSlashIcon.classList.add('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

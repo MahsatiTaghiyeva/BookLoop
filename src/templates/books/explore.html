@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; background-color: #fcf9f8; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#f3f0ef",
+            "on-surface": "#1b1c1c",
+            "outline": "#8c7071",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "primary-container": "#800020",
+            "surface-container-lowest": "#ffffff",
+            "on-background": "#1b1c1c",
+            "tertiary-container": "#702032",
+            "secondary-container": "#ff7480",
+            "surface-tint": "#af2b3e",
+            "on-primary-fixed-variant": "#8e0f28",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "tertiary": "#53071e",
+            "on-secondary-fixed": "#40000c",
+            "surface-container-high": "#eae7e7",
+            "on-secondary-container": "#73061e",
+            "surface": "#fcf9f8",
+            "surface-variant": "#e5e2e1",
+            "inverse-surface": "#303030",
+            "tertiary-fixed": "#ffd9dd",
+            "secondary-fixed-dim": "#ffb3b5",
+            "surface-container-highest": "#e5e2e1",
+            "on-primary-container": "#ff828a",
+            "primary-fixed-dim": "#ffb3b5",
+            "secondary-fixed": "#ffdada",
+            "inverse-primary": "#ffb3b5",
+            "surface-dim": "#dcd9d9",
+            "on-tertiary-container": "#f4889a",
+            "primary": "#570013",
+            "surface-bright": "#fcf9f8",
+            "error-container": "#ffdad6",
+            "outline-variant": "#e0bfbf",
+            "surface-container-low": "#f6f3f2",
+            "on-secondary-fixed-variant": "#891a2c",
+            "background": "#fcf9f8",
+            "on-primary-fixed": "#40000b",
+            "primary-fixed": "#ffdada",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7c293b",
+            "on-tertiary-fixed": "#400013",
+            "on-surface-variant": "#584141",
+            "surface-container": "#f0eded",
+            "tertiary-fixed-dim": "#ffb2bc",
+            "secondary": "#a93342"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin-mobile": "1.25rem",
+            "margin": "3rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Playfair Display"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "title-lg": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-md": ["30px", { "lineHeight": "38px", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["38px", { "lineHeight": "46px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md border-b border-surface-variant shadow-sm">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-lg shrink-0">
+<a class="flex items-center gap-2.5 focus:outline-none" data-path="/" href="#">
+<img alt="BookLoop" class="h-10 md:h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUlkMGXVsn2OD8JXc7zWGMYhYpioPT9J_4-2aF5cXAhQ8G2-SBrfR0iJA6FPgJ2n1Y4o8DWrqAqO1U02-Xjdq7pY3UhjXBjqijYBEj5bmN0xwTO-OaX8TFcf28WqwICIk3bSDs2xl0kNwJU82ZLneb3jb4RakpzDTLi7hZXWaXMhLBm4GiLnCvSyRvqtuZunNae0AjqnadY0IO5EHbnOm4DuU6W7rnF6CDSJb2b4urWXkd1PhtbpDa3A"/>
+</a>
+</div>
+<div class="flex-1 max-w-xl hidden lg:block">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant/60 pointer-events-none text-[20px]">search</span>
+<input class="w-full pl-11 pr-12 py-2.5 bg-surface-container-low border border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:bg-surface-container-lowest transition-colors" placeholder="Search by title, author, ISBN..." type="search"/>
+<button class="absolute right-1.5 p-1.5 bg-primary-container hover:bg-primary text-on-primary rounded transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-7" data-active-classes="text-primary-container font-semibold border-b-2 border-primary-container pb-0.5">
+<a class="text-body-sm font-label-lg text-on-surface-variant hover:text-primary-container transition-colors" data-path="/" href="#">Home</a>
+<a class="text-body-sm font-label-lg text-on-surface-variant hover:text-primary-container transition-colors" data-path="/books" href="#">Browse Books</a>
+<a class="text-body-sm font-label-lg text-on-surface-variant hover:text-primary-container transition-colors" data-path="categories" href="#">Categories</a>
+<a class="text-body-sm font-label-lg text-on-surface-variant hover:text-primary-container transition-colors" data-path="book-exchange" href="#">Book Exchange</a>
+<a class="text-body-sm font-label-lg text-on-surface-variant hover:text-primary-container transition-colors" data-path="about-us" href="#">About Us</a>
+</nav>
+<div class="flex items-center gap-3 shrink-0">
+<button class="lg:hidden p-2 text-on-surface-variant hover:text-primary-container rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<a class="relative p-2 text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low rounded-lg transition-colors" data-path="wishlist" href="#">
+<span class="material-symbols-outlined text-[22px]">favorite</span>
+<span class="absolute top-1 right-1 bg-primary-container text-on-primary text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+</a>
+<a class="relative p-2 text-on-surface-variant hover:text-primary-container hover:bg-surface-container-low rounded-lg transition-colors" data-path="shopping-cart" href="#">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+<span class="absolute top-1 right-1 bg-primary-container text-on-primary text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</a>
+<a class="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-primary-container hover:bg-primary text-on-primary rounded-lg text-body-sm font-label-lg transition-colors" data-path="book-exchange" href="#">Sell / Exchange</a>
+<a class="pl-1 flex items-center" data-path="user-profile" href="#">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-surface-variant hover:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</a>
+</div>
+</div>
+</header>
+<main class="w-full pt-20 bg-background min-h-[calc(100vh-20rem)]">
+<div class="flex flex-col w-full bg-surface-container-lowest">
+<!-- Top Banner / Editorial Introduction -->
+<div class="w-full bg-surface-container-lowest pt-6 pb-6">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6">
+<div class="space-y-1.5 max-w-2xl">
+<div class="flex items-center gap-2 text-primary-container">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-semibold">The Reading Archive</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+            Find Your Next Favourite Book
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Explore books shared by readers, discover new stories, and find your next great read.
+          </p>
+</div>
+<div class="flex items-center gap-2 self-start md:self-end">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low font-label-md text-label-md text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+            Showing <strong class="text-on-surface font-semibold">1,248</strong> available books
+          </span>
+</div>
+</div>
+<!-- Compact Search & Horizontal Filter Bar -->
+<div class="bg-surface-container-low rounded-xl p-3 sm:p-4 shadow-sm space-y-3">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+<!-- Live Search Input -->
+<div class="relative flex-1 min-w-[260px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/70 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 font-body-sm text-body-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container/20 shadow-xs transition-all" id="book-search-input" placeholder="Search books or authors..." type="search"/>
+</div>
+<!-- Dropdowns Row -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 shrink-0">
+<!-- Category Dropdown -->
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest text-on-surface font-label-md text-label-md py-2.5 pl-3.5 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container/20 shadow-xs cursor-pointer">
+<option value="">Category: All</option>
+<option value="classics">Classics</option>
+<option selected="" value="fantasy">Fantasy &amp; Sci-Fi</option>
+<option value="thriller">Psychological Thriller</option>
+<option value="romance">Contemporary Romance</option>
+<option value="non-fiction">Self-Improvement</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">keyboard_arrow_down</span>
+</div>
+<!-- Condition Dropdown -->
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest text-on-surface font-label-md text-label-md py-2.5 pl-3.5 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container/20 shadow-xs cursor-pointer">
+<option value="">Condition: Any</option>
+<option value="collector">Collector's Edition</option>
+<option value="like-new">Like New</option>
+<option value="very-good">Very Good</option>
+<option value="good">Good</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">keyboard_arrow_down</span>
+</div>
+<!-- Price Range Dropdown -->
+<div class="relative col-span-2 sm:col-span-1">
+<select class="w-full appearance-none bg-surface-container-lowest text-on-surface font-label-md text-label-md py-2.5 pl-3.5 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container/20 shadow-xs cursor-pointer">
+<option value="">Price: Any</option>
+<option value="under-10">Under 10 AZN</option>
+<option selected="" value="10-20">10 - 20 AZN</option>
+<option value="20-35">20 - 35 AZN</option>
+<option value="35-plus">35+ AZN</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">keyboard_arrow_down</span>
+</div>
+</div>
+<!-- Grid / List Switcher -->
+<div class="flex items-center gap-1 self-end lg:self-center shrink-0 bg-surface-container-lowest p-1 rounded-lg shadow-xs">
+<button aria-label="Grid View" class="p-1.5 rounded bg-primary-container text-on-primary transition-colors flex items-center justify-center" title="Grid View">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button aria-label="List View" class="p-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-center" title="List View">
+<span class="material-symbols-outlined text-[18px]">view_list</span>
+</button>
+</div>
+</div>
+<!-- Active Filter Tags -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Active:</span>
+<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-xs group">
+            Fantasy &amp; Sci-Fi
+            <button class="w-4 h-4 rounded-full flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container transition-colors" title="Remove Fantasy &amp; Sci-Fi">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-xs group">
+            Under 20 AZN
+            <button class="w-4 h-4 rounded-full flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container transition-colors" title="Remove Under 20 AZN">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<button class="text-primary-container hover:text-primary font-label-md text-label-md font-semibold underline underline-offset-4 ml-1 transition-colors">
+            Reset all
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Catalog Grid Area (7 books per row on desktop) -->
+<div class="w-full bg-surface-container-lowest py-8">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Minimal Libraff-style 7-column Book Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-x-4 gap-y-8">
+<!-- Card 1: Harry Potter -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/harry-potter" href="#">
+<img alt="Harry Potter and the Philosopher's Stone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" src="https://lh3.googleusercontent.com/aida/ALJJyrDWx-7n6TgmanURb7ypVW354Pc41civH6_XsfVna1UJp0ycb70eZCRNKO2MhJsV_XfeJpyFcX2xMuq6zvRRYRVBEvkrwIs7aLLEW2n2wxxyTEfREM3cDOR59Ig-Lj-d_CpWG55FfcUETTa76IXh6y-FHznDohGijuzbW841LVO9lTmXDkExL2oN8KWKr2j4ZTogc-E5W85jkQBbkLUOY3OuMbaWoClU9oK0PbRZD6dQYw"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/harry-potter" href="#">
+              Harry Potter &amp; the Philosopher's Stone
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">J.K. Rowling</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>18.50 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">24.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 2: The Housemaid -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/the-housemaid" href="#">
+<img alt="The Housemaid" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" src="https://lh3.googleusercontent.com/aida/ALJJyrDNqU2TNKpoQAbQk1QIYhaw0gXmoed9-sRNQHUjaWzMduYsgHqMUqZ3w6Uh14cFxQhMEmWwuAPckBIh9Lpb1-oMrz-O_fNzb4hJJ46hx1kIamxBBgYHlqVTpL6T-LJ9rwTrWLrQ8_aLjSFfB7v2itdOrg3y5CtgAvNnMl2Qq9LR_OHQUhdG3Km1ZYX2aPXWVnC-gnaLU3TpOwg1V8GUPlPR9tA4dnsmdfyUejNyzOH7Xg"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/the-housemaid" href="#">
+              The Housemaid
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Freida McFadden</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>12.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">16.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Fourth Wing -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/fourth-wing" href="#">
+<img alt="Fourth Wing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" src="https://lh3.googleusercontent.com/aida/ALJJyrCsiJ13YPlEGc65xidkbqR_DEBDrLdwAcSU_FrZYXvY7jN_I4M8nEjYCqvHQWsukYQYTvk5c-rWzr_fhK6qrO1Wlz9p2iBmOGMM20izAf_gh5RfWfZtNvTSE9v2hSR2v8MG1cM5lH3-inMlfWO2DYm5Qf_VHail7iJmsRhyEGo7kxwaXeuu5xQ95a4q-ILTKsmRqYJbMj19F-UWbTVeAYnU7EAj9KIGPGRzFryO8b0N"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/fourth-wing" href="#">
+              Fourth Wing
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Rebecca Yarros</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>19.90 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">28.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 4: A Court of Thorns and Roses -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/acotar" href="#">
+<img alt="A Court of Thorns and Roses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" src="https://lh3.googleusercontent.com/aida/ALJJyrAGvivMOpltM66VICMz_giXYXUakun0qAyClI5Flj3nHJBnvdKsRcNcAULAr95MvxTLONAYOIU8vGIDSHpvfFYOUmcHwDaTKT6oxWGXmvc22QuBJ1kXNDmRGiElIDNiOMb8n4jKrQdGb8ZkHPBW22A1ZzHr2KDZ3ik3z8nZDQlJ8gu6wDQL8SZqrXO_yVxjv53-f_kqRI94lRoEl_8Ksm4c9Y44mE87E3JYb3D5daayEw"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/acotar" href="#">
+              A Court of Thorns &amp; Roses
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Sarah J. Maas</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>14.50 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">19.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 5: The Hunger Games -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/the-hunger-games" href="#">
+<img alt="The Hunger Games" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" src="https://lh3.googleusercontent.com/aida/ALJJyrCemgCtxOtSuicL25aDFW_rjr8HhvpBWVbdunbCwrQliTHK_jk1ppYSsICFLU5w14oCzUglPTeZLE2yTMYHaeNRq_3BkuTPaUcDCxYFgYvgFhe7JVcWKnYmBJi663W-K2On_S64SSLVGmSJIREE8_lnUuViq1gbUt5umz9Q_KYbb-Dg9rYHzXOkGoUlh-1YRmNRpJ0iwIchcd_7VpAQYR5yt4B66NHU4eJClqpxgENF"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/the-hunger-games" href="#">
+              The Hunger Games
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Suzanne Collins</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>11.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">15.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 6: It Ends with Us -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/it-ends-with-us" href="#">
+<img alt="It Ends with Us" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" src="https://lh3.googleusercontent.com/aida/ALJJyrB3icf3jVn5_27t0r0gvhJGfULPT7FJl83hFBFLiSK6cFYT7F0kJOquhtcOrMnLe6h-prv-JWTM-Ck3MluJuQrvpguprR87QiWr-yoLyC3C-ySinnkBYF0_cCTC3u_8fvFv7UQ_WBzZzWgWDBXdt-60PKJTpzOf0gWrL0mjs6ALhnHfPaK2YFqF80akN_SxqnjRpDtiBzgJuazcvis2ZsEPl6goFYXengyZY33D0VZscQ"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/it-ends-with-us" href="#">
+              It Ends with Us
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Colleen Hoover</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>13.50 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">17.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 7: The Little Prince -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/the-little-prince" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Classic editorial book cover for The Little Prince by Antoine de Saint-Exupery. Deep royal indigo watercolor universe filled with golden stars, a solitary tiny asteroid planet where the golden-haired Little Prince stands beside a single delicate crimson red rose. Elegant minimalist French typography in cream, timeless collector literary art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy_WMOuXMwsML32Vc9UcuJih6ONq3FH7hOQlzbY-sH-d96EzUNwIBG23x1mXDs74-_YQREExAh1YTb0a0vAaTxfPc0ZGe9DRlJjDGIaVKXIiaLm0-3MwNZF4IuQUaI95eOEKnFdyvBuQ_NzjHzYo3RoVftWR2WvYPFt7eAyAAWKhDcoURFsUknPuKmOOHVy9wQITvRh_EZRFCtX9Af7TMyC2A2DqmzYxF-Juu29Zw-"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/the-little-prince" href="#">
+              The Little Prince
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Antoine de Saint-Exupéry</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>9.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">12.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 8: The Hobbit -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/the-hobbit" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Atmospheric vintage book cover for The Hobbit by J.R.R. Tolkien. Deep emerald and forest green background with intricate gold leaf silhouettes of the Misty Mountains and the silhouette of Bilbo Baggins walking along an illuminated elven path. Crisp serif gold title lettering, fine archival binding edition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAagN8QkVp6wsCfircuuq0wFFgCoqYS1OalmnVEz7S5STN6WWfPIJq3ZmYcv02-v6owQVLNcGlW7kp0ExYrMDj6HqdHZm9XiRoSyQDS08wsVsYS3EhnzIqryGa_ow2bo3_48ICB8E4KeCwvqbqdEZsEan6e0G_NtMvzHlMe99fGWLz8oznzPjJJnefjREp0FA0cJVkmIWQqclRGdCGttAKeXFJebmQbpI1UyDqmthKA"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/the-hobbit" href="#">
+              The Hobbit
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">J.R.R. Tolkien</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>16.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">22.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 9: Gravity Falls Journal 3 -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/gravity-falls-journal-3" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Mysterious antiqued book cover for Gravity Falls Journal 3 by Alex Hirsch. Dark maroon leatherette texture with weathered golden corners and an embossed golden six-fingered hand with the bold number 3 centered in the palm. Grimoire aesthetic with faint arcane parchment sketches and dark burgundy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG3zPHUb0jHbnHrcsOrFc__zeAxhET2Mla2mYQ-dd9_Jo_tmXPP_yF5r7U9lc697uOJB6HPfAx4qSn_M1Ly7Q7qZpTfPHG1Eu0kBjTmUiO-Tmij3kudp1UE8GGQC4Fu-Q0PNggD73xaing-fq-qV5YTMaG6uai2JQ4KALElpQbmaHWGumWmQsRIVM0HHDs3enF_tetUM5kgrV4fCty0oF1_WkWPeBWgqJFNI0PkTYJ"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/gravity-falls-journal-3" href="#">
+              Gravity Falls: Journal 3
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Alex Hirsch</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>25.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">32.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 10: Thrawn -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/thrawn" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Science fiction book cover for Star Wars: Thrawn by Timothy Zahn. Sleek cold white Imperial uniform with glowing piercing red chiss eyes and chiseled blue features emerging from atmospheric galactic darkness. Elegant stark sci-fi serif typography in silver and crimson." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEXO3Z4YOXVVIIgnQuOlg-C2MqjKWO5Cu4asiwobU28lkMj66-oXLUh-Ha302AP-kSnmjKFrrHJUSq_nKUNPVWv1pjor8oduq-JbDahWuA-Oy7WNLeUUoa6Hcq5Tuu5951f_Lg1s5TWci5AMURK0kEFKrhFQiDdV_c56uEJvDoHumJd_2MhzD-jwFiSC-wjbJQtfZnx1epEGjCijUzlgkESJwMIqycm-BIDkQDzVXf"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/thrawn" href="#">
+              Star Wars: Thrawn
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Timothy Zahn</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>17.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">21.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 11: Atomic Habits -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/atomic-habits" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Clean minimalist book cover for Atomic Habits by James Clear. Crisp off-white paper canvas with scattered tiny stippled gold and black particles forming an atomic vortex. Bold stark black sans-serif typography, clean editorial design with high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiPQalI4NPQ50UHHxe2UUTl8UOSPy0cgjhhr-b8RRnEc1nVxsR2trKHPMlfbYdsKWSOp8Wf74s1-g1ltB5PAqJ2-h-eVA8cG_-je6krkQOwgHnk4FPOCjYqmWyU2D-ohlzvhJNd4y-7R69EY8ggQHXvmjdlcNByKc6Dp7tGjFmo964FP0aPzX2bNW_G2ANp7sSzChScCQHNP-I3gKlRcj96mOgPCHDbq4_AzVkUGNA"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/atomic-habits" href="#">
+              Atomic Habits
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">James Clear</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>15.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">19.50 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 12: The Alchemist -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/the-alchemist" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Mystical philosophical book cover for The Alchemist by Paulo Coelho. Warm glowing desert sands beneath a nocturnal deep sapphire sky with a golden sun and crescent moon motif. Ornate Mediterranean calligraphy and celestial geometric symbols in gold foil." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_I5sG6NljUxPcMzxt1kxJlUmEH_OniHW_w29GEQZ3hSqy01ZVBj1QaU5_L4JAhjh6Wm7SzysatwJDp_L43QhRUGv0BuxdP8l07JJuM8LYSOEeW-ndG0bf-gUiOx07Daw9gHJZnRfdQrX_9rnyCtgPL5VKuFl7aeFRanOhemPpKsON1Zpn76ZASdcP0G5Sco_RUP_LP8CjxD3dd5PIOJR9MdJQ4hogtylpz6Vnf3IP"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/the-alchemist" href="#">
+              The Alchemist
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Paulo Coelho</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>10.50 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">14.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 13: 1984 -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/1984" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Dystopian modernist book cover for 1984 by George Orwell. Minimalist brutalist layout featuring an austere stylized mechanical eye inside a camera lens, heavy dark charcoal tones with a singular stark crimson accent and bold condensed sans-serif lettering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFvWBKmSq-a5MpaTgM5tHGQ8fuqdpOubPlRGsHXGWUx_f29fU17Jtrjqe_n-iifzuLIrMSQKXciJg_mAdj-S0wccRw_FtEtTsys5qru1pv7JqDEbAH1g_rEmG6sPHRtnA3IZncvtCRdVtCxUoiS8oRw2b6Gagho5FGWQRtzQ4Kfav_o2TmLd3WruAFP6cDAyNbkdaaYNsEqKeTD1XEUIaKP4QSXr4oOOjhq4oddgCK"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/1984" href="#">
+              Nineteen Eighty-Four
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">George Orwell</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>9.50 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">13.00 AZN</span>
+</div>
+</div>
+</div>
+<!-- Card 14: Dune -->
+<div class="group flex flex-col relative">
+<div class="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-surface-container shadow-xs group-hover:shadow-md transition-all duration-300">
+<a class="block w-full h-full" data-path="/books/dune" href="#">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Monumental sci-fi book cover for Dune by Frank Herbert. Sweeping minimalist orange and ochre desert dunes with twin moons hanging low in a dusty purple evening sky, silhouettes of a distant spice harvester and giant sand ripples. Elegant golden serif typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaPtwYxJbf1AV0YzJIIhqjWfweDZr6t6WZB5VPd_yqAFvr84DjcrX0xis-VGKWE8MV0H48Yz_OcHxv0JtH0-d-nlIm7sjP7gkwmn9FDCVlJkvVsUgyt4_Oxs3t3sr7qGxzmSMR9p3tcWDT0iMOAdBIZP4A2MTHfBB0KXqSWmi4PF3Kn1Oesesq_UT2dpuY9GA66V3o5xkZ9Ul3hze9lITZy0_YhPrfpgJFZOBRDrji"/>
+</a>
+<button aria-label="Add to wishlist" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-on-surface/40 hover:bg-on-surface/70 backdrop-blur-sm text-white flex items-center justify-center transition-all duration-200" onclick="this.classList.toggle('text-primary-container'); this.classList.toggle('text-white');" title="Add to wishlist">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="pt-3 flex flex-col flex-1">
+<a class="font-title-lg text-[15px] leading-snug font-semibold text-on-surface hover:text-primary-container line-clamp-1 transition-colors" data-path="/books/dune" href="#">
+              Dune (Deluxe Edition)
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Frank Herbert</p>
+<div class="mt-2 flex items-baseline gap-2 font-label-lg text-label-lg font-semibold text-primary-container">
+<span>22.00 AZN</span>
+<span class="line-through text-on-surface-variant/50 font-normal text-body-sm text-[12px]">29.00 AZN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Shelf Highlight: Reader Exchange Spotlight -->
+<div class="mt-14 mb-8 bg-surface-container-low rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">published_with_changes</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Looking to exchange or sell your copies?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">List your books in less than 2 minutes and connect with readers throughout Baku.</p>
+</div>
+</div>
+<a class="shrink-0 px-6 py-2.5 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-lg shadow-xs hover:shadow-md transition-all" data-path="book-exchange" href="#">
+          Start an Exchange
+        </a>
+</div>
+<!-- Pagination Component -->
+<div class="py-8 flex items-center justify-center">
+<nav aria-label="Pagination" class="flex items-center gap-1.5 font-label-md text-label-md">
+<!-- Previous Button -->
+<a aria-label="Previous Page" class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</a>
+<!-- Page 1 (Active) -->
+<a aria-current="page" class="w-9 h-9 rounded-lg flex items-center justify-center bg-primary-container text-on-primary font-semibold shadow-xs" href="#">
+            1
+          </a>
+<!-- Page 2 -->
+<a class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors" href="#">
+            2
+          </a>
+<!-- Page 3 -->
+<a class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors" href="#">
+            3
+          </a>
+<!-- Page 4 -->
+<a class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors" href="#">
+            4
+          </a>
+<!-- Ellipsis -->
+<span class="w-7 h-9 flex items-center justify-center text-on-surface-variant">
+            …
+          </span>
+<!-- Last Page 18 -->
+<a class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors" href="#">
+            18
+          </a>
+<!-- Next Button -->
+<a aria-label="Next Page" class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const searchInput = document.getElementById('book-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const bookCards = document.querySelectorAll('.grid > .group');
+        
+        bookCards.forEach(card => {
+          const title = card.querySelector('a.font-title-lg')?.innerText.toLowerCase() || '';
+          const author = card.querySelector('p.font-body-sm')?.innerText.toLowerCase() || '';
+          if (title.includes(query) || author.includes(query)) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+  })();
+</script>
+</main>
+<footer class="w-full bg-surface-container-lowest border-t border-surface-variant">
+<div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center">
+<img alt="BookLoop" class="h-9 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUlkMGXVsn2OD8JXc7zWGMYhYpioPT9J_4-2aF5cXAhQ8G2-SBrfR0iJA6FPgJ2n1Y4o8DWrqAqO1U02-Xjdq7pY3UhjXBjqijYBEj5bmN0xwTO-OaX8TFcf28WqwICIk3bSDs2xl0kNwJU82ZLneb3jb4RakpzDTLi7hZXWaXMhLBm4GiLnCvSyRvqtuZunNae0AjqnadY0IO5EHbnOm4DuU6W7rnF6CDSJb2b4urWXkd1PhtbpDa3A"/>
+</div>
+<p class="text-body-sm text-on-surface-variant max-w-sm leading-relaxed">
+            A curated literary salon and authenticated circular exchange for discerning readers, bibliophiles, and rare volume collectors.
+          </p>
+<div class="pt-2">
+<p class="text-body-sm font-label-lg text-on-surface mb-1">The Chapter Notes</p>
+<p class="text-label-md text-on-surface-variant mb-2">Curated dispatches, rare catalog entries, and community trades.</p>
+<form class="flex max-w-md gap-2" onsubmit="event.preventDefault();">
+<input class="flex-1 px-3.5 py-2 bg-surface-container-low border border-surface-variant rounded-lg text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container" placeholder="Enter your email address..." type="email"/>
+<button class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary text-label-md font-label-lg rounded-lg transition-colors shrink-0" type="submit">Subscribe</button>
+</form>
+</div>
+</div>
+<div>
+<p class="text-body-sm font-label-lg text-on-surface mb-3">Explore Books</p>
+<ul class="space-y-2 text-label-md text-on-surface-variant">
+<li data-path="/books"><a class="hover:text-primary-container transition-colors" href="#">Browse All Books</a></li>
+<li data-path="/books"><a class="hover:text-primary-container transition-colors" href="#">First Editions</a></li>
+<li data-path="categories"><a class="hover:text-primary-container transition-colors" href="#">Fine Bindings</a></li>
+<li data-path="/books"><a class="hover:text-primary-container transition-colors" href="#">Modern Classics</a></li>
+<li data-path="categories"><a class="hover:text-primary-container transition-colors" href="#">Curator's Vault</a></li>
+</ul>
+</div>
+<div>
+<p class="text-body-sm font-label-lg text-on-surface mb-3">Community &amp; Exchange</p>
+<ul class="space-y-2 text-label-md text-on-surface-variant">
+<li data-path="book-exchange"><a class="hover:text-primary-container transition-colors" href="#">Exchange Ledger</a></li>
+<li data-path="book-exchange"><a class="hover:text-primary-container transition-colors" href="#">Provenance Verification</a></li>
+<li data-path="book-exchange"><a class="hover:text-primary-container transition-colors" href="#">Trade Valuation</a></li>
+<li data-path="about-us"><a class="hover:text-primary-container transition-colors" href="#">Literary Salons</a></li>
+<li data-path="book-exchange"><a class="hover:text-primary-container transition-colors" href="#">Collector Guidelines</a></li>
+</ul>
+</div>
+<div>
+<p class="text-body-sm font-label-lg text-on-surface mb-3">Support &amp; Protection</p>
+<ul class="space-y-2 text-label-md text-on-surface-variant">
+<li data-path="order-tracking"><a class="hover:text-primary-container transition-colors" href="#">Condition Guarantee</a></li>
+<li data-path="order-tracking"><a class="hover:text-primary-container transition-colors" href="#">White-Glove Shipping</a></li>
+<li data-path="about-us"><a class="hover:text-primary-container transition-colors" href="#">Provenance Claims</a></li>
+<li data-path="contact"><a class="hover:text-primary-container transition-colors" href="#">Concierge Support</a></li>
+<li data-path="privacy-policy"><a class="hover:text-primary-container transition-colors" href="#">Terms of Exchange</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-10 pt-4 border-t border-surface-variant flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+<p class="text-label-md text-on-surface-variant">© 2025 BookLoop Inc. All rights reserved.</p>
+<div class="flex items-center gap-4 text-label-md text-on-surface-variant">
+<a class="hover:text-primary-container transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a>
+<a class="hover:text-primary-container transition-colors" data-path="terms-of-service" href="#">Terms of Service</a>
+<a class="hover:text-primary-container transition-colors" data-path="provenance-standards" href="#">Provenance Standards</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
