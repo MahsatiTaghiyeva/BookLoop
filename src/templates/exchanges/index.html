@@ -1,131 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My Exchanges | BookLoop</title>
-</head>
-<body>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Request Book Exchange — BookLoop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet"/>
 
-    <h1>My Exchange Requests</h1>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#C8102E',
+              hover: '#a80c25',
+              subtle: '#FAF0F2'
+            },
+            canvas: '#FAFAF8',
+            surface: '#FFFFFF',
+            charcoal: '#222222',
+            muted: '#777777',
+            borderLight: '#EEEEEE'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAFAF8;
+      color: #222222;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Header -->
+  <header class="w-full bg-white border-b border-[#EEEEEE] sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a class="flex items-center gap-1.5 focus:outline-none" href="/">
+        <span class="font-serif text-2xl font-bold tracking-tight text-[#C8102E]">BookLoop</span>
+        <svg class="w-4 h-4 text-[#C8102E]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.083-8-12.178-8-5.096 0-5.096 8 0 8 5.095 0 7.083-8 12.178-8z"></path>
+        </svg>
+      </a>
+
+      <a class="text-sm font-medium text-[#777777] hover:text-[#222222] transition-colors flex items-center gap-1.5"
+         href="{{ url_for('listings.detail', listing_id=requested.id) }}">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Back to Listing
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-5 py-12 flex flex-col justify-center">
 
     {% for message in get_flashed_messages() %}
-        <p>{{ message }}</p>
+      <div class="mb-6 p-4 rounded-xl bg-red-50/80 border border-red-200 text-[#C8102E] text-sm text-center">
+        {{ message }}
+      </div>
     {% endfor %}
 
-    <a href="{{ url_for('listings.index') }}">
-        Back to Listings
-    </a>
+    <h1 class="font-serif text-3xl md:text-4xl font-bold text-[#222222] text-center mb-8">
+      Request Book Exchange
+    </h1>
 
-    {% macro action_button(exchange, action, label) %}
+    <!-- Requested Book Card -->
+    <div class="bg-white rounded-xl border border-[#EEEEEE] p-5 mb-5 flex items-center gap-4">
+      <div class="w-12 h-12 rounded-lg bg-[#FAFAF8] border border-[#EEEEEE] flex items-center justify-center flex-shrink-0 text-[#C8102E]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
 
-        <form method="POST"
-              action="{{ url_for(
-                  'exchanges.update_status',
-                  exchange_id=exchange.id,
-                  action=action
-              ) }}">
+      <div class="min-w-0 flex-1">
+        <h2 class="font-serif text-lg font-bold text-[#222222] truncate leading-tight">
+          {{ requested.book.title }}
+        </h2>
+        <p class="text-xs text-[#777777] mt-0.5">by {{ requested.book.author }}</p>
+        <p class="text-xs text-[#777777] mt-1">Offered by: {{ requested.seller.name }}</p>
+      </div>
+    </div>
 
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{ csrf_token() }}">
+    <!-- Exchange Form / Empty State -->
+    {% if offered_listings %}
+      <div class="bg-white rounded-xl border border-[#EEEEEE] p-6">
+        <form action="" class="space-y-6" method="POST">
+          <input name="csrf_token" type="hidden" value="{{ csrf_token() }}"/>
 
-            <button type="submit">
-                {{ label }}
+          <div>
+            <label class="block text-sm font-semibold text-[#222222] mb-2" for="offered_listing_id">
+              Choose Your Book
+            </label>
+
+            <div class="relative">
+              <select class="w-full appearance-none bg-white border border-[#E5E5E5] rounded-xl px-4 py-3.5 pr-10 text-sm text-[#222222] focus:outline-none focus:border-[#C8102E] focus:ring-1 focus:ring-[#C8102E] transition-all cursor-pointer"
+                      id="offered_listing_id" name="offered_listing_id" required>
+                <option disabled selected value="">Select a book from your listings</option>
+
+                {% for listing in offered_listings %}
+                  <option value="{{ listing.id }}">{{ listing.book.title }} — {{ listing.book.author }}</option>
+                {% endfor %}
+              </select>
+
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#888888]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
+            <button class="w-full sm:flex-1 bg-[#C8102E] hover:bg-[#a50d26] text-white font-medium py-3 px-6 rounded-xl text-sm transition-colors text-center shadow-sm"
+                    type="submit">
+              Send Exchange Request
             </button>
 
+            <a class="w-full sm:w-auto text-center px-6 py-3 border border-[#E5E5E5] hover:bg-neutral-50 text-[#222222] font-medium text-sm rounded-xl transition-colors"
+               href="{{ url_for('listings.detail', listing_id=requested.id) }}">
+              Back to Listing
+            </a>
+          </div>
         </form>
-
-    {% endmacro %}
-
-    <hr>
-
-    <h2>Received Requests</h2>
-
-    {% for exchange in received %}
-
-        <article>
-
-            <p>
-                From: {{ exchange.proposer.name }}
-            </p>
-
-            <p>
-                Offered:
-                {{ exchange.offered_listing.book.title }}
-            </p>
-
-            <p>
-                Requested:
-                {{ exchange.requested_listing.book.title }}
-            </p>
-
-            <p>
-                Status: {{ exchange.status.title() }}
-            </p>
-
-            {% if exchange.status == 'pending' %}
-
-                {{ action_button(exchange, 'accept', 'Accept') }}
-
-                {{ action_button(exchange, 'reject', 'Reject') }}
-
-            {% elif exchange.status == 'accepted' %}
-
-                {{ action_button(exchange, 'complete', 'Complete Exchange') }}
-
-                {{ action_button(exchange, 'cancel', 'Cancel') }}
-
-            {% endif %}
-
-        </article>
-
-        <hr>
+      </div>
 
     {% else %}
+      <div class="bg-white border border-[#EEEEEE] rounded-2xl p-8 text-center shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-red-50 text-[#C8102E] flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </div>
 
-        <p>No received requests.</p>
+        <h3 class="text-xl font-serif text-[#222222] mb-2">You have no active exchange listings.</h3>
+        <p class="text-sm text-[#777777] mb-6">List a book to exchange it with other avid readers.</p>
 
-    {% endfor %}
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a class="w-full sm:w-auto bg-[#C8102E] hover:bg-[#a50d26] text-white font-medium py-3 px-6 rounded-xl text-sm transition-colors text-center shadow-sm"
+             href="{{ url_for('listings.create') }}">
+            Create Listing
+          </a>
 
-    <h2>Sent Requests</h2>
+          <a class="w-full sm:w-auto text-center px-6 py-3 border border-[#E5E5E5] hover:bg-neutral-50 text-[#222222] font-medium text-sm rounded-xl transition-colors"
+             href="{{ url_for('listings.detail', listing_id=requested.id) }}">
+            Back to Listing
+          </a>
+        </div>
+      </div>
+    {% endif %}
 
-    {% for exchange in sent %}
+  </main>
 
-        <article>
-
-            <p>
-                To: {{ exchange.receiver.name }}
-            </p>
-
-            <p>
-                Offered:
-                {{ exchange.offered_listing.book.title }}
-            </p>
-
-            <p>
-                Requested:
-                {{ exchange.requested_listing.book.title }}
-            </p>
-
-            <p>
-                Status: {{ exchange.status.title() }}
-            </p>
-
-            {% if exchange.status in ['pending', 'accepted'] %}
-
-                {{ action_button(exchange, 'cancel', 'Cancel') }}
-
-            {% endif %}
-
-        </article>
-
-        <hr>
-
-    {% else %}
-
-        <p>No sent requests.</p>
-
-    {% endfor %}
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center text-xs text-[#777777] border-t border-[#EEEEEE] bg-white">
+    © 2025 BookLoop
+  </footer>
 
 </body>
 </html>
