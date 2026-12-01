@@ -18,7 +18,7 @@ class ProfileForm(FlaskForm):
         "About Me",
         validators=[
             Optional(),
-            Length(max=500),
+            Length(max=255),
         ],
     )
 
@@ -35,7 +35,7 @@ class ProfileForm(FlaskForm):
         validators=[
             Optional(),
             URL(message="Please enter a valid URL."),
-            Length(max=500),
+            Length(max=255),
         ],
     )
 

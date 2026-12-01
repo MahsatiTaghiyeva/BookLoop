@@ -1,327 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catalogue Form — BookLoop Admin</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            burgundy: {
-              DEFAULT: '#C8102E',
-              hover: '#a80d26',
-              light: '#fdf2f4',
-            },
-            charcoal: '#222222',
-            muted: '#777777',
-            borderLight: '#EEEEEE',
-            subtleCream: '#FAFAF8'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit' if item else 'Add' }} {{ kind|capitalize }} | BookLoop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #faf9f8; color: #222; font-family: Inter, sans-serif; }
+        header { background: white; border-bottom: 1px solid #eee; padding: 18px 5%; }
+        header a { color: #800020; text-decoration: none; font-weight: 600; }
+        main { max-width: 650px; margin: 45px auto; padding: 0 20px; }
+        h1 { font-family: "Playfair Display", serif; font-size: 32px; margin-bottom: 8px; }
+        .subtitle { color: #777; margin-bottom: 28px; }
+        .form-card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 30px; }
+        label { display: block; font-size: 14px; font-weight: 600; margin: 18px 0 8px; }
+        input, select, textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd;
+            border-radius: 7px; font: inherit; font-size: 14px;
+            background: white;
         }
-      }
-    }
-  </script>
-  <style>
-    /* Custom focus state */
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none;
-      border-color: #C8102E;
-      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
-    }
-  </style>
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: #800020;
+            box-shadow: 0 0 0 2px #80002018;
+        }
+        textarea { min-height: 110px; resize: vertical; }
+        .buttons { display: flex; gap: 12px; margin-top: 28px; }
+        .btn { display: inline-block; padding: 12px 20px; border: 0; border-radius: 7px; cursor: pointer; font: inherit; font-size: 14px; text-decoration: none; text-align: center; }
+        .btn-primary { background: #800020; color: white; }
+        .btn-primary:hover { background: #5e0018; }
+        .btn-secondary { background: #f2eeee; color: #555; }
+        .flash { background: #f4e8eb; color: #800020; padding: 12px; border-radius: 7px; margin-bottom: 16px; }
+        @media (max-width: 500px) {
+            .form-card { padding: 20px; }
+            .buttons { flex-direction: column; }
+        }
+    </style>
 </head>
-<body class="bg-[#FFFFFF] text-charcoal font-sans min-h-screen flex flex-col antialiased selection:bg-burgundy-light selection:text-burgundy">
+<body>
+<header>
+    <a href="{{ url_for('catalogue.index') }}">← Back to Catalogue</a>
+</header>
 
-  <!-- Sticky Minimal Header matching Catalogue Index -->
-  <header class="sticky top-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-borderLight px-6 sm:px-10 py-4 transition-all">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <!-- BookLoop Logo matching Screen 7 -->
-      <a href="/admin/catalogue" class="flex items-center gap-2 group focus:outline-none">
-        <span class="font-serif text-2xl font-bold text-burgundy tracking-tight">BookLoop</span>
-      </a>
+<main>
+    <h1>
+        {% if item %}Edit{% else %}Add{% endif %}
+        {{ kind|capitalize }}
+    </h1>
+    <p class="subtitle">
+        {% if kind == 'book' %}
+            Enter the book details below.
+        {% else %}
+            Enter the category details below.
+        {% endif %}
+    </p>
 
-      <!-- Back to Catalogue Link matching Screen 7 header -->
-      <a href="/admin/catalogue" class="inline-flex items-center text-sm font-medium text-charcoal hover:text-burgundy transition-colors py-1 group">
-        <svg class="w-4 h-4 mr-2 text-muted group-hover:text-burgundy transition-colors transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-        </svg>
-        Back to Catalogue
-      </a>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="form-card">
+
+        {% if kind == 'book' %}
+            <form method="POST"
+                  action="{{ url_for('catalogue.book_form', book_id=item.id) if item else url_for('catalogue.book_form') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="title">Book title *</label>
+                <input id="title" name="title" type="text"
+                       maxlength="200" required
+                       value="{{ item.title if item else request.form.get('title', '') }}">
+
+                <label for="author">Author *</label>
+                <input id="author" name="author" type="text"
+                       maxlength="150" required
+                       value="{{ item.author if item else request.form.get('author', '') }}">
+
+                <label for="category_id">Category *</label>
+                <select id="category_id" name="category_id" required>
+                    <option value="">Select a category</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}"
+                            {% if item and item.category_id == category.id %}
+                                selected
+                            {% elif request.form.get('category_id', '')|string == category.id|string %}
+                                selected
+                            {% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="isbn">ISBN</label>
+                <input id="isbn" name="isbn" type="text" maxlength="20"
+                       value="{{ item.isbn if item else request.form.get('isbn', '') }}">
+
+                <label for="publisher">Publisher</label>
+                <input id="publisher" name="publisher" type="text" maxlength="150"
+                       value="{{ item.publisher if item else request.form.get('publisher', '') }}">
+
+                <label for="publication_year">Publication year</label>
+                <input id="publication_year" name="publication_year"
+                       type="number" min="1" max="2026"
+                       value="{{ item.publication_year if item and item.publication_year else request.form.get('publication_year', '') }}">
+
+                <div class="buttons">
+                    <button class="btn btn-primary" type="submit">
+                        {{ 'Save Changes' if item else 'Add Book' }}
+                    </button>
+                    <a class="btn btn-secondary" href="{{ url_for('catalogue.index') }}">Cancel</a>
+                </div>
+            </form>
+
+        {% elif kind == 'category' %}
+            <form method="POST"
+                  action="{{ url_for('catalogue.category_form', category_id=item.id) if item else url_for('catalogue.category_form') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="name">Category name *</label>
+                <input id="name" name="name" type="text"
+                       maxlength="100" required
+                       value="{{ item.name if item else request.form.get('name', '') }}">
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"
+                          maxlength="500">{{ item.description if item else request.form.get('description', '') }}</textarea>
+
+                <div class="buttons">
+                    <button class="btn btn-primary" type="submit">
+                        {{ 'Save Changes' if item else 'Add Category' }}
+                    </button>
+                    <a class="btn btn-secondary" href="{{ url_for('catalogue.index') }}">Cancel</a>
+                </div>
+            </form>
+        {% endif %}
+
     </div>
-  </header>
-
-  <!-- Interactive Form Switcher (for previewing Book vs Category edit/add states) -->
-  <aside aria-label="Form mode switcher" class="max-w-2xl mx-auto w-full px-4 pt-8">
-    <div class="bg-subtleCream p-1 rounded-xl border border-borderLight flex items-center justify-center gap-1 text-xs">
-      <button type="button" id="tab-book-btn" onclick="switchFormMode('book')" class="flex-1 py-2 px-3 rounded-lg font-medium text-burgundy bg-white shadow-sm border border-borderLight/60 transition-all text-center">
-        Book Form View
-      </button>
-      <button type="button" id="tab-category-btn" onclick="switchFormMode('category')" class="flex-1 py-2 px-3 rounded-lg font-medium text-muted hover:text-charcoal transition-all text-center">
-        Category Form View
-      </button>
-    </div>
-  </aside>
-
-  <!-- Main Container (Centered, 650–700px width as specified) -->
-  <main class="flex-1 max-w-[680px] w-full mx-auto px-4 sm:px-6 py-6 pb-20">
-
-    <!-- ==================== BOOK FORM CONTAINER ==================== -->
-    <section id="book-form-section" class="transition-opacity duration-200">
-      <!-- Page Heading -->
-      <div class="mb-8 text-left">
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight" id="book-heading-text">
-          Add Book
-        </h1>
-        <p class="text-sm sm:text-base text-muted mt-2">
-          Enter the literary publication details to catalogue this title.
-        </p>
-      </div>
-
-      <!-- Clean Form Card -->
-      <div class="bg-white rounded-xl border border-borderLight shadow-sm p-6 sm:p-9">
-        <form id="bookForm" method="POST" action="/admin/catalogue/books/save" class="space-y-6">
-          
-          <!-- Hidden ID for edit state -->
-          <input type="hidden" name="book_id" id="book_id" value="">
-
-          <!-- Title Field (Required) -->
-          <div>
-            <label for="title" class="block text-sm font-medium text-charcoal mb-2">
-              Title <span class="text-burgundy">*</span>
-            </label>
-            <input 
-              type="text" 
-              name="title" 
-              id="title" 
-              required
-              placeholder="e.g. The Secret History"
-              value=""
-              class="form-input w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal placeholder-muted/60 transition-colors"
-            >
-          </div>
-
-          <!-- Author Field (Required) -->
-          <div>
-            <label for="author" class="block text-sm font-medium text-charcoal mb-2">
-              Author <span class="text-burgundy">*</span>
-            </label>
-            <input 
-              type="text" 
-              name="author" 
-              id="author" 
-              required
-              placeholder="e.g. Donna Tartt"
-              value=""
-              class="form-input w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal placeholder-muted/60 transition-colors"
-            >
-          </div>
-
-          <!-- Category Selector (Required dropdown) -->
-          <div>
-            <label for="category" class="block text-sm font-medium text-charcoal mb-2">
-              Category <span class="text-burgundy">*</span>
-            </label>
-            <div class="relative">
-              <select 
-                name="category" 
-                id="category" 
-                required
-                class="form-select w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal appearance-none pr-10 cursor-pointer transition-colors"
-              >
-                <option value="" disabled selected>Select a category</option>
-                <option value="Fiction &amp; Classics">Fiction &amp; Classics</option>
-                <option value="Dark Academia &amp; Gothic Fiction">Dark Academia &amp; Gothic Fiction</option>
-                <option value="Fantasy &amp; High Magic">Fantasy &amp; High Magic</option>
-                <option value="Science Fiction &amp; Dystopia">Science Fiction &amp; Dystopia</option>
-                <option value="Mystery &amp; Thriller">Mystery &amp; Thriller</option>
-                <option value="Academic &amp; Philosophy">Academic &amp; Philosophy</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-muted">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- ISBN Field -->
-          <div>
-            <label for="isbn" class="block text-sm font-medium text-charcoal mb-2">
-              ISBN
-            </label>
-            <input 
-              type="text" 
-              name="isbn" 
-              id="isbn" 
-              placeholder="e.g. 978-0140167771"
-              value=""
-              class="form-input w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal placeholder-muted/60 transition-colors font-mono text-xs sm:text-sm"
-            >
-          </div>
-
-          <!-- Two-column row for Publisher and Publication Year on desktop -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <!-- Publisher Field -->
-            <div>
-              <label for="publisher" class="block text-sm font-medium text-charcoal mb-2">
-                Publisher
-              </label>
-              <input 
-                type="text" 
-                name="publisher" 
-                id="publisher" 
-                placeholder="e.g. Alfred A. Knopf"
-                value=""
-                class="form-input w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal placeholder-muted/60 transition-colors"
-              >
-            </div>
-
-            <!-- Publication Year Field -->
-            <div>
-              <label for="publication_year" class="block text-sm font-medium text-charcoal mb-2">
-                Publication Year
-              </label>
-              <input 
-                type="number" 
-                name="publication_year" 
-                id="publication_year" 
-                min="1000" 
-                max="2099" 
-                placeholder="e.g. 1992"
-                value=""
-                class="form-input w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal placeholder-muted/60 transition-colors"
-              >
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="pt-4 border-t border-borderLight flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
-            <a 
-              href="/admin/catalogue" 
-              class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-borderLight text-charcoal text-sm font-medium hover:bg-subtleCream hover:border-gray-300 text-center transition-colors"
-            >
-              Cancel
-            </a>
-            <button 
-              type="submit" 
-              class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-burgundy hover:bg-burgundy-hover text-white text-sm font-medium shadow-sm transition-colors text-center"
-            >
-              Save Book
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== CATEGORY FORM CONTAINER ==================== -->
-    <section id="category-form-section" class="hidden transition-opacity duration-200">
-      <!-- Page Heading -->
-      <div class="mb-8 text-left">
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight" id="category-heading-text">
-          Add Category
-        </h1>
-        <p class="text-sm sm:text-base text-muted mt-2">
-          Create or edit a literature category for grouping books across the catalogue.
-        </p>
-      </div>
-
-      <!-- Clean Form Card -->
-      <div class="bg-white rounded-xl border border-borderLight shadow-sm p-6 sm:p-9">
-        <form id="categoryForm" method="POST" action="/admin/catalogue/categories/save" class="space-y-6">
-          
-          <!-- Hidden ID for edit state -->
-          <input type="hidden" name="category_id" id="category_id" value="">
-
-          <!-- Category Name (Required) -->
-          <div>
-            <label for="category_name" class="block text-sm font-medium text-charcoal mb-2">
-              Category Name <span class="text-burgundy">*</span>
-            </label>
-            <input 
-              type="text" 
-              name="category_name" 
-              id="category_name" 
-              required
-              placeholder="e.g. Dark Academia &amp; Gothic Fiction"
-              value=""
-              class="form-input w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal placeholder-muted/60 transition-colors"
-            >
-          </div>
-
-          <!-- Description (Multiline Textarea) -->
-          <div>
-            <label for="description" class="block text-sm font-medium text-charcoal mb-2">
-              Description
-            </label>
-            <textarea 
-              name="description" 
-              id="description" 
-              rows="4" 
-              placeholder="e.g. Collegiate obsession, classical humanities, and brooding psychological intrigue."
-              class="form-textarea w-full px-3.5 py-2.5 bg-white border border-borderLight rounded-lg text-sm text-charcoal placeholder-muted/60 transition-colors leading-relaxed"
-            ></textarea>
-            <p class="text-xs text-muted mt-1.5">A short descriptive summary displayed on category cards and catalogue indexes.</p>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="pt-4 border-t border-borderLight flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
-            <a 
-              href="/admin/catalogue" 
-              class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-borderLight text-charcoal text-sm font-medium hover:bg-subtleCream hover:border-gray-300 text-center transition-colors"
-            >
-              Cancel
-            </a>
-            <button 
-              type="submit" 
-              class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-burgundy hover:bg-burgundy-hover text-white text-sm font-medium shadow-sm transition-colors text-center"
-            >
-              Save Category
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Minimal Footer matching Catalogue Index page -->
-  <footer class="border-t border-borderLight bg-white py-6 px-6 mt-auto">
-    <div class="max-w-7xl mx-auto text-center sm:text-left text-xs text-muted">
-      &copy; 2025 BookLoop. All rights reserved.
-    </div>
-  </footer>
-
-  <!-- Interactive script for demo toggling -->
-  <script>
-    function switchFormMode(mode) {
-      const bookSec = document.getElementById('book-form-section');
-      const catSec = document.getElementById('category-form-section');
-      const bookBtn = document.getElementById('tab-book-btn');
-      const catBtn = document.getElementById('tab-category-btn');
-
-      if (mode === 'book') {
-        bookSec.classList.remove('hidden');
-        catSec.classList.add('hidden');
-        bookBtn.className = "flex-1 py-2 px-3 rounded-lg font-medium text-burgundy bg-white shadow-sm border border-borderLight/60 transition-all text-center";
-        catBtn.className = "flex-1 py-2 px-3 rounded-lg font-medium text-muted hover:text-charcoal transition-all text-center";
-      } else {
-        bookSec.classList.add('hidden');
-        catSec.classList.remove('hidden');
-        catBtn.className = "flex-1 py-2 px-3 rounded-lg font-medium text-burgundy bg-white shadow-sm border border-borderLight/60 transition-all text-center";
-        bookBtn.className = "flex-1 py-2 px-3 rounded-lg font-medium text-muted hover:text-charcoal transition-all text-center";
-      }
-    }
-  </script>
-
+</main>
 </body>
 </html>
+EOF

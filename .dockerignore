@@ -1,12 +1,35 @@
+# Python environments and generated files
 .venv/
 venv/
+env/
 __pycache__/
+**/__pycache__/
 *.py[cod]
+*.egg-info/
+
+# Testing artifacts
 .pytest_cache/
-.git/
-.env
-.vscode/
-.idea/
 .coverage
+.coverage.*
 htmlcov/
 
+# Git history
+.git/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local database files
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+*.sqlite
+*.sqlite3

@@ -73,6 +73,7 @@
       border-radius: 3px;
     }
   </style>
+<style>.listing-card h2{font-family:"Playfair Display",serif;font-size:1.25rem;line-height:1.5rem;font-weight:600;color:#1B1C1C;margin-bottom:.25rem}.listing-card:hover h2{color:#570013}</style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#FCF9F8] text-[#1B1C1C] antialiased selection:bg-[#FFD9DD] selection:text-[#570013]">
 
@@ -362,7 +363,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
           
           {% for listing in listings %}
-          <article class="bg-[#FFFFFF] border border-[#E5E2E1] rounded-[8px] p-5 shadow-sm hover:shadow-md hover:border-[#E0BFBF] transition-all flex flex-col justify-between group">
+          <article class="listing-card bg-[#FFFFFF] border border-[#E5E2E1] rounded-[8px] p-5 shadow-sm hover:shadow-md hover:border-[#E0BFBF] transition-all flex flex-col justify-between group>
             
             <div>
               <!-- Tasteful Neutral Book Cover Placeholder Area (no fake image variables) -->
@@ -403,11 +404,8 @@
               </div>
 
               <!-- Book Title in Playfair Display -->
-              <h3 class="font-serif-title text-xl font-semibold text-[#1B1C1C] group-hover:text-[#570013] transition-colors line-clamp-1 mb-1" title="{{ listing.book.title }}">
-                <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
-                  {{ listing.book.title }}
-                </a>
-              </h3>
+              <h2>{{ listing.book.title }}</h2>
+              <a class="text-xs font-semibold text-[#800020] hover:underline" href="{{ url_for('listings.detail', listing_id=listing.id) }}">View book details</a>
 
               <!-- Author -->
               <p class="text-sm text-[#584141] font-medium line-clamp-1 mb-3">
@@ -479,7 +477,7 @@
                 </svg>
               </div>
               <h3 class="font-serif-title text-2xl font-semibold text-[#1B1C1C] mb-2">
-                No books found
+                No listings found.
               </h3>
               <p class="text-sm text-[#584141] mb-6 leading-relaxed">
                 Try adjusting your search or filters to discover more books.

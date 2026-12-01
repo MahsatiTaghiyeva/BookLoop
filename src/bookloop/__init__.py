@@ -38,6 +38,15 @@ def create_app(config_class=Config):
 
     app.config.from_object(config_class)
 
+    # A production application must never run without a secret key.
+    if (
+        app.config.get("APP_ENV") == "production"
+        and not app.config.get("SECRET_KEY")
+    ):
+        raise RuntimeError(
+            "SECRET_KEY must be set when APP_ENV is production."
+        )
+
     os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
