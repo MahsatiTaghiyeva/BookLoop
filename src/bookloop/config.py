@@ -2,9 +2,14 @@ import os
 
 
 class Config:
-    SECRET_KEY = os.environ.get(
-        "SECRET_KEY",
-        "development-secret-key-change-before-production"
+    APP_ENV = os.environ.get("APP_ENV", "development").lower()
+
+    # Production must receive its secret key through the environment.
+    # Development keeps a fallback so the project is easy to run locally.
+    SECRET_KEY = os.environ.get("SECRET_KEY") or (
+        None
+        if APP_ENV == "production"
+        else "development-secret-key-change-before-production"
     )
 
     SQLALCHEMY_DATABASE_URI = os.environ.get(
@@ -13,3 +18,20 @@ class Config:
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # Session cookie security
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+
+    SESSION_COOKIE_SECURE = os.environ.get(
+        "SESSION_COOKIE_SECURE",
+        "true" if APP_ENV == "production" else "false"
+    ).lower() in ("true", "1", "yes", "on")
+
+    # Debug mode is disabled unless explicitly enabled.
+    DEBUG = os.environ.get("FLASK_DEBUG", "false").lower() in (
+        "true",
+        "1",
+        "yes",
+        "on"
+    )

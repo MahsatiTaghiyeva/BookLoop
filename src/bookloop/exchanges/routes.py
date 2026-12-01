@@ -9,7 +9,7 @@ from flask import (
 )
 
 from flask_login import current_user, login_required
-from sqlalchemy import or_
+from sqlalchemy import or_, update
 
 from src.bookloop.extensions import db
 from src.bookloop.models import Listing, ExchangeRequest
@@ -179,25 +179,46 @@ def update_status(exchange_id, action):
         if exchange.status != "pending":
             abort(400)
 
-        if not exchangeable(offered):
+        # Reserve both listings atomically.
+        # Both must still be active and support exchanges.
+        listing_ids = sorted([
+            offered.id,
+            requested.id,
+        ])
+
+        reserve_result = db.session.execute(
+            update(Listing)
+            .where(
+                Listing.id.in_(listing_ids),
+                Listing.status == "active",
+                Listing.listing_type.in_(EXCHANGE_TYPES),
+            )
+            .values(status="reserved")
+            .execution_options(synchronize_session=False)
+        )
+
+        # If either listing could not be reserved,
+        # roll back the transaction.
+        if reserve_result.rowcount != 2:
+            db.session.rollback()
             abort(400)
 
-        if not exchangeable(requested):
-            abort(400)
-
+        # Synchronize the loaded ORM objects.
         exchange.status = "accepted"
         offered.status = "reserved"
         requested.status = "reserved"
 
+        # Reject competing pending requests involving
+        # either of the reserved listings.
         competing_requests = ExchangeRequest.query.filter(
             ExchangeRequest.id != exchange.id,
             ExchangeRequest.status == "pending",
             or_(
                 ExchangeRequest.offered_listing_id.in_(
-                    [offered.id, requested.id]
+                    listing_ids
                 ),
                 ExchangeRequest.requested_listing_id.in_(
-                    [offered.id, requested.id]
+                    listing_ids
                 ),
             ),
         ).all()

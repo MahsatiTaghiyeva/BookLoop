@@ -306,6 +306,32 @@
       </div>
     </div>
   </footer>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const listingType = document.getElementById("listing_type");
+    const price = document.getElementById("price");
+
+    if (!listingType || !price) {
+      return;
+    }
+
+    function updatePriceField() {
+      const isExchangeOnly = listingType.value === "for_exchange";
+
+      if (isExchangeOnly) {
+        price.value = "";
+        price.disabled = true;
+      } else {
+        price.disabled = false;
+      }
+    }
+
+    listingType.addEventListener("change", updatePriceField);
+
+    // Also handle the listing's existing type when the page loads.
+    updatePriceField();
+  });
+</script>
 
 </body>
 </html>
