@@ -1,33 +1,47 @@
-# Python
+# Python bytecode and packaging
 __pycache__/
 *.py[cod]
+*.pyo
 *.egg-info/
 
-# Virtual environment
-venv/
+# Virtual environments
 .venv/
+venv/
+env/
+ENV/
 
-# Environment variables
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
-# Database
+# Local databases
 instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+*.sqlite
 *.sqlite3
 
-# Testing
+# Test and coverage artifacts
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+.tox/
+.nox/
 
-# IDE
+# IDE settings
 .vscode/
 .idea/
 
-# Operating system
+# Operating system and editor temporary files
 .DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
 
-# Python virtual environment
-/.venv/
-
-# User-uploaded listing images
+# Runtime user-uploaded listing images
 /src/bookloop/static/uploads/listings/
