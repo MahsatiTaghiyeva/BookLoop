@@ -1,3 +1,8 @@
+from src.bookloop.services.google_books import (
+    search_books,
+    save_book_from_google,
+    GoogleBooksError,
+)
 from flask import (
     render_template,
     redirect,
@@ -573,3 +578,104 @@ def my_favorites():
         "listings/favorites.html",
         favorites=favorites,
     )
+@listings_bp.route("/listings/api/books/search", methods=["GET"])
+@login_required
+def search_google_books():
+    """Search Google Books through the BookLoop backend."""
+
+    query = request.args.get("q", "").strip()
+
+    if not query:
+        return {
+            "success": False,
+            "message": "Please enter a book title, author, or ISBN.",
+            "books": [],
+        }, 400
+
+    try:
+        books = search_books(query, max_results=10)
+
+        return {
+            "success": True,
+            "books": books,
+        }, 200
+
+    except GoogleBooksError:
+        current_app.logger.exception(
+            "Google Books search failed."
+        )
+
+        return {
+            "success": False,
+            "message": "Book search is temporarily unavailable.",
+            "books": [],
+        }, 503
+
+@listings_bp.route(
+    "/listings/api/books/import",
+    methods=["POST"],
+)
+@login_required
+def import_google_book():
+    """Save a selected Google Books result into BookLoop."""
+
+    google_book = request.get_json(silent=True)
+
+    if not isinstance(google_book, dict):
+        return {
+            "success": False,
+            "message": "Invalid book information.",
+        }, 400
+
+    try:
+        book = save_book_from_google(google_book)
+
+        db.session.commit()
+
+        return {
+            "success": True,
+            "message": "Book added successfully.",
+            "book_id": book.id,
+            "title": book.title,
+            "author": book.author,
+        }, 201
+
+    except ValueError as error:
+        db.session.rollback()
+
+        return {
+            "success": False,
+            "message": str(error),
+        }, 400
+
+    except GoogleBooksError as error:
+        db.session.rollback()
+
+        return {
+            "success": False,
+            "message": str(error),
+        }, 400
+
+    except IntegrityError:
+        db.session.rollback()
+
+        current_app.logger.exception(
+            "Database integrity error while importing a book."
+        )
+
+        return {
+            "success": False,
+            "message": "This book could not be saved. Please try again.",
+        }, 409
+
+    except Exception:
+        db.session.rollback()
+
+        current_app.logger.exception(
+            "Unexpected error while importing a Google Books result."
+        )
+
+        return {
+            "success": False,
+            "message": "An unexpected error occurred.",
+        }, 500
