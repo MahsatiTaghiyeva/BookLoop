@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Propose a Book Exchange — BookLoop</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --burgundy: #800020;
+            --burgundy-dark: #650019;
+            --cream: #FAFAF8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: #292524;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .brand {
+            color: var(--burgundy);
+        }
+
+        .primary-button {
+            background: var(--burgundy);
+            color: white;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .primary-button:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-1px);
+        }
+
+        .primary-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .book-card {
+            border: 1px solid #e7e5e4;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .book-card:hover {
+            border-color: var(--burgundy);
+            box-shadow: 0 5px 18px rgba(128, 0, 32, 0.07);
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.10);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="bg-white border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+        <a href="{{ url_for('index') }}"
+           class="text-2xl font-bold brand"
+           style="font-family: 'Playfair Display', serif;">
+            BookLoop
+        </a>
+
+        <a href="{{ url_for('listings.detail', listing_id=requested.id) }}"
+           class="text-sm font-medium text-stone-600 hover:text-red-900 transition">
+            ← Back to book
+        </a>
+
+    </div>
+</header>
+
+
+<!-- Main content -->
+<main class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- Page heading -->
+    <div class="text-center mb-10">
+
+        <p class="text-sm uppercase tracking-widest brand font-semibold mb-3">
+            Share the love of reading
+        </p>
+
+        <h1 class="text-4xl md:text-5xl font-semibold text-stone-900 mb-4">
+            Propose a Book Exchange
+        </h1>
+
+        <p class="text-stone-500 max-w-xl mx-auto leading-relaxed">
+            Choose one of your books and offer it in exchange for the book
+            you would like to receive.
+        </p>
+
+    </div>
+
+
+    <!-- Exchange layout -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+        <!-- Requested book -->
+        <section class="bg-white rounded-2xl border border-stone-200 p-7 shadow-sm">
+
+            <div class="flex items-center gap-3 mb-6">
+
+                <div class="w-10 h-10 rounded-full flex items-center justify-center
+                            bg-red-50 text-red-900 font-bold">
+                    1
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold text-stone-900">
+                        Book you want
+                    </h2>
+
+                    <p class="text-sm text-stone-500">
+                        The book offered by another student
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="book-card rounded-xl p-5">
+
+                <div class="flex gap-5 items-start">
+
+                    <div class="w-24 h-32 flex-shrink-0 bg-stone-100 rounded-lg
+                                flex items-center justify-center overflow-hidden">
+
+                        {% if requested.book.cover_image %}
+                            <img
+                                src="{{ url_for('static', filename=requested.book.cover_image) }}"
+                                alt="{{ requested.book.title }}"
+                                class="w-full h-full object-cover"
+                            >
+                        {% else %}
+                            <span class="text-4xl">📚</span>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="flex-1">
+
+                        <span class="text-xs uppercase tracking-wider
+                                     font-semibold brand">
+                            Requested book
+                        </span>
+
+                        <h3 class="text-xl font-semibold text-stone-900 mt-2">
+                            {{ requested.book.title }}
+                        </h3>
+
+                        <p class="text-sm text-stone-500 mt-2">
+                            by {{ requested.book.author }}
+                        </p>
+
+                        <p class="text-sm text-stone-500 mt-3">
+                            Offered by
+                            <span class="font-semibold text-stone-700">
+                                {{ requested.seller.name }}
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Your offered book -->
+        <section class="bg-white rounded-2xl border border-stone-200 p-7 shadow-sm">
+
+            <div class="flex items-center gap-3 mb-6">
+
+                <div class="w-10 h-10 rounded-full flex items-center justify-center
+                            bg-red-50 text-red-900 font-bold">
+                    2
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold text-stone-900">
+                        Your book
+                    </h2>
+
+                    <p class="text-sm text-stone-500">
+                        Select a book you want to exchange
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% if offered_listings %}
+
+                <form
+                    method="POST"
+                    action="{{ url_for('exchanges.create', listing_id=requested.id) }}"
+                    id="exchangeForm"
+                    class="w-full"
+                >
+
+                    {{ csrf_token() }}
+
+                    <label for="offered_listing_id"
+                           class="block text-sm font-semibold text-stone-700 mb-3">
+                        Select your book
+                    </label>
+
+
+                    <select
+                        name="offered_listing_id"
+                        id="offered_listing_id"
+                        required
+                        class="w-full border border-stone-300 rounded-xl px-4 py-3
+                               text-stone-700 bg-white"
+                    >
+
+                        <option value="">
+                            Choose a book...
+                        </option>
+
+                        {% for listing in offered_listings %}
+
+                            <option value="{{ listing.id }}">
+                                {{ listing.book.title }} — {{ listing.book.author }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+
+                    <!-- Selected book preview -->
+                    <div id="selectedBook"
+                         class="hidden mt-5 p-4 rounded-xl bg-stone-50 border border-stone-200">
+
+                        <p class="text-xs uppercase tracking-wider
+                                  font-semibold brand mb-2">
+                            Selected book
+                        </p>
+
+                        <p id="selectedBookTitle"
+                           class="font-semibold text-stone-900">
+                        </p>
+
+                        <p id="selectedBookAuthor"
+                           class="text-sm text-stone-500 mt-1">
+                        </p>
+
+                    </div>
+
+
+                    <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-100">
+
+                        <p class="text-sm text-amber-900 leading-relaxed">
+                            <strong>Important:</strong>
+                            Make sure you select a book you are willing to
+                            exchange. The other student will receive your
+                            request and can accept or reject it.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="submitButton"
+                        disabled
+                        class="primary-button w-full mt-7 py-3.5 rounded-xl
+                               font-semibold disabled:opacity-50"
+                    >
+                        Send Exchange Request
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="text-center py-8">
+
+                    <div class="text-5xl mb-4">📖</div>
+
+                    <h3 class="text-xl font-semibold text-stone-900 mb-2">
+                        No books available
+                    </h3>
+
+                    <p class="text-sm text-stone-500 leading-relaxed mb-6">
+                        You need to have an active book listing available
+                        for exchange before you can send a request.
+                    </p>
+
+                    <a href="{{ url_for('listings.create') }}"
+                       class="primary-button inline-block px-6 py-3 rounded-xl
+                              font-semibold">
+                        Add a Book
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+
+    <!-- Bottom information -->
+    <div class="text-center mt-10">
+
+        <p class="text-sm text-stone-400">
+            BookLoop — Give your books a second life.
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- JavaScript -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("exchangeForm");
+    const select = document.getElementById("offered_listing_id");
+
+    const preview = document.getElementById("selectedBook");
+    const previewTitle = document.getElementById("selectedBookTitle");
+    const previewAuthor = document.getElementById("selectedBookAuthor");
+
+    const submitButton = document.getElementById("submitButton");
+
+    if (!form || !select) {
+        return;
+    }
+
+
+    // Update the selected book preview.
+    select.addEventListener("change", function () {
+
+        const selectedOption = select.options[select.selectedIndex];
+
+        if (!select.value) {
+
+            preview.classList.add("hidden");
+            submitButton.disabled = true;
+
+            return;
+        }
+
+        const bookDetails = selectedOption.text.split(" — ");
+
+        previewTitle.textContent = bookDetails[0] || selectedOption.text;
+        previewAuthor.textContent = bookDetails[1] || "";
+
+        preview.classList.remove("hidden");
+        submitButton.disabled = false;
+
+    });
+
+
+    // Validate and confirm before submitting.
+    form.addEventListener("submit", function (event) {
+
+        if (!select.value) {
+
+            event.preventDefault();
+
+            alert("Please select a book to exchange.");
+
+            select.focus();
+
+            return;
+        }
+
+        const confirmed = confirm(
+            "Are you sure you want to send this exchange request?"
+        );
+
+        if (!confirmed) {
+            event.preventDefault();
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

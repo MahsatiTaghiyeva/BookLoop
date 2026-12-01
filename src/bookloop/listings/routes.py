@@ -12,6 +12,7 @@ from src.bookloop.extensions import db
 from src.bookloop.models import Book, Listing
 from src.bookloop.listings import listings_bp
 from src.bookloop.listings.forms import ListingForm
+from wtforms import SelectChoice
 from src.bookloop.models import ListingImage
 from src.bookloop.listings.image_service import (
     save_listing_image,
@@ -50,7 +51,10 @@ def populate_book_choices(form):
     books = Book.query.order_by(Book.title).all()
 
     form.book_id.choices = [
-        (book.id, f"{book.title} - {book.author}")
+        SelectChoice(
+            value=str(book.id),
+            label=f"{book.title} - {book.author}",
+        )
         for book in books
     ]
 

@@ -10,6 +10,7 @@ class TestConfig:
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     WTF_CSRF_ENABLED = False
+    MAX_CONTENT_LENGTH = 6 * 1024 * 1024
 
 @pytest.fixture
 def app():

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit' if item else 'Add' }} {{ kind|capitalize }} | BookLoop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #faf9f8; color: #222; font-family: Inter, sans-serif; }
+        header { background: white; border-bottom: 1px solid #eee; padding: 18px 5%; }
+        header a { color: #800020; text-decoration: none; font-weight: 600; }
+        main { max-width: 650px; margin: 45px auto; padding: 0 20px; }
+        h1 { font-family: "Playfair Display", serif; font-size: 32px; margin-bottom: 8px; }
+        .subtitle { color: #777; margin-bottom: 28px; }
+        .form-card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 30px; }
+        label { display: block; font-size: 14px; font-weight: 600; margin: 18px 0 8px; }
+        input, select, textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd;
+            border-radius: 7px; font: inherit; font-size: 14px;
+            background: white;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: #800020;
+            box-shadow: 0 0 0 2px #80002018;
+        }
+        textarea { min-height: 110px; resize: vertical; }
+        .buttons { display: flex; gap: 12px; margin-top: 28px; }
+        .btn { display: inline-block; padding: 12px 20px; border: 0; border-radius: 7px; cursor: pointer; font: inherit; font-size: 14px; text-decoration: none; text-align: center; }
+        .btn-primary { background: #800020; color: white; }
+        .btn-primary:hover { background: #5e0018; }
+        .btn-secondary { background: #f2eeee; color: #555; }
+        .flash { background: #f4e8eb; color: #800020; padding: 12px; border-radius: 7px; margin-bottom: 16px; }
+        @media (max-width: 500px) {
+            .form-card { padding: 20px; }
+            .buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <a href="{{ url_for('catalogue.index') }}">← Back to Catalogue</a>
+</header>
+
+<main>
+    <h1>
+        {% if item %}Edit{% else %}Add{% endif %}
+        {{ kind|capitalize }}
+    </h1>
+    <p class="subtitle">
+        {% if kind == 'book' %}
+            Enter the book details below.
+        {% else %}
+            Enter the category details below.
+        {% endif %}
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="form-card">
+
+        {% if kind == 'book' %}
+            <form method="POST"
+                  action="{{ url_for('catalogue.book_form', book_id=item.id) if item else url_for('catalogue.book_form') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="title">Book title *</label>
+                <input id="title" name="title" type="text"
+                       maxlength="200" required
+                       value="{{ item.title if item else request.form.get('title', '') }}">
+
+                <label for="author">Author *</label>
+                <input id="author" name="author" type="text"
+                       maxlength="150" required
+                       value="{{ item.author if item else request.form.get('author', '') }}">
+
+                <label for="category_id">Category *</label>
+                <select id="category_id" name="category_id" required>
+                    <option value="">Select a category</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}"
+                            {% if item and item.category_id == category.id %}
+                                selected
+                            {% elif request.form.get('category_id', '')|string == category.id|string %}
+                                selected
+                            {% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="isbn">ISBN</label>
+                <input id="isbn" name="isbn" type="text" maxlength="20"
+                       value="{{ item.isbn if item else request.form.get('isbn', '') }}">
+
+                <label for="publisher">Publisher</label>
+                <input id="publisher" name="publisher" type="text" maxlength="150"
+                       value="{{ item.publisher if item else request.form.get('publisher', '') }}">
+
+                <label for="publication_year">Publication year</label>
+                <input id="publication_year" name="publication_year"
+                       type="number" min="1" max="2026"
+                       value="{{ item.publication_year if item and item.publication_year else request.form.get('publication_year', '') }}">
+
+                <div class="buttons">
+                    <button class="btn btn-primary" type="submit">
+                        {{ 'Save Changes' if item else 'Add Book' }}
+                    </button>
+                    <a class="btn btn-secondary" href="{{ url_for('catalogue.index') }}">Cancel</a>
+                </div>
+            </form>
+
+        {% elif kind == 'category' %}
+            <form method="POST"
+                  action="{{ url_for('catalogue.category_form', category_id=item.id) if item else url_for('catalogue.category_form') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="name">Category name *</label>
+                <input id="name" name="name" type="text"
+                       maxlength="100" required
+                       value="{{ item.name if item else request.form.get('name', '') }}">
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"
+                          maxlength="500">{{ item.description if item else request.form.get('description', '') }}</textarea>
+
+                <div class="buttons">
+                    <button class="btn btn-primary" type="submit">
+                        {{ 'Save Changes' if item else 'Add Category' }}
+                    </button>
+                    <a class="btn btn-secondary" href="{{ url_for('catalogue.index') }}">Cancel</a>
+                </div>
+            </form>
+        {% endif %}
+
+    </div>
+</main>
+</body>
+</html>
+EOF

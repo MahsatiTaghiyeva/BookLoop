@@ -28,3 +28,14 @@ def test_unknown_route_returns_404(client):
     response = client.get("/this-page-does-not-exist")
 
     assert response.status_code == 404
+
+
+
+def test_oversized_request_is_rejected(client):
+    response = client.post(
+        "/auth/login",
+        data=b"x=" + b"x" * (6 * 1024 * 1024 + 1),
+        content_type="application/x-www-form-urlencoded",
+    )
+
+    assert response.status_code == 413

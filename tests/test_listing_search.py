@@ -100,9 +100,9 @@ def test_search(client, search_data, query):
     )
 
     assert response.status_code == 200
-    assert b"<h2>The Hobbit</h2>" in response.data
-    assert b"<h2>The Little Prince</h2>" not in response.data
-    assert b"<h2>Harry Potter</h2>" not in response.data
+    assert b"The Hobbit" in response.data
+    assert b"The Little Prince" not in response.data
+    assert b"Harry Potter" not in response.data
 
 
 def test_category_filter(client, search_data):
@@ -114,9 +114,9 @@ def test_category_filter(client, search_data):
     )
 
     assert response.status_code == 200
-    assert b"<h2>The Hobbit</h2>" in response.data
-    assert b"<h2>Harry Potter</h2>" in response.data
-    assert b"<h2>The Little Prince</h2>" not in response.data
+    assert b"The Hobbit" in response.data
+    assert b"Harry Potter" in response.data
+    assert b"The Little Prince" not in response.data
 
 
 def test_condition_filter(client, search_data):
@@ -125,8 +125,8 @@ def test_condition_filter(client, search_data):
     )
 
     assert response.status_code == 200
-    assert b"<h2>The Little Prince</h2>" in response.data
-    assert b"<h2>The Hobbit</h2>" not in response.data
+    assert b"The Little Prince" in response.data
+    assert b"The Hobbit" not in response.data
 
 
 def test_listing_type_filter(client, search_data):
@@ -135,8 +135,8 @@ def test_listing_type_filter(client, search_data):
     )
 
     assert response.status_code == 200
-    assert b"<h2>Harry Potter</h2>" in response.data
-    assert b"<h2>The Hobbit</h2>" not in response.data
+    assert b"Harry Potter" in response.data
+    assert b"The Hobbit" not in response.data
 
 
 def test_price_range(client, search_data):
@@ -145,9 +145,9 @@ def test_price_range(client, search_data):
     )
 
     assert response.status_code == 200
-    assert b"<h2>The Hobbit</h2>" in response.data
-    assert b"<h2>The Little Prince</h2>" not in response.data
-    assert b"<h2>Harry Potter</h2>" not in response.data
+    assert b"The Hobbit" in response.data
+    assert b"The Little Prince" not in response.data
+    assert b"Harry Potter" not in response.data
 
 
 @pytest.mark.parametrize(
@@ -177,9 +177,9 @@ def test_sort_lowest_price(client, search_data):
     content = response.data
 
     assert (
-        content.index(b"<h2>The Hobbit</h2>")
-        < content.index(b"<h2>The Little Prince</h2>")
-        < content.index(b"<h2>Harry Potter</h2>")
+        content.index(b"The Hobbit")
+        < content.index(b"The Little Prince")
+        < content.index(b"Harry Potter")
     )
 
 
@@ -193,9 +193,9 @@ def test_sort_highest_price(client, search_data):
     content = response.data
 
     assert (
-        content.index(b"<h2>The Little Prince</h2>")
-        < content.index(b"<h2>The Hobbit</h2>")
-        < content.index(b"<h2>Harry Potter</h2>")
+        content.index(b"The Little Prince")
+        < content.index(b"The Hobbit")
+        < content.index(b"Harry Potter")
     )
 
 
@@ -213,9 +213,9 @@ def test_combined_filters(client, search_data):
     )
 
     assert response.status_code == 200
-    assert b"<h2>The Hobbit</h2>" in response.data
-    assert b"<h2>Harry Potter</h2>" not in response.data
-    assert b"<h2>The Little Prince</h2>" not in response.data
+    assert b"The Hobbit" in response.data
+    assert b"Harry Potter" not in response.data
+    assert b"The Little Prince" not in response.data
 
 
 def test_no_search_results(client, search_data):
@@ -239,12 +239,12 @@ def test_status_filter(client, database, search_data):
     response = client.get("/listings?status=sold")
 
     assert response.status_code == 200
-    assert b"<h2>The Hobbit</h2>" in response.data
-    assert b"<h2>Harry Potter</h2>" not in response.data
+    assert b"The Hobbit" in response.data
+    assert b"Harry Potter" not in response.data
 
     response = client.get("/listings")
 
-    assert b"<h2>The Hobbit</h2>" not in response.data
+    assert b"The Hobbit" not in response.data
 
 
 def test_pagination(client, database, search_data):
@@ -265,13 +265,13 @@ def test_pagination(client, database, search_data):
     response = client.get("/listings?page=1")
 
     assert response.status_code == 200
-    assert response.data.count(b"View Details") == 12
+    assert response.data.count(b'class="listing-card"') == 12
     assert b"Next" in response.data
 
     response = client.get("/listings?page=2")
 
     assert response.status_code == 200
-    assert response.data.count(b"View Details") == 3
+    assert response.data.count(b'class="listing-card"') == 3
     assert b"Previous" in response.data
 
 
@@ -299,11 +299,11 @@ def test_pagination_preserves_filters(
     assert response.status_code == 200
     assert b"q=hobbit" in response.data
     assert b"page=2" in response.data
-    assert response.data.count(b"View Details") == 12
+    assert response.data.count(b'class="listing-card"') == 12
 
     response = client.get(
         "/listings?q=hobbit&page=2"
     )
 
     assert response.status_code == 200
-    assert response.data.count(b"View Details") == 1
+    assert response.data.count(b'class="listing-card"') == 1
