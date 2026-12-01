@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace Listings — BookLoop</title>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#570013',
+              'primary-container': '#800020',
+              'on-primary': '#FFFFFF',
+              secondary: '#A93342',
+              'secondary-container': '#FF7480',
+              tertiary: '#53071E',
+              'tertiary-fixed': '#FFD9DD',
+              'surface-tint': '#AF2B3E',
+              bg: '#FCF9F8',
+              surface: '#FFFFFF',
+              'surface-low': '#F6F3F2',
+              'surface-container': '#F0EDED',
+              'surface-high': '#EAE7E7',
+              divider: '#E5E2E1',
+              text: '#1B1C1C',
+              'text-muted': '#584141',
+              outline: '#8C7071',
+              'outline-variant': '#E0BFBF',
+              error: '#BA1A1A'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          borderRadius: {
+            'custom': '8px',
+            'card': '8px',
+            'modal': '12px'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FCF9F8;
+      color: #1B1C1C;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F3F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E0BFBF;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FCF9F8] text-[#1B1C1C] antialiased selection:bg-[#FFD9DD] selection:text-[#570013]">
+
+  <!-- 3. LOGO AND HEADER -->
+  <header class="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E5E2E1] transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Brand Logo -->
+      <a href="{{ url_for('books.explore_books') }}" class="group flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#800020] rounded-lg p-1">
+        <!-- Burgundy infinity-loop symbol on the LEFT -->
+        <span class="w-9 h-9 rounded-full bg-[#FCF9F8] border border-[#E0BFBF] flex items-center justify-center text-[#570013] group-hover:border-[#800020] transition-colors shadow-sm">
+          <svg class="w-5 h-5 text-[#570013]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+          </svg>
+        </span>
+        <!-- Wordmark "BookLoop" on the RIGHT -->
+        <span class="font-serif-title font-semibold text-2xl tracking-tight text-[#570013] group-hover:text-[#800020] transition-colors">
+          BookLoop
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <!-- Explore Books (Always accessible) -->
+        <a href="{{ url_for('books.explore_books') }}" class="px-3.5 py-2 text-sm font-medium text-[#584141] hover:text-[#570013] hover:bg-[#F6F3F2] rounded-lg transition-colors">
+          Explore Books
+        </a>
+
+        <!-- Authenticated Navigation Links -->
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('listings.my_listings') }}" class="px-3.5 py-2 text-sm font-medium text-[#584141] hover:text-[#570013] hover:bg-[#F6F3F2] rounded-lg transition-colors">
+          My Listings
+        </a>
+        <a href="{{ url_for('listings.my_favorites') }}" class="px-3.5 py-2 text-sm font-medium text-[#584141] hover:text-[#570013] hover:bg-[#F6F3F2] rounded-lg transition-colors">
+          My Favorites
+        </a>
+        <a href="{{ url_for('exchanges.index') }}" class="px-3.5 py-2 text-sm font-medium text-[#584141] hover:text-[#570013] hover:bg-[#F6F3F2] rounded-lg transition-colors">
+          My Exchanges
+        </a>
+        <a href="{{ url_for('listings.create') }}" class="ml-2 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#570013] hover:bg-[#53071E] active:bg-[#800020] rounded-[8px] transition-all shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          <span>Create Listing</span>
+        </a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- 7. FLASH MESSAGES -->
+  {% for message in get_flashed_messages() %}
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full">
+    <div class="flex items-center gap-3 p-4 bg-[#FFD9DD] border border-[#E0BFBF] text-[#570013] rounded-[8px] text-sm shadow-sm" role="alert">
+      <svg class="w-5 h-5 flex-shrink-0 text-[#800020]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div class="font-medium flex-1">
+        {{ message }}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- MAIN WRAPPER -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+    <!-- MY LISTINGS INTRODUCTION -->
+    <section class="mb-10 pb-8 border-b border-[#E5E2E1]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block text-[11px] font-semibold tracking-widest text-[#800020] uppercase bg-[#FFD9DD] px-3 py-1 rounded-full mb-3">
+            YOUR BOOKLOOP COLLECTION
+          </span>
+          <h1 class="font-serif-title text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#1B1C1C] tracking-tight leading-tight">
+            My Listings
+          </h1>
+          <p class="mt-2 text-base text-[#584141] max-w-2xl leading-relaxed">
+            Manage your book listings, check their status, and keep your collection up to date.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 bg-[#F6F3F2] border border-[#E5E2E1] rounded-[8px] text-sm text-[#584141] self-start md:self-auto">
+          <svg class="w-4 h-4 text-[#800020]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <span>My Listings: <strong class="font-semibold text-[#1B1C1C]">{{ listings|length }}</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY LISTING CARDS -->
+    <section class="w-full">
+
+      <!-- 6. BOOK LISTING CARDS & 8. EMPTY STATE & 9. PAGINATION -->
+      <section class="lg:col-span-8 xl:col-span-9 w-full">
+
+        <!-- Active Listings Grid (3 cols desktop, 2 cols tablet, 1 col mobile) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+          {% for listing in listings %}
+          <article class="bg-[#FFFFFF] border border-[#E5E2E1] rounded-[8px] p-5 shadow-sm hover:shadow-md hover:border-[#E0BFBF] transition-all flex flex-col justify-between group">
+
+            <div>
+              <!-- Tasteful Neutral Book Cover Placeholder Area (no fake image variables) -->
+              <div class="relative w-full aspect-[4/3] rounded-[6px] bg-[#F6F3F2] border border-[#E5E2E1] flex flex-col items-center justify-center p-4 text-center overflow-hidden mb-4 group-hover:bg-[#F0EDED] transition-colors">
+                <!-- Status badge overlay -->
+                <div class="absolute top-2.5 left-2.5">
+                  <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-[4px] bg-[#F0EDED] text-[#584141] border border-[#E5E2E1]">
+                    {{ listing.status.title() }}
+                  </span>
+                </div>
+
+                <!-- Condition badge overlay -->
+                <div class="absolute top-2.5 right-2.5">
+                  <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-[4px] bg-[#FFD9DD] text-[#570013] border border-[#E0BFBF]">
+                    {{ listing.condition.replace('_', ' ').title() }}
+                  </span>
+                </div>
+
+                <!-- Architectural Book Emblem -->
+                <div class="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#E0BFBF] flex items-center justify-center text-[#800020] mb-2 shadow-xs group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-[#8C7071] tracking-wider uppercase">
+                  BookLoop Edition
+                </span>
+              </div>
+
+              <!-- Metadata & Badges -->
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold text-[#800020] uppercase tracking-wider truncate">
+                  {{ listing.book.category.name }}
+                </span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-[4px] bg-[#F0EDED] text-[#584141]">
+                  {{ listing.listing_type.replace('_', ' ').title() }}
+                </span>
+              </div>
+
+              <!-- Book Title in Playfair Display -->
+              <h3 class="font-serif-title text-xl font-semibold text-[#1B1C1C] group-hover:text-[#570013] transition-colors line-clamp-1 mb-1" title="{{ listing.book.title }}">
+                <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
+                  {{ listing.book.title }}
+                </a>
+              </h3>
+
+              <!-- Author -->
+              <p class="text-sm text-[#584141] font-medium line-clamp-1 mb-3">
+                by {{ listing.book.author }}
+              </p>
+
+              <!-- Seller Information -->
+              <div class="flex items-center gap-1.5 text-xs text-[#584141] mb-4 pb-3 border-b border-[#E5E2E1]">
+                <svg class="w-3.5 h-3.5 text-[#8C7071]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                <span>Offered by <span class="font-medium text-[#1B1C1C]">{{ listing.seller.name }}</span></span>
+              </div>
+            </div>
+
+            <!-- Price & Actions Footer -->
+            <div>
+              <!-- Price logic MUST remain strictly preserved (no assumed currency) -->
+              <div class="mb-4">
+                {% if listing.price is not none %}
+                <div class="flex items-baseline gap-1">
+                  <span class="text-xs text-[#584141]">Price:</span>
+                  <span class="text-lg font-bold text-[#570013] font-serif-title">{{ listing.price }}</span>
+                </div>
+                {% else %}
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#800020] bg-[#FFD9DD] px-2.5 py-1 rounded-[4px]">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                  </svg>
+                  <span>Available for exchange</span>
+                </div>
+                {% endif %}
+              </div>
+
+              <!-- Action Links Cluster -->
+              <div class="space-y-2">
+                <a
+                  href="{{ url_for('listings.detail', listing_id=listing.id) }}"
+                  class="w-full py-2 px-3 bg-[#F6F3F2] hover:bg-[#570013] text-[#1B1C1C] hover:text-white text-xs font-semibold rounded-[8px] transition-all text-center block border border-[#E5E2E1] hover:border-[#570013]"
+                >
+                  View Details
+                </a>
+
+                <!-- Request Exchange action only when original Jinja condition is met -->
+                {% if current_user.is_authenticated and current_user.id != listing.seller_id and listing.status == 'active' and listing.listing_type in ['for_exchange', 'sale_or_exchange'] %}
+                <a
+                  href="{{ url_for('exchanges.create', listing_id=listing.id) }}"
+                  class="w-full py-2 px-3 bg-[#570013] hover:bg-[#53071E] active:bg-[#800020] text-white text-xs font-semibold rounded-[8px] transition-all text-center flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                  </svg>
+                  <span>Request Exchange</span>
+                </a>
+                {% endif %}
+              </div>
+
+            </div>
+
+          </article>
+          {% else %}
+
+          <!-- 8. BEAUTIFUL EMPTY STATE -->
+          <div class="col-span-full bg-[#FFFFFF] border border-[#E5E2E1] rounded-[8px] p-12 text-center shadow-sm">
+            <div class="max-w-md mx-auto">
+              <div class="w-16 h-16 rounded-full bg-[#FFD9DD] border border-[#E0BFBF] flex items-center justify-center text-[#570013] mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+              </div>
+              <h3 class="font-serif-title text-2xl font-semibold text-[#1B1C1C] mb-2">
+                You have no listings yet.
+              </h3>
+              <p class="text-sm text-[#584141] mb-6 leading-relaxed">
+                You have not created any book listings yet. Start sharing your books with the BookLoop community.
+              </p>
+              <a
+                href="{{ url_for('listings.create') }}"
+                class="inline-flex items-center justify-center px-5 py-2.5 bg-[#570013] hover:bg-[#53071E] active:bg-[#800020] text-white text-xs font-semibold rounded-[8px] transition-all shadow-sm"
+              >
+                Create Your First Listing
+              </a>
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+
+      </section>
+
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="mt-auto bg-[#FFFFFF] border-t border-[#E5E2E1] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-serif-title font-semibold text-lg text-[#570013]">
+          BookLoop
+        </span>
+        <span class="text-[#E0BFBF]">|</span>
+        <span class="text-xs text-[#584141]">
+          Curated Second-Hand Literary Marketplace
+        </span>
+      </div>
+      <p class="text-xs text-[#584141]">
+        &copy; 2025 BookLoop. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
+ bu kodda ne sehvdirki? mence bu daha qesengdi

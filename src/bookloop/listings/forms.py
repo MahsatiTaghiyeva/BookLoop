@@ -3,6 +3,7 @@ from decimal import Decimal
 from flask_wtf import FlaskForm
 from wtforms import (
     SelectField,
+    SelectChoice,
     DecimalField,
     TextAreaField,
     SubmitField,
@@ -26,9 +27,9 @@ class ListingForm(FlaskForm):
     listing_type = SelectField(
         "Listing Type",
         choices=[
-            ("for_sale", "For Sale"),
-            ("for_exchange", "For Exchange"),
-            ("sale_or_exchange", "Sale or Exchange"),
+            SelectChoice("for_sale", "For Sale"),
+            SelectChoice("for_exchange", "For Exchange"),
+            SelectChoice("sale_or_exchange", "Sale or Exchange"),
         ],
         validators=[DataRequired()],
     )
@@ -36,11 +37,11 @@ class ListingForm(FlaskForm):
     condition = SelectField(
         "Book Condition",
         choices=[
-            ("new", "New"),
-            ("like_new", "Like New"),
-            ("good", "Good"),
-            ("acceptable", "Acceptable"),
-            ("poor", "Poor"),
+            SelectChoice("new", "New"),
+            SelectChoice("like_new", "Like New"),
+            SelectChoice("good", "Good"),
+            SelectChoice("acceptable", "Acceptable"),
+            SelectChoice("poor", "Poor"),
         ],
         validators=[DataRequired()],
     )
