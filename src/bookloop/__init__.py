@@ -72,7 +72,38 @@ def create_app(config_class=Config):
 
     @app.route("/")
     def index():
-        return render_template("index.html")
+        from flask_login import current_user
+        from src.bookloop.models import Listing, Favorite
+
+        listings = (
+            Listing.query
+            .filter_by(status="active")
+            .order_by(
+                Listing.created_at.desc(),
+                Listing.id.desc()
+            )
+            .limit(14)
+            .all()
+        )
+
+        favorite_ids = set()
+
+        if current_user.is_authenticated:
+            favorites = Favorite.query.filter_by(
+                user_id=current_user.id
+            ).all()
+
+            favorite_ids = {
+                favorite.listing_id
+                for favorite in favorites
+            }
+
+        return render_template(
+            "index.html",
+            listings=listings,
+            favorite_ids=favorite_ids,
+            favorite_count=len(favorite_ids),
+        )
 
     @app.route("/greet/<name>")
     def greet(name):

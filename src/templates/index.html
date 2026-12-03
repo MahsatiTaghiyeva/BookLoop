@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;background-color:#ffffff;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#800020", "inverse-on-surface": "#f3f0ef", "on-error": "#ffffff", "surface-container-high": "#eae7e7", "primary": "#570013", "on-tertiary-fixed": "#400013", "on-secondary-fixed-variant": "#891a2c", "on-error-container": "#93000a", "tertiary-fixed": "#ffd9dd", "inverse-primary": "#ffb3b5", "primary-fixed": "#ffdada", "surface-tint": "#af2b3e", "on-primary-container": "#ff828a", "surface-dim": "#dcd9d9", "secondary-fixed": "#ffdada", "on-surface-variant": "#584141", "on-secondary-container": "#73061e", "secondary-container": "#ff7480", "on-surface": "#1b1c1c", "inverse-surface": "#303030", "surface-variant": "#e5e2e1", "surface-container-low": "#f6f3f2", "on-secondary-fixed": "#40000c", "surface-container": "#f0eded", "tertiary-fixed-dim": "#ffb2bc", "surface": "#ffffff", "on-primary-fixed": "#40000b", "on-secondary": "#ffffff", "surface-container-highest": "#e5e2e1", "surface-bright": "#ffffff", "secondary": "#a93342", "on-background": "#1b1c1c", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "background": "#ffffff", "on-primary-fixed-variant": "#8e0f28", "primary-fixed-dim": "#ffb3b5", "error": "#ba1a1a", "outline": "#8c7071", "outline-variant": "#e0bfbf", "on-tertiary-container": "#f4889a", "tertiary": "#53071e", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ffb3b5", "tertiary-container": "#702032", "on-tertiary-fixed-variant": "#7c293b", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "margin": "3rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "space-xl": "2.5rem" }, "fontFamily": { "body-sm": [ "Inter" ], "headline-sm": [ "Playfair Display" ], "display-lg": [ "Playfair Display" ], "body-md": [ "Inter" ], "headline-md": [ "Playfair Display" ], "label-lg": [ "Inter" ], "headline-lg": [ "Playfair Display" ], "label-sm": [ "Inter" ], "body-lg": [ "Inter" ], "title-lg": [ "Playfair Display" ], "headline-lg-mobile": [ "Playfair Display" ], "display-lg-mobile": [ "Playfair Display" ], "label-md": [ "Inter" ] } } } };</script><title>BookLoop | Your Online Book Marketplace</title></head><body class="bg-white font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm"><div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><a class="flex items-center gap-2 focus:outline-none" data-path="home" href="{{ url_for('index') }}"><img alt="BookLoop Logo" class="h-9 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-QTEnbGexsHz9YszrGltj-vL9LP-JJ12fVqVQxWJfLbTRGG6nLvez1Ev2LBnB0r-bcf0cfACA2xHCJrE7LAsTTIJ8z0QGpaa8cLc4RzbIU0RiK4eBIqzj7pZmstWDNgv2ESQIqGQDY3_gt75Baj3OungH_ItRw2W6v13AgMfw92DFWAO9m8-o_7ifVYaHzRLwE_23nL2RDSnrWXsDxrSaa18VtPA7vAt4GdTg8LooOi_iAPsK6nUCA"/><span class="font-title-lg text-title-lg text-primary tracking-tight hidden sm:inline-block font-semibold">BookLoop</span></a></div><div class="flex-1 max-w-xl hidden lg:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-gray-400 pointer-events-none text-[20px]">search</span><input class="w-full pl-11 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-gray-400 focus:outline-none focus:border-primary-container focus:bg-white transition-colors" placeholder="Search by title, author, ISBN..." type="search"/><button class="absolute right-1.5 p-1.5 bg-primary-container hover:bg-primary text-on-primary rounded transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div><nav class="hidden xl:flex items-center gap-7"><a aria-current="page" class="transition-colors text-primary font-semibold text-sm border-b-2 border-primary-container pb-1" data-path="home" href="{{ url_for('index') }}">Home</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="browse-books" href="{{ url_for('books.explore_books') }}">Browse Books</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="categories" href="{{ url_for('books.explore_books') }}">Categories</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Book Exchange</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="about-us" href="{{ url_for('index') }}#about">About Us</a></nav><div class="flex items-center gap-3 shrink-0"><button class="lg:hidden p-2 text-gray-700 hover:text-primary rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="wishlist" href="{{ url_for('listings.my_favorites') }}"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span></a><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="shopping-cart" href="{{ url_for('listings.index') }}"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span></a><a class="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-primary-container hover:bg-primary text-white rounded-lg text-sm font-medium transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Sell / Exchange</a><a class="pl-1 flex items-center" data-path="user-profile" href="{{ url_for('profiles.view_profile') if current_user.is_authenticated else url_for('auth.login') }}"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-gray-200 hover:ring-primary transition-all"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></a></div></div></header><main class="w-full pt-20 bg-white min-h-[calc(100vh-20rem)]"><div class="w-full bg-white text-on-surface">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;background-color:#ffffff;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#800020", "inverse-on-surface": "#f3f0ef", "on-error": "#ffffff", "surface-container-high": "#eae7e7", "primary": "#570013", "on-tertiary-fixed": "#400013", "on-secondary-fixed-variant": "#891a2c", "on-error-container": "#93000a", "tertiary-fixed": "#ffd9dd", "inverse-primary": "#ffb3b5", "primary-fixed": "#ffdada", "surface-tint": "#af2b3e", "on-primary-container": "#ff828a", "surface-dim": "#dcd9d9", "secondary-fixed": "#ffdada", "on-surface-variant": "#584141", "on-secondary-container": "#73061e", "secondary-container": "#ff7480", "on-surface": "#1b1c1c", "inverse-surface": "#303030", "surface-variant": "#e5e2e1", "surface-container-low": "#f6f3f2", "on-secondary-fixed": "#40000c", "surface-container": "#f0eded", "tertiary-fixed-dim": "#ffb2bc", "surface": "#ffffff", "on-primary-fixed": "#40000b", "on-secondary": "#ffffff", "surface-container-highest": "#e5e2e1", "surface-bright": "#ffffff", "secondary": "#a93342", "on-background": "#1b1c1c", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "background": "#ffffff", "on-primary-fixed-variant": "#8e0f28", "primary-fixed-dim": "#ffb3b5", "error": "#ba1a1a", "outline": "#8c7071", "outline-variant": "#e0bfbf", "on-tertiary-container": "#f4889a", "tertiary": "#53071e", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ffb3b5", "tertiary-container": "#702032", "on-tertiary-fixed-variant": "#7c293b", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "margin": "3rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "space-xl": "2.5rem" }, "fontFamily": { "body-sm": [ "Inter" ], "headline-sm": [ "Playfair Display" ], "display-lg": [ "Playfair Display" ], "body-md": [ "Inter" ], "headline-md": [ "Playfair Display" ], "label-lg": [ "Inter" ], "headline-lg": [ "Playfair Display" ], "label-sm": [ "Inter" ], "body-lg": [ "Inter" ], "title-lg": [ "Playfair Display" ], "headline-lg-mobile": [ "Playfair Display" ], "display-lg-mobile": [ "Playfair Display" ], "label-md": [ "Inter" ] } } } };</script><title>BookLoop | Your Online Book Marketplace</title></head><body class="bg-white font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm"><div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><a class="flex items-center gap-2 focus:outline-none" data-path="home" href="{{ url_for('index') }}"><img alt="BookLoop Logo" class="h-9 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-QTEnbGexsHz9YszrGltj-vL9LP-JJ12fVqVQxWJfLbTRGG6nLvez1Ev2LBnB0r-bcf0cfACA2xHCJrE7LAsTTIJ8z0QGpaa8cLc4RzbIU0RiK4eBIqzj7pZmstWDNgv2ESQIqGQDY3_gt75Baj3OungH_ItRw2W6v13AgMfw92DFWAO9m8-o_7ifVYaHzRLwE_23nL2RDSnrWXsDxrSaa18VtPA7vAt4GdTg8LooOi_iAPsK6nUCA"/><span class="font-title-lg text-title-lg text-primary tracking-tight hidden sm:inline-block font-semibold">BookLoop</span></a></div><div class="flex-1 max-w-xl hidden lg:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-gray-400 pointer-events-none text-[20px]">search</span><input class="w-full pl-11 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-gray-400 focus:outline-none focus:border-primary-container focus:bg-white transition-colors" placeholder="Search by title, author, ISBN..." type="search"/><button class="absolute right-1.5 p-1.5 bg-primary-container hover:bg-primary text-on-primary rounded transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div><nav class="hidden xl:flex items-center gap-7"><a aria-current="page" class="transition-colors text-primary font-semibold text-sm border-b-2 border-primary-container pb-1" data-path="home" href="{{ url_for('index') }}">Home</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="browse-books" href="{{ url_for('books.explore_books') }}">Browse Books</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="categories" href="{{ url_for('books.explore_books') }}">Categories</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Book Exchange</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="about-us" href="{{ url_for('index') }}#about">About Us</a></nav><div class="flex items-center gap-3 shrink-0"><button class="lg:hidden p-2 text-gray-700 hover:text-primary rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="wishlist" href="{{ url_for('listings.my_favorites') }}"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ favorite_count }}</span></a><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="shopping-cart" href="{{ url_for('listings.index') }}"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span></a><a class="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-primary-container hover:bg-primary text-white rounded-lg text-sm font-medium transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Sell / Exchange</a><a class="pl-1 flex items-center" data-path="user-profile" href="{{ url_for('profiles.view_profile') if current_user.is_authenticated else url_for('auth.login') }}"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-gray-200 hover:ring-primary transition-all"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></a></div></div></header><main class="w-full pt-20 bg-white min-h-[calc(100vh-20rem)]"><div class="w-full bg-white text-on-surface">
 <!-- 1. TOP HERO PROMOTIONAL BANNER CAROUSEL (FAMOUS BESTSELLERS, REST-BOUND MODEL) -->
 <section class="w-full pt-4 md:pt-6 pb-4">
 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -179,272 +179,202 @@
 </div>
 </div>
 </section>
-<!-- SECTION 1: TODAY'S PICKS (CONSISTENT AZN PRICING & PROPER DISCOUNT FORMAT) -->
+
 <section class="w-full py-8 bg-white border-b border-gray-100">
 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+
 <div class="flex items-center justify-between mb-5">
-<div>
-<h2 class="font-display-lg text-xl md:text-2xl text-gray-900 font-bold tracking-tight">Today's Picks</h2>
-</div>
-<a class="text-sm font-semibold text-primary hover:text-primary-container flex items-center gap-1 transition-colors" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<span>View all</span>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<h2 class="font-display-lg text-xl md:text-2xl text-gray-900 font-bold">
+Today's Picks
+</h2>
+<a class="text-sm font-semibold text-primary"
+   href="{{ url_for('listings.index') }}">
+View all →
 </a>
 </div>
-<!-- Clean E-Commerce Grid: 7 Books Desktop, REST Schema Compatible Cards -->
-<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-4">
-<!-- Card 1: Sale Price -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="101" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+
+{% for listing in listings[:7] %}
+
+<article class="group bg-white rounded-lg p-3 border border-gray-100 hover:shadow-lg relative flex flex-col">
+
+{% if current_user.is_authenticated %}
+<form method="post"
+      action="{{ url_for('listings.remove_favorite' if listing.id in favorite_ids else 'listings.add_favorite', listing_id=listing.id) }}"
+      class="absolute top-4 right-4 z-10">
+
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<button type="submit"
+        aria-label="{{ 'Remove from favorites' if listing.id in favorite_ids else 'Add to favorites' }}"
+        class="w-9 h-9 rounded-full bg-white shadow text-primary">
+
+{{ '♥' if listing.id in favorite_ids else '♡' }}
+
 </button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Silent Patient" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBNwF5HLs2xsw9x8YxUa92ioqDiMJuy2j4Jty7XFMMIRgBxEj37P4LbV5kLEtW8OVbX3vgIkJzViQu7ZXn85SfSQ_hL1-ME2bu5qgCbnsZs0y1j-FdRM96ausX1erTtkrW5_YKz95CfgYw6QdHHiutLUuQow7wa-09WPM5tI1VzLELE86a1JMC2C0_mIdcE_d3oE7X2GwlIWldHeY3fNATvKxGfar06xw7s-P1W4Ld"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Silent Patient</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Alex Michaelides</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">15.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">20.00 AZN</span>
-</div>
+</form>
+{% else %}
+<a href="{{ url_for('auth.login') }}"
+   class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white shadow text-primary flex items-center justify-center">
+♡
 </a>
-<!-- Card 2: Regular Price -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="102" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Klara and the Sun" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV4QB1OZKchuCc9pLtXUx3QaVWRwSPTWfQt9PsZOEgjDSPuA4u4oX385uRfByqKCMBtN1qrNIDr96ldmtCGBGtgc5xHso0pLyTM7eyWRpG9eyDi3saKd6nBO26FaPslpnOYo5ZS6-7Qz7hJaJ1We1I1H48En16Jj0Ar4J9a1H2wWlsyFWAKcuN6TQ1mB6gvIUnjBLaeqTVNAvh6-gKk6pBZs_zI1timYDaMFrjOYhZ"/>
+{% endif %}
+
+<a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
+
+<div class="aspect-[2/3] rounded-lg overflow-hidden mb-3 bg-[#570013] text-white flex flex-col items-center justify-center p-4 text-center">
+
+<span class="text-xs tracking-widest mb-4">BOOKLOOP</span>
+
+<strong class="font-display-lg text-lg">
+{{ listing.book.title }}
+</strong>
+
+<small class="mt-3">
+{{ listing.book.author }}
+</small>
+
 </div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Klara and the Sun</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Kazuo Ishiguro</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">11.20 AZN</span>
-</div>
+
+<h3 class="text-sm font-semibold text-gray-900">
+{{ listing.book.title }}
+</h3>
+
+<p class="text-xs text-gray-500 mt-1">
+{{ listing.book.author }}
+</p>
+
 </a>
-<!-- Card 3: Sale Price -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="103" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Dune" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9ay14czL-IfoFkM1uccVV5XXw0b1E-bKoqAdzRYJDOUi8L-JR9LSynmJdP2K2IMM7vWE0oD5HwDWxJNFgi51MGunOLNs7XsfI4tJ1qaZtj8CCwLYqjCyj8dei3jonF2BgOS7FWvEYgprFYt8sOeMthq31SW6QNOKzFBxWjmDVsPhPDcphumkLk5BVWT9UiQsbwD6_e5OKVTRvF6Ghkwyisw--ymwdgsKUHBjqeRrS"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Dune (Deluxe Ed.)</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Frank Herbert</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">15.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">18.50 AZN</span>
-</div>
+
+<div class="mt-auto pt-3">
+
+<p class="text-sm font-bold text-primary">
+{% if listing.price is not none %}
+{{ "%.2f"|format(listing.price) }} AZN
+{% else %}
+Exchange
+{% endif %}
+</p>
+
+<a href="{{ url_for('listings.detail', listing_id=listing.id) }}"
+   class="block mt-3 text-center bg-primary-container hover:bg-primary text-white rounded-lg py-2 text-xs font-semibold">
+View details
 </a>
-<!-- Card 4: Regular Price -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="104" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Pachinko" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQSavtGVdxVUrpWW_u6M_PaYSib8ckth6ro76K_X-MdSYE79MfWedQBHZm24-b9JS4D3BsXZXsvW_rF7BAdI-N5T2UBMHszcGbm21eTGSn3mNx9pWToRKCEFoq27idBSmFkPxyW78wZDIsXmJRVRawWcxOPdqeKEnzNwJuNLHU4bFpNOffkh24Gal2FK5G2apzcc_RpSyRcnZDbc8llKWmkJdI_5MRXc8QqQ8XgQNU"/>
+
 </div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Pachinko</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Min Jin Lee</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">8.90 AZN</span>
-</div>
-</a>
-<!-- Card 5: Sale Price -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="105" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="A Swim in a Pond in the Rain" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjvIcxamHYPHWpQFQa9ATiiglhFhcSTjWxJLz6pmoXc21MlIhiFQkHgHoZXn8nmLYoq5DYMFHdHoZ4I05MLsEYht5Kpl7rM6HQwVsyM50D0Z2QCsoJy3OKafVzQRsD1O08lERxwb-8Vc6P9SiAKQ-g9ZyZJ_t-_yGeXNFtG2bs6t-Q32-o6iLwQUNx9q6eBRdh29DACRhxtSHA6CwOv2Ord36gWlAjXAyhtVVP7pyc"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">A Swim in a Pond</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">George Saunders</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">10.50 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">14.00 AZN</span>
-</div>
-</a>
-<!-- Card 6: Regular Price -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="106" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Little Prince" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIP9UWsxB63jPHtEs8d52MhA1nkuKYPpnEMuedNvp4t7LgGp8KPGu-dBX1UvJbZBUX9_RymZQJxOoXvmTgc3gWNPxJT3JOQaDgY38huWCEn1xRJ04lXIfnOeT_AvTwxUq364otPm3LBYASP03xcLYXPlpIeNog4VSvuBdwAqW8p7z__80Ye83l4O4CIkNa6KYSu11vlFJvJRkMChQpGzLv-ly4uNXI4vCZNOI3ykfg"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Little Prince</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Antoine de Saint-Exupéry</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">7.50 AZN</span>
-</div>
-</a>
-<!-- Card 7: Sale Price -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="107" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Circe" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEBZoCv-hxSWnoSjqOH26t_mdKiKB9DXEOl1ZPzBNo5_LB1Y0vPJQmlTO4tb-300s_Z9aVBGzGUnlkIkvq0GNarvSyWZkItNcbxFT7D4zumaaUFCwfq1jlFp29Ww38pZrDL0E5HTctC5_KBEDNcLp9PVsIxAdFHU5_zlBQJCkgjgumkJ-qy2a70cd9mUkO7LvmWFJkhn0RsoFhMz4_Od0-F4qbaydy0HXbLElert4h"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Circe</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Madeline Miller</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">8.50 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">11.00 AZN</span>
-</div>
-</a>
+</article>
+
+{% else %}
+
+<p class="col-span-full text-gray-500 py-8 text-center">
+No available listings yet.
+</p>
+
+{% endfor %}
+
 </div>
 </div>
 </section>
-<!-- SECTION 2: BESTSELLERS (7-BOOK ROW WITH PROPER PRICING FORMAT) -->
+
+
 <section class="w-full py-8 bg-white border-b border-gray-100">
 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+
 <div class="flex items-center justify-between mb-5">
-<div>
-<h2 class="font-display-lg text-xl md:text-2xl text-gray-900 font-bold tracking-tight">Bestsellers</h2>
-</div>
-<a class="text-sm font-semibold text-primary hover:text-primary-container flex items-center gap-1 transition-colors" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<span>View all</span>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<h2 class="font-display-lg text-xl md:text-2xl text-gray-900 font-bold">
+More Books
+</h2>
+<a class="text-sm font-semibold text-primary"
+   href="{{ url_for('listings.index') }}">
+View all →
 </a>
 </div>
-<!-- 7 Books Row Desktop -->
-<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-4">
-<!-- Bestseller 1 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="201" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+
+{% for listing in listings[7:14] %}
+
+<article class="group bg-white rounded-lg p-3 border border-gray-100 hover:shadow-lg relative flex flex-col">
+
+{% if current_user.is_authenticated %}
+<form method="post"
+      action="{{ url_for('listings.remove_favorite' if listing.id in favorite_ids else 'listings.add_favorite', listing_id=listing.id) }}"
+      class="absolute top-4 right-4 z-10">
+
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<button type="submit"
+        aria-label="{{ 'Remove from favorites' if listing.id in favorite_ids else 'Add to favorites' }}"
+        class="w-9 h-9 rounded-full bg-white shadow text-primary">
+
+{{ '♥' if listing.id in favorite_ids else '♡' }}
+
 </button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Overstory" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEE6gPdpz5ftUhNbSCLpflJdYuhoJskOczs6ARij5YY6EC88YwKD-nk9zvb5XVESfV7EpBLzDcuv4ybOgAAhlyJNB0SgYd0RpiDk0tYXE7ydMaPRkX8bFTXayAoJmYqNYSb5A6qx-bd0kkMK-y_JPbBqYo02TO7susZt63hPLNr3XEIxxKfrLLlpCeJng0ol6fBVnwlY9g_gI-vUbHbRyR65gCis1UhqDWNg5AIMvu"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Overstory</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Richard Powers</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">10.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">13.50 AZN</span>
-</div>
+</form>
+{% else %}
+<a href="{{ url_for('auth.login') }}"
+   class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white shadow text-primary flex items-center justify-center">
+♡
 </a>
-<!-- Bestseller 2 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="202" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Atomic Habits" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxwiHJwFNhQNRQ22fgsM3qSWz3aDdgQC06laS9XZ4sMat3746FokOqRvFlTeda3-RI85jckrIFhSoE1Qwj_QRMHe6IZ7fpUzHaxmvUCLDW9Xzom3eOdPjqcrlBK4JWaLifmV77KGjQb2xfZezMqavtwicwTHZzYkEgAYmOwhfdeyhuO8upTwNGh6jZOFvoBCvqXplvGXQHKxUN9i26CDtzff69ILYOCt-lxAWLVxsw"/>
+{% endif %}
+
+<a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
+
+<div class="aspect-[2/3] rounded-lg overflow-hidden mb-3 bg-[#570013] text-white flex flex-col items-center justify-center p-4 text-center">
+
+<span class="text-xs tracking-widest mb-4">BOOKLOOP</span>
+
+<strong class="font-display-lg text-lg">
+{{ listing.book.title }}
+</strong>
+
+<small class="mt-3">
+{{ listing.book.author }}
+</small>
+
 </div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Atomic Habits</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">James Clear</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">12.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">16.00 AZN</span>
-</div>
+
+<h3 class="text-sm font-semibold text-gray-900">
+{{ listing.book.title }}
+</h3>
+
+<p class="text-xs text-gray-500 mt-1">
+{{ listing.book.author }}
+</p>
+
 </a>
-<!-- Bestseller 3 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="203" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Journal 3" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4FFMHI6sYfZRKuo4qpiqwRKznCV9bz3vND-6DPW0kgv8S3wloxFwyguDywSl0XrQ5laHl0ZTzXa-MBdsezJ5F7JQzjZRDi8H71ymoCOz8OG1yt_4gDaqf6uasfDRdroZCb5dTGJIG0SWdzicRhtgB9aztZDG8wk1uHZk2aRhYoz0uCZ1kuA-WHV5M93DGJQrYt_8aC5xGVeZiJvaAuRCQyQ8YvPVqVeVOS1LnU_4G"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Journal 3</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Alex Hirsch</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">18.50 AZN</span>
-</div>
+
+<div class="mt-auto pt-3">
+
+<p class="text-sm font-bold text-primary">
+{% if listing.price is not none %}
+{{ "%.2f"|format(listing.price) }} AZN
+{% else %}
+Exchange
+{% endif %}
+</p>
+
+<a href="{{ url_for('listings.detail', listing_id=listing.id) }}"
+   class="block mt-3 text-center bg-primary-container hover:bg-primary text-white rounded-lg py-2 text-xs font-semibold">
+View details
 </a>
-<!-- Bestseller 4 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="204" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Housemaid" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOf0-PaNxE9tZDbQOQgWSGiZdzrol5RbhI7EKdGZ8Ed2HAJGvslRGvUi7eOb4eYeiESB-nVp_l_pfjxlbq29rLmIQWC-EUv-rCR2l6VlBwg7Hj8J-wdtmLw5XD_fNQANyG_4MNcXbYBVLbqEtpNnJZg3fFU0FXMWhigogi25-Z71HxqkzBeVZgT9bRcnbbTAOKQjsbjawRfsgJ5Puc1AbTac96rfWrhNergbN-qqhM"/>
+
 </div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Housemaid</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Freida McFadden</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">11.00 AZN</span>
-</div>
-</a>
-<!-- Bestseller 5 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="205" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Philosopher's Stone" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiUfint9iL3W1QmXKrRJdnEVMb-K04CqzDk9ch6IRQD7-ivyAZq5ddt4re-CnqOZfQ4xyT1NTZ2hcfsQR09ud3LpNAwUjQ63KZfBtUwuM6lNsjL7RhoOKTo-hNfWSv-WTnqN2mT1J9fMEvKIjEBrPNnHh93vWvHeoU3CtPFReQSPF5qPTXaebIDUjX56LOGUN0B6hqDGKvmaOEpVh3o-m-IkZ0Vc4y0WynlWuT12it"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Philosopher's Stone</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">J.K. Rowling · MinaLima</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">12.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">15.00 AZN</span>
-</div>
-</a>
-<!-- Bestseller 6 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="206" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Alchemist" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIP9UWsxB63jPHtEs8d52MhA1nkuKYPpnEMuedNvp4t7LgGp8KPGu-dBX1UvJbZBUX9_RymZQJxOoXvmTgc3gWNPxJT3JOQaDgY38huWCEn1xRJ04lXIfnOeT_AvTwxUq364otPm3LBYASP03xcLYXPlpIeNog4VSvuBdwAqW8p7z__80Ye83l4O4CIkNa6KYSu11vlFJvJRkMChQpGzLv-ly4uNXI4vCZNOI3ykfg"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Alchemist</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Paulo Coelho</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">9.50 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">12.00 AZN</span>
-</div>
-</a>
-<!-- Bestseller 7 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="207" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="It Ends with Us" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEBZoCv-hxSWnoSjqOH26t_mdKiKB9DXEOl1ZPzBNo5_LB1Y0vPJQmlTO4tb-300s_Z9aVBGzGUnlkIkvq0GNarvSyWZkItNcbxFT7D4zumaaUFCwfq1jlFp29Ww38pZrDL0E5HTctC5_KBEDNcLp9PVsIxAdFHU5_zlBQJCkgjgumkJ-qy2a70cd9mUkO7LvmWFJkhn0RsoFhMz4_Od0-F4qbaydy0HXbLElert4h"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">It Ends with Us</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Colleen Hoover</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">13.50 AZN</span>
-</div>
-</a>
+</article>
+
+{% else %}
+
+<p class="col-span-full text-gray-500 py-8 text-center">
+No available listings yet.
+</p>
+
+{% endfor %}
+
 </div>
 </div>
 </section>
+
 <!-- SECTION 3: BROWSE BY CATEGORY (REST Category Entity: { id, name, icon, count }) -->
 <section class="w-full py-8 bg-white border-b border-gray-100">
 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -525,136 +455,99 @@
 </div>
 </div>
 </section>
-<!-- SECTION 4: NEW ARRIVALS (7-BOOK ROW WITH PROPER PRICING FORMAT) -->
 <section class="w-full py-8 bg-white border-b border-gray-100">
 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+
 <div class="flex items-center justify-between mb-5">
-<div>
-<h2 class="font-display-lg text-xl md:text-2xl text-gray-900 font-bold tracking-tight">New Arrivals</h2>
-</div>
-<a class="text-sm font-semibold text-primary hover:text-primary-container flex items-center gap-1 transition-colors" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<span>View all</span>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<h2 class="font-display-lg text-xl md:text-2xl text-gray-900 font-bold">
+New Arrivals
+</h2>
+<a class="text-sm font-semibold text-primary"
+   href="{{ url_for('listings.index') }}">
+View all →
 </a>
 </div>
-<!-- 7 Books Row Desktop -->
-<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-4">
-<!-- New 1 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="301" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+
+{% for listing in listings[:7] %}
+
+<article class="group bg-white rounded-lg p-3 border border-gray-100 hover:shadow-lg relative flex flex-col">
+
+{% if current_user.is_authenticated %}
+<form method="post"
+      action="{{ url_for('listings.remove_favorite' if listing.id in favorite_ids else 'listings.add_favorite', listing_id=listing.id) }}"
+      class="absolute top-4 right-4 z-10">
+
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<button type="submit"
+        aria-label="{{ 'Remove from favorites' if listing.id in favorite_ids else 'Add to favorites' }}"
+        class="w-9 h-9 rounded-full bg-white shadow text-primary">
+
+{{ '♥' if listing.id in favorite_ids else '♡' }}
+
 </button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Circe" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEBZoCv-hxSWnoSjqOH26t_mdKiKB9DXEOl1ZPzBNo5_LB1Y0vPJQmlTO4tb-300s_Z9aVBGzGUnlkIkvq0GNarvSyWZkItNcbxFT7D4zumaaUFCwfq1jlFp29Ww38pZrDL0E5HTctC5_KBEDNcLp9PVsIxAdFHU5_zlBQJCkgjgumkJ-qy2a70cd9mUkO7LvmWFJkhn0RsoFhMz4_Od0-F4qbaydy0HXbLElert4h"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Circe</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Madeline Miller</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">8.50 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">11.00 AZN</span>
-</div>
+</form>
+{% else %}
+<a href="{{ url_for('auth.login') }}"
+   class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white shadow text-primary flex items-center justify-center">
+♡
 </a>
-<!-- New 2 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="302" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Overstory" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEE6gPdpz5ftUhNbSCLpflJdYuhoJskOczs6ARij5YY6EC88YwKD-nk9zvb5XVESfV7EpBLzDcuv4ybOgAAhlyJNB0SgYd0RpiDk0tYXE7ydMaPRkX8bFTXayAoJmYqNYSb5A6qx-bd0kkMK-y_JPbBqYo02TO7susZt63hPLNr3XEIxxKfrLLlpCeJng0ol6fBVnwlY9g_gI-vUbHbRyR65gCis1UhqDWNg5AIMvu"/>
+{% endif %}
+
+<a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
+
+<div class="aspect-[2/3] rounded-lg overflow-hidden mb-3 bg-[#570013] text-white flex flex-col items-center justify-center p-4 text-center">
+
+<span class="text-xs tracking-widest mb-4">BOOKLOOP</span>
+
+<strong class="font-display-lg text-lg">
+{{ listing.book.title }}
+</strong>
+
+<small class="mt-3">
+{{ listing.book.author }}
+</small>
+
 </div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Overstory</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Richard Powers</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">10.00 AZN</span>
-</div>
+
+<h3 class="text-sm font-semibold text-gray-900">
+{{ listing.book.title }}
+</h3>
+
+<p class="text-xs text-gray-500 mt-1">
+{{ listing.book.author }}
+</p>
+
 </a>
-<!-- New 3 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="303" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="The Silent Patient" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBNwF5HLs2xsw9x8YxUa92ioqDiMJuy2j4Jty7XFMMIRgBxEj37P4LbV5kLEtW8OVbX3vgIkJzViQu7ZXn85SfSQ_hL1-ME2bu5qgCbnsZs0y1j-FdRM96ausX1erTtkrW5_YKz95CfgYw6QdHHiutLUuQow7wa-09WPM5tI1VzLELE86a1JMC2C0_mIdcE_d3oE7X2GwlIWldHeY3fNATvKxGfar06xw7s-P1W4Ld"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">The Silent Patient</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Alex Michaelides</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">15.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">20.00 AZN</span>
-</div>
+
+<div class="mt-auto pt-3">
+
+<p class="text-sm font-bold text-primary">
+{% if listing.price is not none %}
+{{ "%.2f"|format(listing.price) }} AZN
+{% else %}
+Exchange
+{% endif %}
+</p>
+
+<a href="{{ url_for('listings.detail', listing_id=listing.id) }}"
+   class="block mt-3 text-center bg-primary-container hover:bg-primary text-white rounded-lg py-2 text-xs font-semibold">
+View details
 </a>
-<!-- New 4 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="304" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Journal 3" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4FFMHI6sYfZRKuo4qpiqwRKznCV9bz3vND-6DPW0kgv8S3wloxFwyguDywSl0XrQ5laHl0ZTzXa-MBdsezJ5F7JQzjZRDi8H71ymoCOz8OG1yt_4gDaqf6uasfDRdroZCb5dTGJIG0SWdzicRhtgB9aztZDG8wk1uHZk2aRhYoz0uCZ1kuA-WHV5M93DGJQrYt_8aC5xGVeZiJvaAuRCQyQ8YvPVqVeVOS1LnU_4G"/>
+
 </div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Journal 3</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Alex Hirsch</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">18.50 AZN</span>
-</div>
-</a>
-<!-- New 5 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="305" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Atomic Habits" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxwiHJwFNhQNRQ22fgsM3qSWz3aDdgQC06laS9XZ4sMat3746FokOqRvFlTeda3-RI85jckrIFhSoE1Qwj_QRMHe6IZ7fpUzHaxmvUCLDW9Xzom3eOdPjqcrlBK4JWaLifmV77KGjQb2xfZezMqavtwicwTHZzYkEgAYmOwhfdeyhuO8upTwNGh6jZOFvoBCvqXplvGXQHKxUN9i26CDtzff69ILYOCt-lxAWLVxsw"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Atomic Habits</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">James Clear</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">12.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">16.00 AZN</span>
-</div>
-</a>
-<!-- New 6 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="306" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Philosopher's Stone" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiUfint9iL3W1QmXKrRJdnEVMb-K04CqzDk9ch6IRQD7-ivyAZq5ddt4re-CnqOZfQ4xyT1NTZ2hcfsQR09ud3LpNAwUjQ63KZfBtUwuM6lNsjL7RhoOKTo-hNfWSv-WTnqN2mT1J9fMEvKIjEBrPNnHh93vWvHeoU3CtPFReQSPF5qPTXaebIDUjX56LOGUN0B6hqDGKvmaOEpVh3o-m-IkZ0Vc4y0WynlWuT12it"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Philosopher's Stone</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">J.K. Rowling · MinaLima</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">12.00 AZN</span>
-<span class="text-xs text-gray-400 line-through ml-1.5 font-normal">15.00 AZN</span>
-</div>
-</a>
-<!-- New 7 -->
-<a class="group bg-white rounded-lg p-2.5 hover:shadow-lg transition-all duration-200 border border-gray-100 flex flex-col justify-between relative cursor-pointer" data-book-id="307" data-path="browse-books" href="{{ url_for('books.explore_books') }}">
-<button aria-label="Add to wishlist" class="absolute top-4 right-4 z-10 w-7 h-7 rounded-full bg-white/90 shadow text-gray-400 hover:text-primary flex items-center justify-center transition-colors" onclick="event.preventDefault(); event.stopPropagation();">
-<span class="material-symbols-outlined text-[17px]">favorite</span>
-</button>
-<div>
-<div class="relative w-full aspect-[2/3] rounded overflow-hidden mb-2.5 bg-gray-50">
-<img alt="Klara and the Sun" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV4QB1OZKchuCc9pLtXUx3QaVWRwSPTWfQt9PsZOEgjDSPuA4u4oX385uRfByqKCMBtN1qrNIDr96ldmtCGBGtgc5xHso0pLyTM7eyWRpG9eyDi3saKd6nBO26FaPslpnOYo5ZS6-7Qz7hJaJ1We1I1H48En16Jj0Ar4J9a1H2wWlsyFWAKcuN6TQ1mB6gvIUnjBLaeqTVNAvh6-gKk6pBZs_zI1timYDaMFrjOYhZ"/>
-</div>
-<h3 class="text-sm font-medium text-gray-900 group-hover:text-primary transition-colors line-clamp-1 leading-snug">Klara and the Sun</h3>
-<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">Kazuo Ishiguro</p>
-</div>
-<div class="mt-2.5 pt-1.5 border-t border-gray-50 flex items-baseline">
-<span class="text-sm font-bold text-primary">11.20 AZN</span>
-</div>
-</a>
+</article>
+
+{% else %}
+
+<p class="col-span-full text-gray-500 py-8 text-center">
+No available listings yet.
+</p>
+
+{% endfor %}
+
 </div>
 </div>
 </section>
@@ -853,4 +746,51 @@
 </div>
 </div>
 </footer>
+
+<script id="bookloop-favorites">
+document.addEventListener("submit", async function(event) {
+    const form = event.target;
+
+    if (!form.matches("form")) return;
+
+    const url = new URL(form.action, window.location.origin);
+
+    if (!/^\/listings\/\d+\/favorite(\/remove)?$/.test(url.pathname)) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const button = form.querySelector("button");
+
+    if (!button || button.disabled) return;
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            throw new Error("Favorite request failed");
+        }
+
+        if (new URL(response.url).pathname === "/auth/login") {
+            window.location.href = response.url;
+            return;
+        }
+
+        window.location.reload();
+
+    } catch (error) {
+        alert("Could not update favorites. Please try again.");
+    } finally {
+        button.disabled = false;
+    }
+});
+</script>
+
 </body></html>
