@@ -1,3 +1,4 @@
+
 <div align="center">
 
 # 📚 BookLoop
@@ -16,6 +17,11 @@ A university-focused book marketplace where students and readers can discover bo
 ![Pytest](https://img.shields.io/badge/Tests-184%20passed-brightgreen?logo=pytest&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 ![Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)
+![GHCR](https://img.shields.io/badge/CD-GHCR-24292F?logo=github)
+![Render](https://img.shields.io/badge/Hosting-Render-46E3B7?logo=render)
+![Monitoring](https://img.shields.io/badge/Monitoring-UptimeRobot-3BD671)
+
+**[🌐 Live BookLoop](https://bookloop-ey7r.onrender.com/)**
 
 <br>
 
@@ -45,6 +51,7 @@ Users can explore a book catalogue, publish and manage listings, save books to t
 ## ✨ Features
 
 ### 🔐 Authentication & Account Security
+
 - User registration, login, and logout.
 - Secure password hashing and verification.
 - Duplicate-email validation.
@@ -53,17 +60,20 @@ Users can explore a book catalogue, publish and manage listings, save books to t
 - Protected routes and reusable administrator access-control decorators.
 
 ### 👤 User Profiles
+
 - View user profiles.
 - Edit profile information, including name, biography, and city.
 - Restrict profile updates to the authenticated account.
 
 ### 📚 Book Catalogue
+
 - Browse books using database-backed data.
 - View book details.
 - Search the catalogue.
 - Display helpful empty states when no books are available or no search results match.
 
 ### 🏷️ Marketplace Listings
+
 - Browse user-created listings.
 - View listing details.
 - Search, filter, and sort listings where supported by the current routes.
@@ -71,12 +81,14 @@ Users can explore a book catalogue, publish and manage listings, save books to t
 - Associate images with listings, subject to the application's upload validation and configured limits.
 
 ### ❤️ Favorites
+
 - Add listings to favorites.
 - Remove listings from favorites.
 - View saved listings.
 - Display an empty state when no favorites have been saved.
 
 ### 🔄 Book Exchanges
+
 - Submit exchange requests.
 - View exchange-related information through the available routes.
 - Accept exchange requests using a conditional database update intended to reserve both listings together and reduce conflicts from simultaneous acceptance attempts.
@@ -100,14 +112,16 @@ Users can explore a book catalogue, publish and manage listings, save books to t
 | Version Control | Git, GitHub |
 | Continuous Integration | GitHub Actions |
 | Containerization | Docker |
+| Continuous Delivery | GitHub Actions, GitHub Container Registry (GHCR) |
+| Cloud Hosting | Render |
+| Monitoring | Render Logs, UptimeRobot |
 
 ### 🔭 Possible Future Technologies
+
 These are potential additions, not requirements for running the current development version:
 
 - 🐘 PostgreSQL — possible production database.
 - 🐳 Docker Compose — multi-container development or deployment.
-- 📦 GitHub Container Registry — publishing container images.
-- ☁️ Render or another hosting provider — application deployment.
 
 ---
 
@@ -131,7 +145,8 @@ BookLoop follows a modular Flask structure. Application setup, feature modules, 
 BookLoop/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml
+│       ├── ci.yml
+│       └── cd.yml
 ├── migrations/
 │   ├── versions/
 │   └── ...
@@ -211,6 +226,7 @@ BookLoop uses **SQLAlchemy** as its Object Relational Mapper (ORM) and **SQLite*
 | `reports` | Reported content or activity |
 
 ### 🔒 Database Integrity
+
 The database design uses integrity mechanisms such as:
 
 - Primary and foreign keys.
@@ -416,6 +432,77 @@ Stop the container with `Ctrl + C` in the terminal where it is running.
 
 ---
 
+## 📦 Continuous Delivery (PW6)
+
+The `.github/workflows/cd.yml` workflow builds the Docker image on pushes to `main` and publishes it to GitHub Container Registry (GHCR) using GitHub Actions and `GITHUB_TOKEN`.
+
+Container package: [BookLoop on GHCR](https://github.com/MahsatiTaghiyeva/BookLoop/pkgs/container/bookloop).
+
+Image tags:
+
+- `ghcr.io/mahsatitaghiyeva/bookloop:latest`
+- `ghcr.io/mahsatitaghiyeva/bookloop:<commit-sha>`
+
+Private packages require authorized registry access. Verify image publication in GitHub Actions and Packages.
+
+---
+
+## ☁️ Automated Cloud Deployment (PW7)
+
+**Live application:** [BookLoop on Render](https://bookloop-ey7r.onrender.com/)
+
+Render is connected to the GitHub repository and builds the application from its Dockerfile rather than pulling the GHCR image.
+
+| Setting | Configuration |
+|---|---|
+| Branch | `main` |
+| Environment | Docker |
+| Auto-Deploy | On Commit / Yes (intended configuration) |
+
+The deployment pipeline is:
+
+1. Create a feature branch and open a pull request.
+2. Wait for CI tests to pass before merging into `main`.
+3. GitHub Actions builds and publishes a new image to GHCR.
+4. Render independently builds and deploys the new commit.
+5. Verify the deployment status and the public application URL.
+
+The homepage title was updated as a deployment verification change. Confirm the corresponding successful Render event and public page before marking the automation test complete.
+
+---
+
+## 📡 Monitoring & Rollback (PW8)
+
+### Internal Monitoring — Render Logs
+
+Open the BookLoop service in Render and select **Logs** to inspect application output, errors, and runtime behavior.
+
+### External Monitoring — UptimeRobot
+
+| Setting | Configuration |
+|---|---|
+| Monitor type | HTTP(S) |
+| URL | https://bookloop-ey7r.onrender.com/ |
+| Interval | 5 minutes |
+| Email alerts | Configure and verify the alert contact |
+
+The monitor has been created. Verify that its status becomes **Up** and that email notifications are enabled. Free hosting may introduce cold-start delays.
+
+### Rollback & Recovery
+
+1. Coordinate with the Render service owner before changing the live deployment.
+2. Open **Events** and select a known stable previous deployment.
+3. Select **Rollback** and confirm the operation.
+4. Verify the rolled-back application is Live and accessible.
+5. Restore the latest known stable version after the exercise.
+6. Re-enable **Auto-Deploy** in Settings and verify the live application again.
+
+Rollback changes the deployed version, not the GitHub commit history. It is not a database backup or restore procedure.
+
+**Verification status:** Monitor creation is confirmed; Render Logs, successful monitoring checks, email alerts, rollback and Auto-Deploy restoration require confirmation from the team.
+
+---
+
 ## 🗺️ Roadmap
 
 BookLoop is being developed incrementally. The following areas are planned or require further implementation and verification.
@@ -430,7 +517,8 @@ BookLoop is being developed incrementally. The following areas are planned or re
 - [ ] 🔀 Complete and verify the Strategy pattern implementation.
 - [ ] 🧪 Expand integration and browser-level testing.
 - [ ] 🔐 Review upload handling, authorization, and production security settings.
-- [ ] ☁️ Prepare production deployment and persistent file storage.
+- [x] ☁️ Configure cloud deployment on Render.
+- [ ] Verify rollback, recovery, and persistent file storage.
 - [ ] 🐘 Evaluate PostgreSQL and Docker Compose if needed.
 
 The scope of completed features should always reflect the code in the active branch—not simply the presence of a database model.
@@ -443,9 +531,9 @@ BookLoop is developed by a team of three students.
 
 | Team Member | Main Responsibilities |
 |---|---|
-| Member 1 | Database design, models, authentication, and user profiles |
-| Member 2 | Books, categories, listings, search, favorites, and exchange functionality |
-| Member 3 | Frontend development, templates, styling, and user interface |
+| Member 1 | Database design, models, authentication, user profiles, and Render deployment |
+| Member 2 | Frontend development, templates, styling, and user interface |
+| Member 3 | Books, categories, listings, search, favorites, exchange functionality, and external monitoring |
 
 The team collaborates through Git and GitHub. Feature branches and pull requests can be used to review changes before merging them into the main branch.
 
@@ -456,6 +544,7 @@ The team collaborates through Git and GitHub. Feature branches and pull requests
 BookLoop is a university Web Programming and Software Engineering project under active development.
 
 ### ✅ Working Areas
+
 - Flask application setup and application factory.
 - Modular configuration and extension initialization.
 - Database models and migration infrastructure.
@@ -469,13 +558,17 @@ BookLoop is a university Web Programming and Software Engineering project under 
 - Automated tests, with a latest reported result of **184 passing tests**.
 - GitHub Actions CI workflow.
 - Dockerfile and local containerization workflow.
+- Continuous Delivery workflow and GHCR image publication (PW6).
+- Render-hosted application and automatic deployment configuration (PW7).
+- UptimeRobot HTTP monitor configured (PW8); successful checks and alert delivery remain to be verified.
 
 ### 🔜 Main Priorities
+
 - Manually verify frontend interactions and complete user journeys.
 - Finish the remaining marketplace workflows.
 - Expand automated and browser-level testing.
 - Review security and production configuration.
-- Prepare deployment when the application is ready.
+- Verify monitoring alerts, rollback, and restoration of automatic deployment.
 
 ---
 
