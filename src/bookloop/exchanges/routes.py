@@ -14,6 +14,7 @@ from sqlalchemy import or_, update
 from src.bookloop.extensions import db
 from src.bookloop.models import Listing, ExchangeRequest
 from src.bookloop.exchanges import exchanges_bp
+from src.bookloop.patterns.observer import exchange_publisher
 
 
 EXCHANGE_TYPES = (
@@ -108,6 +109,11 @@ def create(listing_id):
         )
 
         db.session.add(exchange)
+        exchange_publisher.notify(
+            exchange,
+            "created",
+            current_user.id,
+        )
         db.session.commit()
 
         flash(
@@ -225,6 +231,11 @@ def update_status(exchange_id, action):
 
         for competing in competing_requests:
             competing.status = "rejected"
+            exchange_publisher.notify(
+                competing,
+                "auto_rejected",
+                current_user.id,
+            )
 
     elif action == "reject":
 
@@ -279,6 +290,12 @@ def update_status(exchange_id, action):
 
     else:
         abort(400)
+
+    exchange_publisher.notify(
+        exchange,
+        exchange.status,
+        current_user.id,
+    )
 
     db.session.commit()
 
