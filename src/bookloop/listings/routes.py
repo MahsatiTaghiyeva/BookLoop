@@ -1,3 +1,5 @@
+from src.bookloop.patterns.sorting import ListingSorter
+
 from src.bookloop.services.google_books import (
     search_books,
     save_book_from_google,
@@ -164,31 +166,9 @@ def index():
     except (InvalidOperation, ValueError):
         flash("Please enter a valid price range.", "error")
 
-    if sort == "oldest":
-        query = query.order_by(
-            Listing.created_at.asc(),
-            Listing.id.asc(),
-        )
-
-    elif sort == "price_low":
-        query = query.order_by(
-            Listing.price.asc().nulls_last(),
-            Listing.id.asc(),
-        )
-
-    elif sort == "price_high":
-        query = query.order_by(
-            Listing.price.desc().nulls_last(),
-            Listing.id.desc(),
-        )
-
-    else:
-        sort = "newest"
-
-        query = query.order_by(
-            Listing.created_at.desc(),
-            Listing.id.desc(),
-        )
+    sorter = ListingSorter(sort)
+    sort = sorter.sort
+    query = sorter.apply(query)
 
     pagination = query.paginate(
         page=max(page, 1),
