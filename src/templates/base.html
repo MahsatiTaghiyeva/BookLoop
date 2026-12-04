@@ -17,6 +17,12 @@
       <a href="{{ url_for('listings.index') }}">Marketplace</a>
       <a href="{{ url_for('books.explore_books') }}">Book catalogue</a>
       {% if current_user.is_authenticated %}
+
+<a href="{{ url_for('cart.index') }}"
+   style="text-decoration:none;">
+    Cart (<span data-cart-count>{{ cart_count }}</span>)
+</a>
+
         <a href="{{ url_for('listings.my_listings') }}">My listings</a>
         <a href="{{ url_for('exchanges.index') }}">Exchanges</a>
         <a href="{{ url_for('listings.my_favorites') }}">Saved</a>
@@ -40,4 +46,55 @@
 <footer class="site-footer"><div class="footer-inner"><a class="logo" href="{{ url_for('index') }}"><span class="logo-mark">B</span> bookloop<span class="logo-dot">.</span></a><p>Give your books a second life.</p><span>© 2026 BookLoop</span></div></footer>
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 {% block scripts %}{% endblock %}
+<script id="bookloop-cart-script">
+document.addEventListener("submit", async function(event) {
+    const form = event.target;
+
+    if (!form.matches(".bookloop-cart-form")) return;
+
+    event.preventDefault();
+
+    const button = form.querySelector("button");
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            credentials: "same-origin",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        });
+
+        if (new URL(response.url).pathname === "/auth/login") {
+            window.location.href = response.url;
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Cart request failed");
+        }
+
+        const data = await response.json();
+
+        document.querySelectorAll("[data-cart-count]").forEach(
+            element => {
+                element.textContent = data.cart_count;
+            }
+        );
+
+        button.textContent = "Added to Cart";
+        button.style.backgroundColor = "#287a45";
+
+    } catch (error) {
+        alert("Could not add this book to your cart.");
+    } finally {
+        button.disabled = false;
+    }
+});
+</script>
 </body></html>

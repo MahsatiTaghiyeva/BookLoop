@@ -16,6 +16,7 @@ from src.bookloop.profiles import profiles_bp
 from src.bookloop.listings import listings_bp
 from src.bookloop.exchanges import exchanges_bp
 from src.bookloop.catalogue import catalogue_bp
+from src.bookloop.cart import cart_bp
 
 
 @login_manager.user_loader
@@ -69,6 +70,17 @@ def create_app(config_class=Config):
     app.register_blueprint(listings_bp)
     app.register_blueprint(exchanges_bp)
     app.register_blueprint(catalogue_bp)
+    app.register_blueprint(cart_bp)
+
+    from src.bookloop.services.book_covers import (
+        get_book_cover,
+        get_listing_cover,
+    )
+
+    app.jinja_env.globals.update(
+        get_book_cover=get_book_cover,
+        get_listing_cover=get_listing_cover,
+    )
 
     @app.route("/")
     def index():

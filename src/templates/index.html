@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;background-color:#ffffff;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#800020", "inverse-on-surface": "#f3f0ef", "on-error": "#ffffff", "surface-container-high": "#eae7e7", "primary": "#570013", "on-tertiary-fixed": "#400013", "on-secondary-fixed-variant": "#891a2c", "on-error-container": "#93000a", "tertiary-fixed": "#ffd9dd", "inverse-primary": "#ffb3b5", "primary-fixed": "#ffdada", "surface-tint": "#af2b3e", "on-primary-container": "#ff828a", "surface-dim": "#dcd9d9", "secondary-fixed": "#ffdada", "on-surface-variant": "#584141", "on-secondary-container": "#73061e", "secondary-container": "#ff7480", "on-surface": "#1b1c1c", "inverse-surface": "#303030", "surface-variant": "#e5e2e1", "surface-container-low": "#f6f3f2", "on-secondary-fixed": "#40000c", "surface-container": "#f0eded", "tertiary-fixed-dim": "#ffb2bc", "surface": "#ffffff", "on-primary-fixed": "#40000b", "on-secondary": "#ffffff", "surface-container-highest": "#e5e2e1", "surface-bright": "#ffffff", "secondary": "#a93342", "on-background": "#1b1c1c", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "background": "#ffffff", "on-primary-fixed-variant": "#8e0f28", "primary-fixed-dim": "#ffb3b5", "error": "#ba1a1a", "outline": "#8c7071", "outline-variant": "#e0bfbf", "on-tertiary-container": "#f4889a", "tertiary": "#53071e", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ffb3b5", "tertiary-container": "#702032", "on-tertiary-fixed-variant": "#7c293b", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "margin": "3rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "space-xl": "2.5rem" }, "fontFamily": { "body-sm": [ "Inter" ], "headline-sm": [ "Playfair Display" ], "display-lg": [ "Playfair Display" ], "body-md": [ "Inter" ], "headline-md": [ "Playfair Display" ], "label-lg": [ "Inter" ], "headline-lg": [ "Playfair Display" ], "label-sm": [ "Inter" ], "body-lg": [ "Inter" ], "title-lg": [ "Playfair Display" ], "headline-lg-mobile": [ "Playfair Display" ], "display-lg-mobile": [ "Playfair Display" ], "label-md": [ "Inter" ] } } } };</script><title>BookLoop | Your Online Book Marketplace</title></head><body class="bg-white font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm"><div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><a class="flex items-center gap-2 focus:outline-none" data-path="home" href="{{ url_for('index') }}"><img alt="BookLoop Logo" class="h-9 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-QTEnbGexsHz9YszrGltj-vL9LP-JJ12fVqVQxWJfLbTRGG6nLvez1Ev2LBnB0r-bcf0cfACA2xHCJrE7LAsTTIJ8z0QGpaa8cLc4RzbIU0RiK4eBIqzj7pZmstWDNgv2ESQIqGQDY3_gt75Baj3OungH_ItRw2W6v13AgMfw92DFWAO9m8-o_7ifVYaHzRLwE_23nL2RDSnrWXsDxrSaa18VtPA7vAt4GdTg8LooOi_iAPsK6nUCA"/><span class="font-title-lg text-title-lg text-primary tracking-tight hidden sm:inline-block font-semibold">BookLoop</span></a></div><div class="flex-1 max-w-xl hidden lg:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-gray-400 pointer-events-none text-[20px]">search</span><input class="w-full pl-11 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-gray-400 focus:outline-none focus:border-primary-container focus:bg-white transition-colors" placeholder="Search by title, author, ISBN..." type="search"/><button class="absolute right-1.5 p-1.5 bg-primary-container hover:bg-primary text-on-primary rounded transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div><nav class="hidden xl:flex items-center gap-7"><a aria-current="page" class="transition-colors text-primary font-semibold text-sm border-b-2 border-primary-container pb-1" data-path="home" href="{{ url_for('index') }}">Home</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="browse-books" href="{{ url_for('books.explore_books') }}">Browse Books</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="categories" href="{{ url_for('books.explore_books') }}">Categories</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Book Exchange</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="about-us" href="{{ url_for('index') }}#about">About Us</a></nav><div class="flex items-center gap-3 shrink-0"><button class="lg:hidden p-2 text-gray-700 hover:text-primary rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="wishlist" href="{{ url_for('listings.my_favorites') }}"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ favorite_count }}</span></a><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="shopping-cart" href="{{ url_for('listings.index') }}"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span></a><a class="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-primary-container hover:bg-primary text-white rounded-lg text-sm font-medium transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Sell / Exchange</a><a class="pl-1 flex items-center" data-path="user-profile" href="{{ url_for('profiles.view_profile') if current_user.is_authenticated else url_for('auth.login') }}"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-gray-200 hover:ring-primary transition-all"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></a></div></div></header><main class="w-full pt-20 bg-white min-h-[calc(100vh-20rem)]"><div class="w-full bg-white text-on-surface">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;background-color:#ffffff;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#800020", "inverse-on-surface": "#f3f0ef", "on-error": "#ffffff", "surface-container-high": "#eae7e7", "primary": "#570013", "on-tertiary-fixed": "#400013", "on-secondary-fixed-variant": "#891a2c", "on-error-container": "#93000a", "tertiary-fixed": "#ffd9dd", "inverse-primary": "#ffb3b5", "primary-fixed": "#ffdada", "surface-tint": "#af2b3e", "on-primary-container": "#ff828a", "surface-dim": "#dcd9d9", "secondary-fixed": "#ffdada", "on-surface-variant": "#584141", "on-secondary-container": "#73061e", "secondary-container": "#ff7480", "on-surface": "#1b1c1c", "inverse-surface": "#303030", "surface-variant": "#e5e2e1", "surface-container-low": "#f6f3f2", "on-secondary-fixed": "#40000c", "surface-container": "#f0eded", "tertiary-fixed-dim": "#ffb2bc", "surface": "#ffffff", "on-primary-fixed": "#40000b", "on-secondary": "#ffffff", "surface-container-highest": "#e5e2e1", "surface-bright": "#ffffff", "secondary": "#a93342", "on-background": "#1b1c1c", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "background": "#ffffff", "on-primary-fixed-variant": "#8e0f28", "primary-fixed-dim": "#ffb3b5", "error": "#ba1a1a", "outline": "#8c7071", "outline-variant": "#e0bfbf", "on-tertiary-container": "#f4889a", "tertiary": "#53071e", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#ffb3b5", "tertiary-container": "#702032", "on-tertiary-fixed-variant": "#7c293b", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "margin": "3rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "space-xl": "2.5rem" }, "fontFamily": { "body-sm": [ "Inter" ], "headline-sm": [ "Playfair Display" ], "display-lg": [ "Playfair Display" ], "body-md": [ "Inter" ], "headline-md": [ "Playfair Display" ], "label-lg": [ "Inter" ], "headline-lg": [ "Playfair Display" ], "label-sm": [ "Inter" ], "body-lg": [ "Inter" ], "title-lg": [ "Playfair Display" ], "headline-lg-mobile": [ "Playfair Display" ], "display-lg-mobile": [ "Playfair Display" ], "label-md": [ "Inter" ] } } } };</script><title>BookLoop | Your Online Book Marketplace</title>
+<style id="cart-added-style">
+.bookloop-cart-form button:disabled {
+    background: #287a45 !important;
+    color: white !important;
+    opacity: 1 !important;
+    cursor: default;
+}
+</style>
+</head><body class="bg-white font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm"><div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg shrink-0"><a class="flex items-center gap-2 focus:outline-none" data-path="home" href="{{ url_for('index') }}"><img alt="BookLoop Logo" class="h-9 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-QTEnbGexsHz9YszrGltj-vL9LP-JJ12fVqVQxWJfLbTRGG6nLvez1Ev2LBnB0r-bcf0cfACA2xHCJrE7LAsTTIJ8z0QGpaa8cLc4RzbIU0RiK4eBIqzj7pZmstWDNgv2ESQIqGQDY3_gt75Baj3OungH_ItRw2W6v13AgMfw92DFWAO9m8-o_7ifVYaHzRLwE_23nL2RDSnrWXsDxrSaa18VtPA7vAt4GdTg8LooOi_iAPsK6nUCA"/><span class="font-title-lg text-title-lg text-primary tracking-tight hidden sm:inline-block font-semibold">BookLoop</span></a></div><div class="flex-1 max-w-xl hidden lg:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-gray-400 pointer-events-none text-[20px]">search</span><input class="w-full pl-11 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-gray-400 focus:outline-none focus:border-primary-container focus:bg-white transition-colors" placeholder="Search by title, author, ISBN..." type="search"/><button class="absolute right-1.5 p-1.5 bg-primary-container hover:bg-primary text-on-primary rounded transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div><nav class="hidden xl:flex items-center gap-7"><a aria-current="page" class="transition-colors text-primary font-semibold text-sm border-b-2 border-primary-container pb-1" data-path="home" href="{{ url_for('index') }}">Home</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="browse-books" href="{{ url_for('books.explore_books') }}">Browse Books</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="categories" href="{{ url_for('books.explore_books') }}">Categories</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Book Exchange</a><a class="text-sm font-medium text-gray-700 hover:text-primary transition-colors" data-path="about-us" href="{{ url_for('index') }}#about">About Us</a></nav><div class="flex items-center gap-3 shrink-0"><button class="lg:hidden p-2 text-gray-700 hover:text-primary rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="wishlist" href="{{ url_for('listings.my_favorites') }}"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ favorite_count }}</span></a><a class="relative p-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" data-path="shopping-cart" href="{{ url_for('cart.index') }}"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-1 right-1 bg-primary-container text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center" data-cart-count>{{ cart_count }}</span></a><a class="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-primary-container hover:bg-primary text-white rounded-lg text-sm font-medium transition-colors" data-path="book-exchange" href="{{ url_for('exchanges.index') }}">Sell / Exchange</a><a class="pl-1 flex items-center" data-path="user-profile" href="{{ url_for('profiles.view_profile') if current_user.is_authenticated else url_for('auth.login') }}"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-gray-200 hover:ring-primary transition-all"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></a></div></div></header><main class="w-full pt-20 bg-white min-h-[calc(100vh-20rem)]"><div class="w-full bg-white text-on-surface">
 <!-- 1. TOP HERO PROMOTIONAL BANNER CAROUSEL (FAMOUS BESTSELLERS, REST-BOUND MODEL) -->
 <section class="w-full pt-4 md:pt-6 pb-4">
 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -262,6 +271,28 @@ Exchange
 View details
 </a>
 
+{% if listing.status == 'active'
+      and listing.listing_type in ['for_sale', 'sale_or_exchange'] %}
+    {% if current_user.is_authenticated %}
+        {% if current_user.id != listing.seller_id %}
+        <form method="POST"
+              action="{{ url_for('cart.add', listing_id=listing.id) }}"
+              class="bookloop-cart-form mt-2">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+            <button type="submit"
+                    class="w-full rounded-lg bg-[#570013] text-white py-2 px-3 text-sm font-semibold hover:opacity-90" {% if listing.id in cart_ids %}disabled{% endif %}>{% if listing.id in cart_ids %}Added to Cart{% else %}Add to Cart{% endif %}</button>
+        </form>
+        {% endif %}
+    {% else %}
+        <a href="{{ url_for('auth.login', next=request.path) }}"
+           class="block text-center mt-2 rounded-lg bg-[#570013] text-white py-2 px-3 text-sm">
+            Add to Cart
+        </a>
+    {% endif %}
+{% endif %}
+
+
 </div>
 </article>
 
@@ -359,6 +390,28 @@ Exchange
    class="block mt-3 text-center bg-primary-container hover:bg-primary text-white rounded-lg py-2 text-xs font-semibold">
 View details
 </a>
+
+{% if listing.status == 'active'
+      and listing.listing_type in ['for_sale', 'sale_or_exchange'] %}
+    {% if current_user.is_authenticated %}
+        {% if current_user.id != listing.seller_id %}
+        <form method="POST"
+              action="{{ url_for('cart.add', listing_id=listing.id) }}"
+              class="bookloop-cart-form mt-2">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+            <button type="submit"
+                    class="w-full rounded-lg bg-[#570013] text-white py-2 px-3 text-sm font-semibold hover:opacity-90" {% if listing.id in cart_ids %}disabled{% endif %}>{% if listing.id in cart_ids %}Added to Cart{% else %}Add to Cart{% endif %}</button>
+        </form>
+        {% endif %}
+    {% else %}
+        <a href="{{ url_for('auth.login', next=request.path) }}"
+           class="block text-center mt-2 rounded-lg bg-[#570013] text-white py-2 px-3 text-sm">
+            Add to Cart
+        </a>
+    {% endif %}
+{% endif %}
+
 
 </div>
 </article>
@@ -536,6 +589,28 @@ Exchange
    class="block mt-3 text-center bg-primary-container hover:bg-primary text-white rounded-lg py-2 text-xs font-semibold">
 View details
 </a>
+
+{% if listing.status == 'active'
+      and listing.listing_type in ['for_sale', 'sale_or_exchange'] %}
+    {% if current_user.is_authenticated %}
+        {% if current_user.id != listing.seller_id %}
+        <form method="POST"
+              action="{{ url_for('cart.add', listing_id=listing.id) }}"
+              class="bookloop-cart-form mt-2">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+            <button type="submit"
+                    class="w-full rounded-lg bg-[#570013] text-white py-2 px-3 text-sm font-semibold hover:opacity-90" {% if listing.id in cart_ids %}disabled{% endif %}>{% if listing.id in cart_ids %}Added to Cart{% else %}Add to Cart{% endif %}</button>
+        </form>
+        {% endif %}
+    {% else %}
+        <a href="{{ url_for('auth.login', next=request.path) }}"
+           class="block text-center mt-2 rounded-lg bg-[#570013] text-white py-2 px-3 text-sm">
+            Add to Cart
+        </a>
+    {% endif %}
+{% endif %}
+
 
 </div>
 </article>
@@ -787,6 +862,59 @@ document.addEventListener("submit", async function(event) {
 
     } catch (error) {
         alert("Could not update favorites. Please try again.");
+    } finally {
+        button.disabled = false;
+    }
+});
+</script>
+
+
+<script id="bookloop-cart-script">
+document.addEventListener("submit", async function(event) {
+    const form = event.target;
+
+    if (!form.matches(".bookloop-cart-form")) return;
+
+    event.preventDefault();
+
+    const button = form.querySelector("button");
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            credentials: "same-origin",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        });
+
+        if (new URL(response.url).pathname === "/auth/login") {
+            window.location.href = response.url;
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Cart request failed");
+        }
+
+        const data = await response.json();
+
+        document.querySelectorAll("[data-cart-count]").forEach(
+            element => {
+                element.textContent = data.cart_count;
+            }
+        );
+
+        button.textContent = "Added to Cart";
+        button.style.backgroundColor = "#287a45";
+
+    } catch (error) {
+        alert("Could not add this book to your cart.");
     } finally {
         button.disabled = false;
     }

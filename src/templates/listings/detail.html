@@ -1,2 +1,44 @@
-{% extends "base.html" %}{% block title %}{{ listing.book.title }} — BookLoop{% endblock %}{% block content %}<section class="container content-section"><a class="back-link" href="{{ url_for('listings.index') }}">← Back to marketplace</a><div class="detail-grid"><div class="detail-cover">{% if images %}<img id="mainListingImage" src="{{ url_for('static', filename=images[0].image_path) }}" alt="{{ listing.book.title }}">{% elif listing.book.cover_image %}<img src="{{ url_for('static', filename=listing.book.cover_image) }}" alt="{{ listing.book.title }}">{% else %}<div class="cover-placeholder large"><span>BOOKLOOP</span><strong>{{ listing.book.title }}</strong><small>{{ listing.book.author }}</small></div>{% endif %}{% if not images %}<p class="muted image-empty-note">No images available.</p>{% endif %}{% if images|length > 1 %}<div class="thumb-row">{% for image in images %}<button type="button" class="thumb" data-image="{{ url_for('static', filename=image.image_path) }}"><img src="{{ url_for('static', filename=image.image_path) }}" alt="Book image"></button>{% endfor %}</div>{% endif %}</div><div class="detail-copy"><span class="eyebrow">{{ listing.book.category.name if listing.book.category else 'BOOK LISTING' }}</span><h1>{{ listing.book.title }}</h1><p class="detail-author">by {{ listing.book.author }}</p><div class="detail-price">{% if listing.price %}₼{{ '%.2f'|format(listing.price) }}{% else %}Available for exchange{% endif %}</div><div class="tag-row"><span class="pill">{{ listing.condition|replace('_',' ')|title }}</span><span class="pill">{{ listing.listing_type|replace('_',' ')|title }}</span><span class="pill">{{ listing.status|title }}</span></div><p class="detail-description">{{ listing.description or 'The seller has not added a description for this book.' }}</p><div class="seller-box"><div class="avatar">{{ listing.seller.name[:1]|upper }}</div><div><small>LISTED BY</small><strong>{{ listing.seller.name }}</strong></div></div><div class="detail-actions">{% if current_user.is_authenticated and current_user.id != listing.seller_id and listing.status=='active' %}{% if is_favorite %}<form method="post" action="{{ url_for('listings.remove_favorite', listing_id=listing.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline full-btn">Remove from Favorites</button></form>{% else %}<form method="post" action="{{ url_for('listings.add_favorite', listing_id=listing.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline full-btn">Add to Favorites</button></form>{% endif %}{% if listing.listing_type in ['for_exchange','sale_or_exchange'] %}<a class="btn btn-primary full-btn" href="{{ url_for('exchanges.create', listing_id=listing.id) }}">Propose an exchange →</a>{% endif %}{% elif not current_user.is_authenticated %}<a class="btn btn-primary full-btn" href="{{ url_for('auth.login', next=request.path) }}">Log in to interact</a>{% elif current_user.id==listing.seller_id %}<a class="btn btn-primary full-btn" href="{{ url_for('listings.edit', listing_id=listing.id) }}">Edit your listing</a>{% endif %}</div>
+{% extends "base.html" %}{% block title %}{{ listing.book.title }} — BookLoop{% endblock %}{% block content %}
+
+<style id="cart-added-style">
+.bookloop-cart-form button:disabled {
+    background: #287a45 !important;
+    color: white !important;
+    opacity: 1 !important;
+    cursor: default;
+}
+</style>
+
+
+{% if listing.status == 'active'
+    and listing.listing_type in ['for_sale', 'sale_or_exchange'] %}
+
+    {% if current_user.is_authenticated %}
+        {% if current_user.id != listing.seller_id %}
+
+        <form method="POST"
+              action="{{ url_for('cart.add', listing_id=listing.id) }}"
+              class="bookloop-cart-form"
+              style="margin-top: 12px;">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    style="background:#570013;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer;width:100%;" {% if listing.id in cart_ids %}disabled{% endif %}>{% if listing.id in cart_ids %}Added to Cart{% else %}Add to Cart{% endif %}</button>
+
+        </form>
+
+        {% endif %}
+    {% else %}
+
+        <a href="{{ url_for('auth.login', next=request.path) }}"
+           style="display:block;background:#570013;color:white;padding:12px;border-radius:8px;text-align:center;text-decoration:none;margin-top:12px;">
+            Add to Cart
+        </a>
+
+    {% endif %}
+{% endif %}
+<section class="container content-section"><a class="back-link" href="{{ url_for('listings.index') }}">← Back to marketplace</a><div class="detail-grid"><div class="detail-cover">{% if images %}<img id="mainListingImage" src="{{ url_for('static', filename=images[0].image_path) }}" alt="{{ listing.book.title }}">{% elif get_listing_cover(listing) %}<img src="{{ get_listing_cover(listing) }}" alt="{{ listing.book.title }}">{% else %}<div class="cover-placeholder large"><span>BOOKLOOP</span><strong>{{ listing.book.title }}</strong><small>{{ listing.book.author }}</small></div>{% endif %}{% if not images %}<p class="muted image-empty-note">No images available.</p>{% endif %}{% if images|length > 1 %}<div class="thumb-row">{% for image in images %}<button type="button" class="thumb" data-image="{{ url_for('static', filename=image.image_path) }}"><img src="{{ url_for('static', filename=image.image_path) }}" alt="Book image"></button>{% endfor %}</div>{% endif %}</div><div class="detail-copy"><span class="eyebrow">{{ listing.book.category.name if listing.book.category else 'BOOK LISTING' }}</span><h1>{{ listing.book.title }}</h1><p class="detail-author">by {{ listing.book.author }}</p><div class="detail-price">{% if listing.price %}₼{{ '%.2f'|format(listing.price) }}{% else %}Available for exchange{% endif %}</div><div class="tag-row"><span class="pill">{{ listing.condition|replace('_',' ')|title }}</span><span class="pill">{{ listing.listing_type|replace('_',' ')|title }}</span><span class="pill">{{ listing.status|title }}</span></div><p class="detail-description">{{ listing.description or 'The seller has not added a description for this book.' }}</p><div class="seller-box"><div class="avatar">{{ listing.seller.name[:1]|upper }}</div><div><small>LISTED BY</small><strong>{{ listing.seller.name }}</strong></div></div><div class="detail-actions">{% if current_user.is_authenticated and current_user.id != listing.seller_id and listing.status=='active' %}{% if is_favorite %}<form method="post" action="{{ url_for('listings.remove_favorite', listing_id=listing.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline full-btn">Remove from Favorites</button></form>{% else %}<form method="post" action="{{ url_for('listings.add_favorite', listing_id=listing.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline full-btn">Add to Favorites</button></form>{% endif %}{% if listing.listing_type in ['for_exchange','sale_or_exchange'] %}<a class="btn btn-primary full-btn" href="{{ url_for('exchanges.create', listing_id=listing.id) }}">Propose an exchange →</a>{% endif %}{% elif not current_user.is_authenticated %}<a class="btn btn-primary full-btn" href="{{ url_for('auth.login', next=request.path) }}">Log in to interact</a>{% elif current_user.id==listing.seller_id %}<a class="btn btn-primary full-btn" href="{{ url_for('listings.edit', listing_id=listing.id) }}">Edit your listing</a>{% endif %}</div>
 {% if current_user.is_authenticated and current_user.id==listing.seller_id %}<div class="owner-tools"><h3>Manage listing images</h3><form method="post" enctype="multipart/form-data" action="{{ url_for('listings.upload_image', listing_id=listing.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="file" name="image" accept="image/*" required><button class="btn btn-outline btn-small">Upload image</button></form>{% for image in images %}<form class="inline-form" method="post" action="{{ url_for('listings.delete_image', image_id=image.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-danger">Remove image {{ loop.index }}</button></form>{% endfor %}</div>{% endif %}</div></div></section>{% endblock %}

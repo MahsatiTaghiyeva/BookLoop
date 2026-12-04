@@ -1,0 +1,41 @@
+import re
+
+from flask import url_for
+
+from src.bookloop.models import ListingImage
+
+
+def get_book_cover(book):
+    isbn = re.sub(
+        r"[^0-9Xx]",
+        "",
+        book.isbn or "",
+    ).upper()
+
+    if len(isbn) in (10, 13):
+        return (
+            "https://covers.openlibrary.org/b/isbn/"
+            f"{isbn}-M.jpg?default=false"
+        )
+
+    return url_for(
+        "static",
+        filename="images/default-book.svg",
+    )
+
+
+def get_listing_cover(listing):
+    image = (
+        ListingImage.query
+        .filter_by(listing_id=listing.id)
+        .order_by(ListingImage.id.asc())
+        .first()
+    )
+
+    if image:
+        return url_for(
+            "static",
+            filename=image.image_path,
+        )
+
+    return get_book_cover(listing.book)
