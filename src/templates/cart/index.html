@@ -117,7 +117,8 @@
     alt="{{ listing.book.title }}"
     loading="lazy"
     style="width:100%;height:100%;object-fit:contain;"
-    onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/default-book.svg') }}';"
+    data-fallback="{{ url_for('static', filename='images/default-book.svg') }}"
+    onerror="this.onerror=null;this.src=this.dataset.fallback;"
 ></div>
 
             <div class="cart-info">
