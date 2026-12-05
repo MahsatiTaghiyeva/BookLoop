@@ -29,7 +29,7 @@ A university-focused book marketplace where students and readers can discover bo
 
 BookLoop is a web-based marketplace created to help students find affordable books and give pre-owned books a second life.
 
-Users can explore a book catalogue, publish and manage listings, save books to their favorites, and send exchange requests. The project is built with **Python and Flask**, following a modular architecture and applying software engineering principles throughout development.
+Users can explore a book catalogue, publish and manage listings, save books to their favorites, and send exchange requests. BookLoop also integrates the Google Books API to support book lookup from the listing workflow. The project is built with **Python and Flask**, following a modular architecture and applying software engineering principles throughout development.
 
 ### 🎯 Our Goals
 
@@ -61,6 +61,7 @@ Users can explore a book catalogue, publish and manage listings, save books to t
 - Browse books using database-backed data.
 - View book details.
 - Search the catalogue.
+- Use Google Books lookup from the listing workflow to find book information.
 - Display helpful empty states when no books are available or no search results match.
 
 ### 🏷️ Marketplace Listings
@@ -131,7 +132,8 @@ BookLoop follows a modular Flask structure. Application setup, feature modules, 
 BookLoop/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml
+│       ├── ci.yml
+│       └── cd.yml
 ├── migrations/
 │   ├── versions/
 │   └── ...
@@ -143,7 +145,7 @@ BookLoop/
 │       ├── extensions.py
 │       ├── auth/
 │       ├── profiles/
-│       ├── books/
+│       ├── catalogue/
 │       ├── listings/
 │       ├── exchanges/
 │       ├── models/
@@ -154,6 +156,7 @@ BookLoop/
 │           └── js/
 ├── src/templates/
 │   ├── auth/
+│   ├── catalogue/
 │   ├── books/
 │   ├── exchanges/
 │   ├── listings/
@@ -295,7 +298,24 @@ python -m pip install -r requirements.txt
 
 ### 5️⃣ Configure Environment Variables
 
-Set the configuration values required by your local setup. If the application expects a Flask secret key from the environment, configure it using the variable name expected by the current project configuration.
+The application reads these optional environment variables:
+
+| Variable | Purpose | Local development default |
+|---|---|---|
+| `SECRET_KEY` | Flask session and security key | Development fallback; set your own value |
+| `APP_ENV` | Application environment (`development` or `production`) | `development` |
+| `DATABASE_URL` | SQLAlchemy database connection URL | `sqlite:///bookloop.db` |
+| `SESSION_COOKIE_SECURE` | Require HTTPS for session cookies | `false` outside production; `true` in production |
+
+For example, on Linux/macOS:
+
+```bash
+export SECRET_KEY="replace-with-a-long-random-value"
+export APP_ENV="development"
+# Optional: leave DATABASE_URL unset to use the local SQLite database.
+```
+
+In production, `SECRET_KEY` must be supplied; the application refuses to start in production without it.
 
 🔐 **Important:** Never commit secret keys, passwords, production credentials, or private configuration files to GitHub.
 
@@ -317,7 +337,7 @@ Open your browser and visit:
 http://127.0.0.1:5000
 ```
 
-> 💡 If port `5000` is already in use, stop the process using it or configure the application to use another available port.
+> 💡 The development server uses the port configured by `src/app.py` (5000 by default). If that port is already in use, stop the conflicting process or change the development server port.
 
 ---
 
@@ -351,9 +371,9 @@ This result reflects the reported local test run. Test results may change as the
 
 ## ⚙️ Continuous Integration
 
-BookLoop uses **GitHub Actions** to automate testing when changes are pushed or pull requests are opened against the configured branch.
+BookLoop uses **GitHub Actions** for continuous integration and delivery. The CI workflow runs the test suite on pushes to `main` and pull requests targeting `main`. The CD workflow builds the Docker image and publishes it to GitHub Container Registry when changes are pushed to `main`.
 
-Workflow location:
+CI workflow location:
 
 ```text
 .github/workflows/ci.yml
@@ -373,6 +393,10 @@ python -m pytest -v
 ```
 
 To inspect CI results, open the repository on GitHub, select the **Actions** tab, and choose the relevant workflow run.
+
+### Continuous Delivery
+
+The delivery workflow is located at `.github/workflows/cd.yml`. It authenticates to GitHub Container Registry using `GITHUB_TOKEN`, builds the Docker image, and publishes two tags: `latest` and the commit SHA. The workflow requires the repository Actions permissions configured for package publishing.
 
 ---
 
@@ -395,13 +419,13 @@ docker image ls
 ### Run the Container
 
 ```bash
-docker run --rm -p 5000:5000 bookloop:latest
+docker run --rm -p 10000:10000 bookloop:latest
 ```
 
 Then visit:
 
 ```text
-http://localhost:5000
+http://localhost:10000
 ```
 
 To check running containers:
@@ -410,7 +434,7 @@ To check running containers:
 docker ps
 ```
 
-Stop the container with `Ctrl + C` in the terminal where it is running.
+The container listens on port `10000` and runs the application with Gunicorn. Stop it with `Ctrl + C` in the terminal where it is running.
 
 > 🚀 **Production note:** The simple Docker command is intended for local testing. A production deployment should use an appropriate WSGI server, environment-based secrets, persistent storage for uploaded files, and a production database where appropriate.
 
@@ -467,8 +491,8 @@ BookLoop is a university Web Programming and Software Engineering project under 
 - Database-backed book browsing and favorites.
 - Listing and exchange functionality covered by the current implementation.
 - Automated tests, with a latest reported result of **184 passing tests**.
-- GitHub Actions CI workflow.
-- Dockerfile and local containerization workflow.
+- GitHub Actions CI and CD workflows.
+- Dockerfile, Gunicorn startup, and container image publishing to GHCR.
 
 ### 🔜 Main Priorities
 - Manually verify frontend interactions and complete user journeys.
