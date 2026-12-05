@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart | BookLoop{% endblock %}
+
+{% block content %}
+
+<style>
+.cart-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 24px;
+}
+
+.cart-title {
+    color: #570013;
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    margin-bottom: 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.cart-cover {
+    width: 85px;
+    min-width: 85px;
+    height: 120px;
+    background: #570013;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.cart-info {
+    flex: 1;
+}
+
+.cart-info a {
+    color: #570013;
+    text-decoration: none;
+}
+
+.cart-price {
+    color: #570013;
+    font-weight: bold;
+}
+
+.cart-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #570013;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.remove-button {
+    color: #a00025;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.cart-summary {
+    padding: 25px;
+    background: #f8f5f2;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.cart-total {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+@media (max-width: 600px) {
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+</style>
+
+<div class="cart-container">
+
+    <h1 class="cart-title">Shopping Cart</h1>
+
+    {% if items %}
+
+        <p>{{ items|length }} book(s) in your cart</p>
+
+        {% for listing in items %}
+
+        <div class="cart-item">
+
+            <div class="cart-cover"><img
+    src="{{ get_listing_cover(listing) }}"
+    alt="{{ listing.book.title }}"
+    loading="lazy"
+    style="width:100%;height:100%;object-fit:contain;"
+    data-fallback="{{ url_for('static', filename='images/default-book.svg') }}"
+    onerror="this.onerror=null;this.src=this.dataset.fallback;"
+></div>
+
+            <div class="cart-info">
+
+                <h3>
+                    <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
+                        {{ listing.book.title }}
+                    </a>
+                </h3>
+
+                <p>{{ listing.book.author }}</p>
+
+                <p>
+                    Condition:
+                    {{ listing.condition|replace('_', ' ')|title }}
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('cart.remove', listing_id=listing.id) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="remove-button">
+                        Remove
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="cart-price">
+                {{ "%.2f"|format(listing.price) }} AZN
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="cart-summary">
+
+            <div class="cart-total">
+                Total: {{ "%.2f"|format(total) }} AZN
+            </div>
+
+            <a href="{{ url_for('listings.index') }}"
+               class="cart-button">
+                Continue Shopping
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('cart.clear') }}"
+                  style="display:inline-block;">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="remove-button">
+                    Clear Cart
+                </button>
+
+            </form>
+
+        </div>
+
+    {% else %}
+
+        <div class="cart-empty">
+
+            <h2>Your cart is empty</h2>
+
+            <p>Discover books and add them to your cart.</p>
+
+            <br>
+
+            <a href="{{ url_for('listings.index') }}"
+               class="cart-button">
+                Browse Books
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

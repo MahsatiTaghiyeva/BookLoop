@@ -16,6 +16,7 @@ from src.bookloop.profiles import profiles_bp
 from src.bookloop.listings import listings_bp
 from src.bookloop.exchanges import exchanges_bp
 from src.bookloop.catalogue import catalogue_bp
+from src.bookloop.cart import cart_bp
 
 
 @login_manager.user_loader
@@ -69,10 +70,52 @@ def create_app(config_class=Config):
     app.register_blueprint(listings_bp)
     app.register_blueprint(exchanges_bp)
     app.register_blueprint(catalogue_bp)
+    app.register_blueprint(cart_bp)
+
+    from src.bookloop.services.book_covers import (
+        get_book_cover,
+        get_listing_cover,
+    )
+
+    app.jinja_env.globals.update(
+        get_book_cover=get_book_cover,
+        get_listing_cover=get_listing_cover,
+    )
 
     @app.route("/")
     def index():
-        return render_template("index.html")
+        from flask_login import current_user
+        from src.bookloop.models import Listing, Favorite
+
+        listings = (
+            Listing.query
+            .filter_by(status="active")
+            .order_by(
+                Listing.created_at.desc(),
+                Listing.id.desc()
+            )
+            .limit(14)
+            .all()
+        )
+
+        favorite_ids = set()
+
+        if current_user.is_authenticated:
+            favorites = Favorite.query.filter_by(
+                user_id=current_user.id
+            ).all()
+
+            favorite_ids = {
+                favorite.listing_id
+                for favorite in favorites
+            }
+
+        return render_template(
+            "index.html",
+            listings=listings,
+            favorite_ids=favorite_ids,
+            favorite_count=len(favorite_ids),
+        )
 
     @app.route("/greet/<name>")
     def greet(name):

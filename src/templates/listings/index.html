@@ -1,7 +1,67 @@
 {% extends "base.html" %}{% block title %}Marketplace — BookLoop{% endblock %}{% block content %}
+
+<style id="cart-added-style">
+.bookloop-cart-form button:disabled {
+    background: #287a45 !important;
+    color: white !important;
+    opacity: 1 !important;
+    cursor: default;
+}
+</style>
+
 <section class="page-banner"><div class="container"><span class="eyebrow">THE BOOKLOOP MARKETPLACE</span><h1>Find your next <em>favourite.</em></h1><p>Pre-loved books, new discoveries, and stories worth sharing.</p></div></section>
 <section class="container content-section"><form class="filter-panel" method="get" action="{{ url_for('listings.index') }}"><div class="search-field"><span>⌕</span><input name="q" value="{{ filters.q }}" placeholder="Search by title, author or ISBN"></div><select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.id }}" {% if filters.category|string == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select><select name="condition"><option value="">Any condition</option>{% for val,label in [('new','New'),('like_new','Like new'),('good','Good'),('acceptable','Acceptable'),('poor','Poor')] %}<option value="{{ val }}" {% if filters.condition==val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><select name="listing_type"><option value="">Any listing type</option><option value="for_sale" {% if filters.listing_type=='for_sale' %}selected{% endif %}>For sale</option><option value="for_exchange" {% if filters.listing_type=='for_exchange' %}selected{% endif %}>For exchange</option><option value="sale_or_exchange" {% if filters.listing_type=='sale_or_exchange' %}selected{% endif %}>Sale or exchange</option></select><input class="price-input" name="min_price" type="number" min="0" step=".01" value="{{ filters.min_price }}" placeholder="Min price"><input class="price-input" name="max_price" type="number" min="0" step=".01" value="{{ filters.max_price }}" placeholder="Max price"><select name="sort"><option value="newest" {% if filters.sort=='newest' %}selected{% endif %}>Newest first</option><option value="oldest" {% if filters.sort=='oldest' %}selected{% endif %}>Oldest first</option><option value="price_low" {% if filters.sort=='price_low' %}selected{% endif %}>Price: low to high</option><option value="price_high" {% if filters.sort=='price_high' %}selected{% endif %}>Price: high to low</option></select><button class="btn btn-primary" type="submit">Apply filters</button><a class="btn btn-outline" href="{{ url_for('listings.index') }}">Reset</a></form>
 <div class="results-head"><div><span class="eyebrow">CURATED FOR READERS</span><h2>Available books</h2></div><a class="btn btn-primary" href="{{ url_for('listings.create') }}">＋ List a book</a></div>
-{% if listings %}<div class="book-grid">{% for listing in listings %}<article class="listing-card"><a class="cover-wrap" href="{{ url_for('listings.detail', listing_id=listing.id) }}">{% set cover = listing.book.cover_image %}{% if cover %}<img src="{{ url_for('static', filename=cover) }}" alt="{{ listing.book.title }}">{% else %}<div class="cover-placeholder"><span>BOOKLOOP</span><strong>{{ listing.book.title }}</strong><small>{{ listing.book.author }}</small></div>{% endif %}<span class="condition-tag">{{ listing.condition|replace('_',' ')|title }}</span></a><div class="listing-info"><span class="category-label">{{ listing.book.category.name if listing.book.category else 'Book' }}</span><h3><a href="{{ url_for('listings.detail', listing_id=listing.id) }}">{{ listing.book.title }}</a></h3><p class="muted">by {{ listing.book.author }}</p><div class="card-bottom"><strong>{% if listing.price %}₼{{ '%.2f'|format(listing.price) }}{% else %}Exchange{% endif %}</strong><a class="arrow-link" href="{{ url_for('listings.detail', listing_id=listing.id) }}">View →</a></div></div></article>{% endfor %}</div>
+{% if listings %}<div class="book-grid">{% for listing in listings %}<article class="listing-card"><a class="cover-wrap" href="{{ url_for('listings.detail', listing_id=listing.id) }}"><img
+    src="{{ get_listing_cover(listing) }}"
+    alt="{{ listing.book.title }}"
+    loading="lazy"
+    style="width:100%;height:100%;object-fit:contain;"
+    onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/default-book.svg') }}';"
+><span class="condition-tag">{{ listing.condition|replace('_',' ')|title }}</span></a><div class="listing-info"><span class="category-label">{{ listing.book.category.name if listing.book.category else 'Book' }}</span><h3><a href="{{ url_for('listings.detail', listing_id=listing.id) }}">{{ listing.book.title }}</a></h3><p class="muted">by {{ listing.book.author }}</p><div class="card-bottom"><strong>{% if listing.price %}₼{{ '%.2f'|format(listing.price) }}{% else %}Exchange{% endif %}</strong><a class="arrow-link" href="{{ url_for('listings.detail', listing_id=listing.id) }}">View →</a></div></div>
+{% if listing.status == 'active'
+   and listing.listing_type in ['for_sale', 'sale_or_exchange'] %}
+
+    {% if current_user.is_authenticated %}
+
+        {% if current_user.id != listing.seller_id %}
+
+        <form method="POST"
+              class="bookloop-cart-form"
+              action="{{ url_for('cart.add', listing_id=listing.id) }}"
+              style="margin-top:12px;">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    {% if listing.id in cart_ids %}disabled{% endif %}
+                    style="width:100%;padding:10px;border:0;
+                    border-radius:8px;color:white;
+                    background:{{ '#287a45' if listing.id in cart_ids else '#570013' }};">
+
+                {% if listing.id in cart_ids %}
+                    Added to Cart
+                {% else %}
+                    Add to Cart
+                {% endif %}
+
+            </button>
+        </form>
+
+        {% endif %}
+
+    {% else %}
+
+        <a class="btn btn-primary"
+           href="{{ url_for('auth.login', next=request.path) }}">
+            Add to Cart
+        </a>
+
+    {% endif %}
+
+{% endif %}
+</article>{% endfor %}</div>
 {% if pagination.pages > 1 %}<div class="pagination">{% if pagination.has_prev %}<a href="{{ url_for('listings.index', page=pagination.prev_num, **filters) }}">← Previous</a>{% endif %}<span>Page {{ pagination.page }} of {{ pagination.pages }}</span>{% if pagination.has_next %}<a href="{{ url_for('listings.index', page=pagination.next_num, **filters) }}">Next →</a>{% endif %}</div>{% endif %}
 {% else %}<div class="empty-state"><div>⌕</div><h3>No listings found.</h3><p>Try changing your search or filters.</p><a class="btn btn-outline" href="{{ url_for('listings.index') }}">Clear filters</a></div>{% endif %}</section>{% endblock %}
