@@ -307,3 +307,36 @@ def test_pagination_preserves_filters(
 
     assert response.status_code == 200
     assert response.data.count(b'class="listing-card"') == 1
+
+def test_my_listing_filter_combines_owner_and_listing_type(client, database, search_data):
+    owner_id = search_data["seller_id"]
+    own = database.session.get(Listing, search_data["listing_id"])
+    own.listing_type = "sale_or_exchange"
+
+    other = User(name="Other seller", email="other-filter@example.com")
+    other.set_password("TestPassword123")
+    database.session.add(other)
+    database.session.flush()
+    other_listing = Listing(
+        book_id=own.book_id, seller_id=other.id, listing_type="sale_or_exchange",
+        condition="good", price=Decimal("15.00"), status="active",
+    )
+    database.session.add(other_listing)
+    database.session.commit()
+    own_url = f"/listings/{own.id}".encode()
+    other_url = f"/listings/{other_listing.id}".encode()
+
+    url = "/listings?listing_type=sale_or_exchange"
+    assert client.get(url + "&mine=1").status_code == 302
+    with client.session_transaction() as session:
+        session["_user_id"] = str(owner_id)
+        session["_fresh"] = True
+    from flask import g
+    g.pop("_login_user", None)
+
+    personal = client.get(url + "&mine=1")
+    assert personal.status_code == 200
+    assert own_url in personal.data and other_url not in personal.data
+    assert b"Harry Potter" not in personal.data
+    public = client.get(url)
+    assert own_url in public.data and other_url in public.data

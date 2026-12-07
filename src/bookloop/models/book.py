@@ -39,6 +39,8 @@ class Book(db.Model):
         nullable=True
     )
 
+    summary = db.Column(db.Text, nullable=True)
+
     category_id = db.Column(
         db.Integer,
         db.ForeignKey("categories.id"),

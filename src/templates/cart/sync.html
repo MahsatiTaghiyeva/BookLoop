@@ -1,0 +1,4 @@
+{% if current_user.is_authenticated %}
+  <template id="cart-add-label" data-state-url="{{ url_for('cart.state') }}">{% include "icons/cart.html" %} Add to Cart</template>
+  <script src="{{ url_for('static', filename='js/cart-sync.js') }}" defer></script>
+{% endif %}

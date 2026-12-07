@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block title %}Saved Books — BookLoop{% endblock %}{% block content %}<section class="container content-section"><div class="section-heading"><div><span class="eyebrow">YOUR PERSONAL BOOKSHELF</span><h1>Saved books</h1></div><p>Listings you've bookmarked for later.</p></div>{% if favorites %}<div class="book-grid">{% for favorite in favorites %}{% set listing=favorite.listing %}<article class="listing-card"><a class="cover-wrap" href="{{ url_for('listings.detail',listing_id=listing.id) }}"><img
+{% extends "base.html" %}{% block title %}Favorite Books — BookLoop{% endblock %}{% block content %}<section class="container content-section"><div class="section-heading"><div><span class="eyebrow">YOUR PERSONAL BOOKSHELF</span><h1>Favorite Books</h1></div><p>Listings you've bookmarked for later.</p></div>{% if favorites %}<div class="book-grid">{% for favorite in favorites %}{% set listing=favorite.listing %}<article class="listing-card"><a class="cover-wrap" href="{{ url_for('listings.detail',listing_id=listing.id) }}"><img
     src="{{ get_listing_cover(listing) }}"
     alt="{{ listing.book.title }}"
     loading="lazy"

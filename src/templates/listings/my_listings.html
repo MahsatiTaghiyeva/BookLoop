@@ -1,1 +1,55 @@
-{% extends "base.html" %}{% block title %}My Listings — BookLoop{% endblock %}{% block content %}<section class="container content-section"><div class="results-head"><div><span class="eyebrow">YOUR BOOKS, YOUR STORIES</span><h1>My listings</h1><p class="muted">Keep track of the books you've shared.</p></div><a class="btn btn-primary" href="{{ url_for('listings.create') }}">＋ Add a book</a></div>{% if listings %}<div class="manage-list">{% for listing in listings %}<article class="manage-row"><div class="mini-cover">{% if listing.book.cover_image %}<img src="{{ url_for('static',filename=listing.book.cover_image) }}" alt="">{% else %}▤{% endif %}</div><div class="manage-main"><h3>{{ listing.book.title }}</h3><p>{{ listing.book.author }} · {{ listing.condition|replace('_',' ')|title }}</p></div><span class="status status-{{ listing.status }}">{{ listing.status|title }}</span><strong>{% if listing.price %}₼{{ '%.2f'|format(listing.price) }}{% else %}Exchange{% endif %}</strong><div class="row-actions"><a href="{{ url_for('listings.detail',listing_id=listing.id) }}">View</a><a href="{{ url_for('listings.edit',listing_id=listing.id) }}">Edit</a><form method="post" action="{{ url_for('listings.delete',listing_id=listing.id) }}" data-confirm="Remove this listing?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-danger">Remove</button></form></div></article>{% endfor %}</div>{% else %}<div class="empty-state"><div>＋</div><h3>You have no listings yet.</h3><p>You haven't listed any books yet.</p><a class="btn btn-primary" href="{{ url_for('listings.create') }}">Create your first listing</a></div>{% endif %}</section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}My Listings — BookLoop{% endblock %}
+{% block content %}
+<section class="container content-section my-listings-page">
+  <header class="my-listings-header">
+    <div>
+      <h1>My listings</h1>
+      <p>Manage the books you’ve listed for sale or exchange.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('listings.create') }}"><span aria-hidden="true">＋</span> Add a book</a>
+  </header>
+
+  {% if listings %}
+    <div class="my-listings-records">
+      <div class="my-listings-records-head">
+        <h2>Your books <span>{{ listings|length }}</span></h2>
+      </div>
+      {% for listing in listings %}
+        {% set detail_url = url_for('listings.detail', listing_id=listing.id) %}
+        <article class="my-listing">
+          <a class="my-listing-cover" href="{{ detail_url }}" aria-label="View {{ listing.book.title }}">
+            <img src="{{ get_listing_cover(listing) }}" alt="" loading="lazy" onload="this.classList.add('is-ready')"
+                 data-cover-fallback="{{ url_for('static', filename='images/default-book.svg') }}">
+          </a>
+          <div class="my-listing-description">
+            <h3><a href="{{ detail_url }}">{{ listing.book.title }}</a></h3>
+            <p>{{ listing.book.author }}</p>
+            <p>{{ listing.condition|replace('_', ' ')|title }} · {{ listing.listing_type|replace('_', ' ')|title }}</p>
+          </div>
+          <div class="my-listing-offer">
+            <span class="status status-{{ listing.status }}">{{ listing.status|title }}</span>
+            <strong>{% if listing.price is not none %}{{ '%.2f'|format(listing.price) }} AZN{% else %}Exchange{% endif %}</strong>
+          </div>
+          <div class="my-listing-actions">
+            <a class="btn btn-outline btn-small" href="{{ detail_url }}" aria-label="View listing for {{ listing.book.title }}" title="View listing"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" d="M12 4.5c5.6 0 9.2 4.4 10.5 7a1 1 0 0 1 0 1c-1.3 2.6-4.9 7-10.5 7s-9.2-4.4-10.5-7a1 1 0 0 1 0-1c1.3-2.6 4.9-7 10.5-7Zm0 3.6a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z" clip-rule="evenodd"/><circle cx="12" cy="12" r="2"/></svg></a>
+            <a class="btn btn-outline btn-small" href="{{ url_for('listings.edit', listing_id=listing.id) }}" aria-label="Edit {{ listing.book.title }}" title="Edit listing"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="m16.7 3.4 3.9 3.9a1.4 1.4 0 0 1 0 2l-1.8 1.8-5.9-5.9 1.8-1.8a1.4 1.4 0 0 1 2 0Zm-5.2 3.2 5.9 5.9-7.8 7.8-5.2.8a1 1 0 0 1-1.1-1.1l.8-5.2 7.4-8.2Z"/></svg></a>
+            <form method="post" action="{{ url_for('listings.delete', listing_id=listing.id) }}" data-confirm="Remove this listing?">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="my-listing-remove" aria-label="Remove {{ listing.book.title }}" title="Remove listing">
+                {% include "icons/trash.html" %}
+              </button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <section class="my-listings-empty">
+      <h2>You have no listings yet.</h2>
+      <p>List a book to offer it for sale or exchange.</p>
+      <a class="btn btn-primary" href="{{ url_for('listings.create') }}">Create your first listing</a>
+    </section>
+  {% endif %}
+</section>
+{% endblock %}

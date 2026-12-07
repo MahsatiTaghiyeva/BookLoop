@@ -273,3 +273,59 @@ def test_delete_requires_post(client, catalogue_data):
     )
 
     assert response.status_code == 405
+
+def test_admin_catalogue_search(client, catalogue_data):
+    login_as(client, catalogue_data["admin"])
+    matches = client.get("/manage-catalogue", query_string={"q": "Fantasy"})
+    assert b"The Hobbit" in matches.data
+    assert b"1 linked book" in matches.data
+
+    empty = client.get("/manage-catalogue", query_string={"q": "%"})
+    assert b"The Hobbit" not in empty.data
+    assert b"No books match your search." in empty.data
+
+
+def test_invalid_edit_keeps_submitted_fields(client, database, catalogue_data):
+    login_as(client, catalogue_data["admin"])
+    response = client.post(
+        f"/manage-catalogue/books/{catalogue_data['book']}/edit",
+        data={
+            "title": "My amended title",
+            "author": "",
+            "category_id": str(catalogue_data["category"]),
+        },
+    )
+    assert response.status_code == 200
+    assert b'value="My amended title"' in response.data
+    assert b"Please enter valid book data." in response.data
+    assert database.session.get(Book, catalogue_data["book"]).title == "The Hobbit"
+
+
+def test_summary_is_saved_and_displayed_on_details(client, database, catalogue_data):
+    login_as(client, catalogue_data["admin"])
+    book_id = catalogue_data["book"]
+    response = client.post(
+        f"/manage-catalogue/books/{book_id}/edit",
+        data={
+            "title": "The Hobbit",
+            "author": "Tolkien",
+            "category_id": str(catalogue_data["category"]),
+            "summary": "Bilbo joins a company of dwarves.",
+        },
+    )
+    assert response.status_code == 302
+    assert b"Bilbo joins a company of dwarves." in client.get(f"/books/{book_id}").data
+
+    listing = Listing(
+        book_id=book_id,
+        seller_id=catalogue_data["user"],
+        listing_type="for_exchange",
+        condition="good",
+        status="active",
+        description="A copy with a worn cover.",
+    )
+    database.session.add(listing)
+    database.session.commit()
+    detail = client.get(f"/listings/{listing.id}")
+    assert b"Bilbo joins a company of dwarves." in detail.data
+    assert b"A copy with a worn cover." in detail.data

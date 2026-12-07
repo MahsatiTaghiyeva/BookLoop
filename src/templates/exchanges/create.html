@@ -1,1 +1,47 @@
-{% extends "base.html" %}{% block title %}Propose Exchange — BookLoop{% endblock %}{% block content %}<section class="container narrow content-section"><a class="back-link" href="{{ url_for('listings.detail',listing_id=requested.id) }}">← Back to book</a><div class="form-heading"><span class="eyebrow">MAKE A TRADE</span><h1>Propose an exchange</h1><p>Choose one of your books to offer in return.</p></div><div class="exchange-target"><small>YOU'RE REQUESTING</small><h2>{{ requested.book.title }}</h2><p>by {{ requested.book.author }} · Listed by {{ requested.seller.name }}</p></div>{% if offered_listings %}<form method="post" class="form-card" id="exchangeForm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-group"><label for="offered_listing_id">Choose a book from your listings</label><select class="form-control" name="offered_listing_id" id="offered_listing_id" required><option value="">Select your book</option>{% for listing in offered_listings %}<option value="{{ listing.id }}">{{ listing.book.title }} — {{ listing.book.author }}</option>{% endfor %}</select></div><div class="form-hint">The owner of the requested book can accept or reject your proposal.</div><button class="btn btn-primary btn-large full-btn" type="submit" disabled id="exchangeSubmit">Send Exchange Request</button></form>{% else %}<div class="empty-state"><h3>You need a book to offer</h3><p>Create an active listing that is available for exchange first.</p><a class="btn btn-primary" href="{{ url_for('listings.create') }}">List a book</a></div>{% endif %}</section>{% endblock %}{% block scripts %}<script>document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('offered_listing_id'),b=document.getElementById('exchangeSubmit');if(s&&b)s.addEventListener('change',()=>b.disabled=!s.value);});</script>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Propose Exchange — BookLoop{% endblock %}
+{% block content %}
+<section class="container narrow content-section exchange-page exchange-proposal">
+  <a class="back-link" href="{{ url_for('listings.detail', listing_id=requested.id) }}">← Back to book</a>
+  <header class="trade-page-heading">
+    <div>
+      <h1>Propose an exchange</h1>
+      <p>Choose one of your books to offer in return.</p>
+    </div>
+  </header>
+  <section class="trade-target" aria-labelledby="requested-book">
+    <div class="trade-target-cover">
+      <img src="{{ get_listing_cover(requested) }}" alt="" onload="this.classList.add('is-ready')"
+           data-cover-fallback="{{ url_for('static', filename='images/default-book.svg') }}">
+    </div>
+    <div>
+      <p class="trade-target-label">You’re requesting</p>
+      <h2 id="requested-book">{{ requested.book.title }}</h2>
+      <p>{{ requested.book.author }} · Listed by {{ requested.seller.name }}</p>
+    </div>
+  </section>
+
+  {% if offered_listings %}
+    <form method="post" class="form-card trade-form" id="exchangeForm">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label for="offered_listing_id">Your offer</label>
+        <select class="form-control" name="offered_listing_id" id="offered_listing_id" aria-describedby="offer-hint" required>
+          <option value="">Select your book</option>
+          {% for listing in offered_listings %}
+            <option value="{{ listing.id }}" {% if request.form.get('offered_listing_id') == listing.id|string %}selected{% endif %}>{{ listing.book.title }} — {{ listing.book.author }}</option>
+          {% endfor %}
+        </select>
+        <small id="offer-hint" class="form-hint">The owner can accept or decline your offer.</small>
+      </div>
+      <button class="btn btn-primary" type="submit">Send Exchange Request</button>
+    </form>
+  {% else %}
+    <div class="empty-state">
+      <h2>You need a book to offer</h2>
+      <p>Create an active listing that is available for exchange first.</p>
+      <a class="btn btn-primary" href="{{ url_for('listings.create') }}">List a book</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

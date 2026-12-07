@@ -1,1 +1,66 @@
-{% extends "base.html" %}{% block title %}{{ 'Book' if kind=='book' else 'Category' }} — Catalogue{% endblock %}{% block content %}<section class="container narrow content-section"><a class="back-link" href="{{ url_for('catalogue.index') }}">← Back to catalogue</a><div class="form-heading"><span class="eyebrow">ADMINISTRATION</span><h1>{{ 'Edit book' if item and kind=='book' else 'Add a book' if kind=='book' else 'Edit category' if item else 'Add a category' }}</h1></div><form method="post" class="form-card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if kind=='book' %}<div class="form-group"><label>Title</label><input class="form-control" name="title" maxlength="200" required value="{{ item.title if item else request.form.get('title','') }}"></div><div class="form-group"><label>Author</label><input class="form-control" name="author" maxlength="150" required value="{{ item.author if item else request.form.get('author','') }}"></div><div class="form-row"><div class="form-group"><label>ISBN</label><input class="form-control" name="isbn" maxlength="20" value="{{ item.isbn if item else request.form.get('isbn','') }}"></div><div class="form-group"><label>Publication year</label><input class="form-control" type="number" name="publication_year" min="1" max="2100" value="{{ item.publication_year if item and item.publication_year else request.form.get('publication_year','') }}"></div></div><div class="form-group"><label>Publisher</label><input class="form-control" name="publisher" maxlength="150" value="{{ item.publisher if item else request.form.get('publisher','') }}"></div><div class="form-group"><label>Category</label><select class="form-control" name="category_id" required><option value="">Choose category</option>{% for c in categories %}<option value="{{ c.id }}" {% if item and item.category_id==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>{% else %}<div class="form-group"><label>Name</label><input class="form-control" name="name" maxlength="100" required value="{{ item.name if item else request.form.get('name','') }}"></div><div class="form-group"><label>Description</label><textarea class="form-control textarea" name="description" maxlength="2000">{{ item.description if item else request.form.get('description','') }}</textarea></div>{% endif %}<button class="btn btn-primary btn-large">Save changes →</button></form></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}{{ 'Book' if kind == 'book' else 'Category' }} — Catalogue{% endblock %}
+{% block content %}
+<section class="container narrow content-section admin-catalogue">
+  <a class="back-link" href="{{ url_for('catalogue.index') }}">← Back to catalogue</a>
+  <div class="form-heading">
+    <h1>{{ ('Edit book' if item else 'Add a book') if kind == 'book' else ('Edit category' if item else 'Add a category') }}</h1>
+  </div>
+  <form method="post" class="form-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if kind == 'book' %}
+      <div class="form-group">
+        <label for="catalogue-title">Title</label>
+        <input id="catalogue-title" class="form-control" name="title" maxlength="200" required value="{{ request.form.get('title', item.title if item else request.args.get('title', '')[:200]) }}">
+      </div>
+      <div class="form-group">
+        <label for="catalogue-author">Author</label>
+        <input id="catalogue-author" class="form-control" name="author" maxlength="150" required value="{{ request.form.get('author', item.author if item else request.args.get('author', '')[:150]) }}">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="catalogue-isbn">ISBN</label>
+          <input id="catalogue-isbn" class="form-control" name="isbn" maxlength="20" value="{{ request.form.get('isbn', (item.isbn or '') if item else '') }}">
+        </div>
+        <div class="form-group">
+          <label for="catalogue-year">Publication year</label>
+          <input id="catalogue-year" class="form-control" type="number" name="publication_year" min="1" max="{{ max_year }}" value="{{ request.form.get('publication_year', (item.publication_year or '') if item else request.args.get('year', '')) }}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="catalogue-publisher">Publisher</label>
+        <input id="catalogue-publisher" class="form-control" name="publisher" maxlength="150" value="{{ request.form.get('publisher', (item.publisher or '') if item else '') }}">
+      </div>
+      <div class="form-group">
+        <label for="catalogue-category">Category</label>
+        {% set selected = request.form.get('category_id', item.category_id if item else '')|string %}
+        <select id="catalogue-category" class="form-control" name="category_id" required>
+          <option value="">Choose category</option>
+          {% for category in categories %}
+            <option value="{{ category.id }}" {% if selected == category.id|string %}selected{% endif %}>{{ category.name }}</option>
+          {% endfor %}
+        </select>
+        {% if not categories %}<p class="form-hint"><a href="{{ url_for('catalogue.category_form') }}">Add a category</a> before saving this book.</p>{% endif %}
+      </div>
+      <div class="form-group">
+        <label for="catalogue-summary">About the book</label>
+        <textarea id="catalogue-summary" class="form-control textarea" name="summary" maxlength="1000" aria-describedby="catalogue-summary-hint">{{ request.form.get('summary', (item.summary or '') if item else '') }}</textarea>
+        <small id="catalogue-summary-hint" class="form-hint">Write a short, spoiler-free summary in up to 1,000 characters.</small>
+      </div>
+    {% else %}
+      <div class="form-group">
+        <label for="catalogue-name">Name</label>
+        <input id="catalogue-name" class="form-control" name="name" maxlength="100" required value="{{ request.form.get('name', item.name if item else '') }}">
+      </div>
+      <div class="form-group">
+        <label for="catalogue-description">Description</label>
+        <textarea id="catalogue-description" class="form-control textarea" name="description" maxlength="2000">{{ request.form.get('description', (item.description or '') if item else '') }}</textarea>
+      </div>
+    {% endif %}
+    <div class="admin-toolbar">
+      <button type="submit" class="btn btn-primary">Save changes</button>
+      <a class="btn btn-outline" href="{{ url_for('catalogue.index') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

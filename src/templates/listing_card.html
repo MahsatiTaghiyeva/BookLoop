@@ -1,0 +1,31 @@
+{% macro listing_card(listing) %}
+<article class="listing-card">
+  <a class="cover-wrap" href="{{ url_for('listings.detail', listing_id=listing.id) }}" aria-label="{{ listing.book.title }}">
+    <img src="{{ get_listing_cover(listing) }}" alt="" loading="lazy" data-cover-fallback="{{ url_for('static', filename='images/default-book.svg') }}">
+  </a>
+  <div class="listing-info">
+    <h3><a href="{{ url_for('listings.detail', listing_id=listing.id) }}">{{ listing.book.title }}</a></h3>
+    <p class="muted">{{ listing.book.author }}</p>
+    <p>{{ listing.condition|replace('_', ' ')|title }} ·
+      {% if listing.price is not none %}₼{{ '%.2f'|format(listing.price) }}{% else %}Exchange{% endif %}
+    </p>
+    <div class="storefront-card-actions">
+      {% if current_user.is_authenticated %}
+        {% set saved = listing.id in favorite_ids %}
+        <form method="post" action="{{ url_for('listings.remove_favorite' if saved else 'listings.add_favorite', listing_id=listing.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-outline btn-small" aria-pressed="{{ 'true' if saved else 'false' }}">{{ 'Remove from Favorites' if saved else 'Add to Favorites' }}</button>
+        </form>
+        {% if listing.price is not none and listing.seller_id != current_user.id %}
+          <form class="bookloop-cart-form" method="post" action="{{ url_for('cart.add', listing_id=listing.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-outline btn-small">{{ 'Added to Cart' if listing.id in cart_ids else 'Add to Cart' }}</button>
+          </form>
+        {% endif %}
+      {% else %}
+        <a class="back-link" href="{{ url_for('auth.login', next=request.path) }}">Log in to save</a>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endmacro %}

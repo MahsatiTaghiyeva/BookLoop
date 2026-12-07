@@ -1,1 +1,34 @@
-{% extends "base.html" %}{% block title %}Log in — BookLoop{% endblock %}{% block content %}<section class="auth-layout"><div class="auth-aside"><span class="eyebrow light">WELCOME BACK</span><h1>Your next chapter is waiting.</h1><p>Pick up where you left off. Your next favourite book might be closer than you think.</p><div class="auth-quote">“A room without books is like a body without a soul.”<small>— Cicero</small></div></div><div class="auth-main"><div class="auth-form-wrap"><span class="eyebrow">BOOKLOOP ACCOUNT</span><h2>Welcome Back</h2><p class="muted">Log in to your account to continue.</p><form method="post" class="form-card">{{ form.hidden_tag() }}<div class="form-group"><label for="{{ form.email.id }}">Email address</label>{{ form.email(class="form-control",placeholder="you@example.com",autocomplete="email") }}{% for e in form.email.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div><div class="form-group"><label for="{{ form.password.id }}">Password</label>{{ form.password(class="form-control",placeholder="Your password",autocomplete="current-password") }}{% for e in form.password.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div><button class="btn btn-primary btn-large full-btn" type="submit">Log in →</button></form><p class="auth-switch">New to BookLoop? <a href="{{ url_for('auth.register') }}">Create an account</a></p></div></div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Log in — BookLoop{% endblock %}
+{% block content %}
+<section class="login-page">
+  <div class="login-library">
+    <div class="login-library-copy">
+      <h1>Your next chapter is waiting.</h1>
+      <p>Pick up where you left off. Your next favourite book might be closer than you think.</p>
+    </div>
+    <div class="login-library-credit"><a href="https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg">Photo by David Iliff</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped</div>
+  </div>
+  <div class="login-content">
+    <div class="login-panel">
+      <h2>Welcome Back</h2>
+      <p>Log in to your account to continue.</p>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+          <label for="{{ form.email.id }}">Email address</label>
+          {{ form.email(class="form-control", placeholder="you@example.com", autocomplete="email") }}
+          {% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.password.id }}">Password</label>
+          {{ form.password(class="form-control", placeholder="Your password", autocomplete="current-password") }}
+          {% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <button class="btn btn-primary full-btn" type="submit">Log in</button>
+      </form>
+      <p class="login-register">New to BookLoop? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

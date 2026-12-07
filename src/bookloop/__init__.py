@@ -85,10 +85,13 @@ def create_app(config_class=Config):
     @app.route("/")
     def index():
         from flask_login import current_user
-        from src.bookloop.models import Listing, Favorite
+        from sqlalchemy import func
+        from sqlalchemy.orm import joinedload
+        from src.bookloop.models import Book, Category, Favorite, Listing
+        from src.bookloop.services.reader_categories import READER_CATEGORIES
 
         listings = (
-            Listing.query
+            Listing.query.options(joinedload(Listing.book))
             .filter_by(status="active")
             .order_by(
                 Listing.created_at.desc(),
@@ -97,6 +100,52 @@ def create_app(config_class=Config):
             .limit(14)
             .all()
         )
+        saves = (
+            db.session.query(Favorite.listing_id, func.count().label("total"))
+            .group_by(Favorite.listing_id)
+            .subquery()
+        )
+        featured = (
+            Listing.query.options(joinedload(Listing.book))
+            .join(saves, saves.c.listing_id == Listing.id)
+            .filter(Listing.status == "active")
+            .order_by(saves.c.total.desc(), Listing.created_at.desc(), Listing.id.desc())
+            .limit(7)
+            .all()
+        )
+        category_counts = (
+            db.session.query(Category, func.count(Listing.id))
+            .outerjoin(Book, Book.category_id == Category.id)
+            .outerjoin(Listing, (Listing.book_id == Book.id) & (Listing.status == "active"))
+            .filter(Category.name.in_([name for name, _ in READER_CATEGORIES]))
+            .group_by(Category.id)
+            .all()
+        )
+        by_name = {category.name: (category, count) for category, count in category_counts}
+        categories = [
+            (*by_name[name], icon) for name, icon in READER_CATEGORIES if name in by_name
+        ]
+
+        featured_isbns = (
+            "9780156012195",  # The Little Prince
+            "9780547928227",  # The Hobbit
+            "9780141439518",  # Pride and Prejudice
+            "9780743273565",  # The Great Gatsby
+            "9780451524935",  # 1984
+        )
+        suggested = Book.query.options(joinedload(Book.category))
+        by_isbn = {
+            book.isbn: book for book in suggested.filter(Book.isbn.in_(featured_isbns))
+        }
+        carousel_books = [by_isbn[isbn] for isbn in featured_isbns if isbn in by_isbn]
+        remaining = len(featured_isbns) - len(carousel_books)
+        if remaining:
+            carousel_books.extend(
+                suggested.filter(Book.id.not_in([book.id for book in carousel_books]))
+                .order_by(Book.id.desc())
+                .limit(remaining)
+                .all()
+            )
 
         favorite_ids = set()
 
@@ -113,6 +162,9 @@ def create_app(config_class=Config):
         return render_template(
             "index.html",
             listings=listings,
+            featured=featured,
+            carousel_books=carousel_books,
+            categories=categories,
             favorite_ids=favorite_ids,
             favorite_count=len(favorite_ids),
         )

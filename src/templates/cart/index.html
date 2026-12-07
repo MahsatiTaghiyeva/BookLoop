@@ -98,6 +98,61 @@
         gap: 12px;
     }
 }
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.cart-item-actions .cart-trash { margin-top: 0; }
+
+.cart-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cart-quantity button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--bookloop-control-border);
+    border-radius: var(--bookloop-radius-control);
+    background: #fff;
+    color: var(--wine);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.cart-quantity button:hover:not(:disabled) { background: #f4eaee; }
+.cart-quantity button:disabled { opacity: .46; }
+.cart-quantity output { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+#cart-selection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+#cart-selection label:not([hidden]) { display: inline-flex; align-items: center; gap: 8px; }
+.cart-item-select, #cart-select-all { width: 17px; height: 17px; accent-color: var(--wine); }
+.cart-delete-button:disabled { opacity: .45; }
+
+.cart-info .cart-trash {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--bookloop-control-border);
+    border-radius: var(--bookloop-radius-control);
+    color: var(--wine);
+    background: #fff;
+}
+
+.cart-info .cart-trash:hover { background: #f4eaee; }
 </style>
 
 <div class="cart-container">
@@ -106,11 +161,24 @@
 
     {% if items %}
 
-        <p>{{ items|length }} book(s) in your cart</p>
+        <p>{{ cart_count }} book(s) in your cart</p>
+
+        <form id="cart-selection" method="post" action="{{ url_for('cart.remove_selected') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label id="cart-select-all-label" hidden>
+                <input type="checkbox" id="cart-select-all">
+                Select all
+            </label>
+            <button class="btn btn-outline cart-delete-button" type="submit" id="cart-delete-selected">Delete selected</button>
+        </form>
 
         {% for listing in items %}
 
         <div class="cart-item">
+            <input type="checkbox" class="cart-item-select" form="cart-selection"
+                   name="listing_ids" value="{{ listing.id }}"
+                   aria-label="Select {{ listing.book.title }}">
+
 
             <div class="cart-cover"><img
     src="{{ get_listing_cover(listing) }}"
@@ -136,23 +204,39 @@
                     {{ listing.condition|replace('_', ' ')|title }}
                 </p>
 
-                <form method="POST"
-                      action="{{ url_for('cart.remove', listing_id=listing.id) }}">
+                {% set quantity = quantities[listing.id] %}
+                <div class="cart-item-actions">
+                    <form class="cart-quantity" method="post"
+                          action="{{ url_for('cart.update_quantity', listing_id=listing.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" name="quantity" value="{{ quantity - 1 }}"
+                                aria-label="Decrease quantity for {{ listing.book.title }}"
+                                {% if quantity == 1 %}disabled{% endif %}>−</button>
+                        <output aria-label="Quantity for {{ listing.book.title }}">{{ quantity }}</output>
+                        <button type="submit" name="quantity" value="{{ quantity + 1 }}"
+                                aria-label="Increase quantity for {{ listing.book.title }}"
+                                {% if quantity == max_quantity %}disabled{% endif %}>+</button>
+                    </form>
 
-                    <input type="hidden"
-                           name="csrf_token"
-                           value="{{ csrf_token() }}">
+                    <form method="POST"
+                          action="{{ url_for('cart.remove', listing_id=listing.id) }}">
 
-                    <button type="submit" class="remove-button">
-                        Remove
-                    </button>
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
 
-                </form>
+                        <button type="submit" class="remove-button cart-trash"
+                                aria-label="Remove {{ listing.book.title }}" title="Remove from cart">
+                            {% include "icons/trash.html" %}
+                        </button>
+
+                    </form>
+                </div>
 
             </div>
 
             <div class="cart-price">
-                {{ "%.2f"|format(listing.price) }} AZN
+                {{ "%.2f"|format(listing.price * quantity) }} AZN
             </div>
 
         </div>
@@ -170,19 +254,7 @@
                 Continue Shopping
             </a>
 
-            <form method="POST"
-                  action="{{ url_for('cart.clear') }}"
-                  style="display:inline-block;">
 
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ csrf_token() }}">
-
-                <button type="submit" class="remove-button">
-                    Clear Cart
-                </button>
-
-            </form>
 
         </div>
 
@@ -207,4 +279,8 @@
 
 </div>
 
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/cart-selection.js') }}" defer></script>
 {% endblock %}

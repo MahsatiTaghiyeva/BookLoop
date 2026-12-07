@@ -18,6 +18,7 @@ from src.bookloop.models import Listing
 
 
 SALE_TYPES = ("for_sale", "sale_or_exchange")
+MAX_CART_QUANTITY = 99
 
 
 def get_cart_key():
@@ -25,18 +26,24 @@ def get_cart_key():
 
 
 def get_cart():
-    cart = session.get(get_cart_key(), [])
-
-    # Support sessions from the experimental quantity version.
-    if isinstance(cart, dict):
-        return [int(item_id) for item_id in cart]
-
-    return cart
+    stored = session.get(get_cart_key(), [])
+    if isinstance(stored, dict):
+        return {
+            int(listing_id): min(quantity, MAX_CART_QUANTITY)
+            for listing_id, quantity in stored.items()
+            if listing_id.isascii() and listing_id.isdecimal()
+            and type(quantity) is int and quantity > 0
+        }
+    return dict.fromkeys(stored, 1)
 
 
 def save_cart(cart):
-    session[get_cart_key()] = cart
-    session.modified = True
+    # Keep the existing session format for carts with one copy per listing.
+    session[get_cart_key()] = (
+        {str(listing_id): quantity for listing_id, quantity in cart.items()}
+        if any(quantity > 1 for quantity in cart.values())
+        else list(cart)
+    )
 
 
 def valid_listing(listing):
@@ -52,36 +59,31 @@ def valid_listing(listing):
 def clean_cart():
     cart = get_cart()
 
-    valid_ids = [
-        listing_id
-        for listing_id in cart
-        if valid_listing(
-            db.session.get(Listing, listing_id)
-        )
-    ]
+    valid_cart = {
+        listing_id: quantity
+        for listing_id, quantity in cart.items()
+        if valid_listing(db.session.get(Listing, listing_id))
+    }
+    if valid_cart != cart:
+        save_cart(valid_cart)
+    return valid_cart
 
-    valid_ids = list(dict.fromkeys(valid_ids))
 
-    if valid_ids != cart:
-        save_cart(valid_ids)
-
-    return valid_ids
+def cart_state(cart):
+    return {"cart_count": sum(cart.values()), "cart_ids": list(cart)}
 
 
 @cart_bp.app_context_processor
 def inject_cart_count():
-    if not current_user.is_authenticated:
-        return {
-            "cart_count": 0,
-            "cart_ids": [],
-        }
+    return cart_state(clean_cart() if current_user.is_authenticated else {})
 
-    cart = clean_cart()
 
-    return {
-        "cart_count": len(cart),
-        "cart_ids": cart,
-    }
+@cart_bp.get("/cart/state")
+@login_required
+def state():
+    response = jsonify(cart_state(clean_cart()))
+    response.cache_control.no_store = True
+    return response
 
 
 @cart_bp.route("/cart")
@@ -95,13 +97,15 @@ def index():
     ]
 
     total = sum(
-        (item.price for item in items),
+        (item.price * cart[item.id] for item in items),
         Decimal("0.00"),
     )
 
     return render_template(
         "cart/index.html",
         items=items,
+        quantities=cart,
+        max_quantity=MAX_CART_QUANTITY,
         total=total,
     )
 
@@ -123,23 +127,36 @@ def add(listing_id):
     cart = clean_cart()
 
     if listing_id not in cart:
-        cart.append(listing_id)
+        cart[listing_id] = 1
         save_cart(cart)
 
     if request.headers.get(
         "X-Requested-With"
     ) == "XMLHttpRequest":
 
-        return jsonify(
-            success=True,
-            cart_count=len(cart),
-        )
+        return jsonify(success=True, **cart_state(cart))
 
     flash(
         "Book added to your cart.",
         "success",
     )
 
+    return redirect(url_for("cart.index"))
+
+
+@cart_bp.post("/cart/quantity/<int:listing_id>")
+@login_required
+def update_quantity(listing_id):
+    quantity = request.form.get("quantity", type=int)
+    if quantity is None or not 1 <= quantity <= MAX_CART_QUANTITY:
+        abort(400)
+
+    cart = clean_cart()
+    if listing_id not in cart:
+        abort(404)
+
+    cart[listing_id] = quantity
+    save_cart(cart)
     return redirect(url_for("cart.index"))
 
 
@@ -152,7 +169,7 @@ def remove(listing_id):
     cart = get_cart()
 
     if listing_id in cart:
-        cart.remove(listing_id)
+        del cart[listing_id]
         save_cart(cart)
 
     flash(
@@ -163,13 +180,29 @@ def remove(listing_id):
     return redirect(url_for("cart.index"))
 
 
+@cart_bp.post("/cart/remove-selected")
+@login_required
+def remove_selected():
+    selected = set(request.form.getlist("listing_ids", type=int))
+    cart = get_cart()
+    remaining = {
+        listing_id: quantity
+        for listing_id, quantity in cart.items()
+        if listing_id not in selected
+    }
+    if remaining != cart:
+        save_cart(remaining)
+        flash("Selected books removed from your cart.", "success")
+    return redirect(url_for("cart.index"))
+
+
 @cart_bp.route(
     "/cart/clear",
     methods=["POST"],
 )
 @login_required
 def clear():
-    save_cart([])
+    save_cart({})
 
     flash(
         "Your cart has been cleared.",

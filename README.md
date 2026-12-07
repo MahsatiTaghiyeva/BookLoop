@@ -516,3 +516,32 @@ Let's make sharing knowledge easier—one book at a time. 📚
 Made with ☕, teamwork, and a love for books.
 
 </div>
+
+## Finding and listing books
+
+Use **Marketplace** to filter actual listings by category, condition, price, or
+listing type. **Book catalogue** searches the local collection by title, author,
+and ISBN. Catalogue pages show how many active listings each title has. Open a
+title to see the available copies and follow a listing to save it, add it to your
+cart, or propose an exchange where those actions apply.
+
+Use **Search Open Library** from the catalogue to discover external titles.
+External results include a link back to the local catalogue. Administrators can
+open a prefilled catalogue form from a result and review the metadata and category
+before saving. Discovery alone never creates a local book or a listing. Missing
+covers use the local placeholder. The local catalogue remains available if the
+external search times out.
+
+The storefront and discovery updates require no database migration or deployment
+configuration change for existing installations. For a new local database, run
+the migration and optionally seed the sample catalogue from the project root.
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app src.app db upgrade
+.\.venv\Scripts\python.exe -m src.seed
+.\.venv\Scripts\python.exe -m flask --app src.app run --host 127.0.0.1
+```
+
+Run the full suite with `.\.venv\Scripts\python.exe -m pytest -q` from the project
+root. The discovery tests cover catalogue pagination, external result rendering
+and placeholder images, and recovery when Open Library is unavailable.

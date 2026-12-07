@@ -262,3 +262,81 @@ def test_inactive_item_removed_from_cart(
 
     assert response.status_code == 200
     assert cart_items(client, cart_data["buyer_id"]) == []
+
+def test_cart_quantity_updates_total_and_keeps_add_idempotent(client, cart_data):
+    login_as(client, cart_data["buyer_id"])
+    listing_id = cart_data["listing_id"]
+    client.post(f"/cart/add/{listing_id}")
+    change = f"/cart/quantity/{listing_id}"
+
+    response = client.post(change, data={"quantity": "2"}, follow_redirects=True)
+    assert b"2 book(s) in your cart" in response.data
+    assert b"Total: 30.00 AZN" in response.data
+    client.post(f"/cart/add/{listing_id}")
+    assert b"Total: 30.00 AZN" in client.get("/cart").data
+
+    assert client.post(change, data={"quantity": "0"}).status_code == 400
+    response = client.post(change, data={"quantity": "1"}, follow_redirects=True)
+    assert b"Total: 15.00 AZN" in response.data
+    assert cart_items(client, cart_data["buyer_id"]) == [listing_id]
+
+
+def test_cart_quantity_requires_item_in_cart(client, cart_data):
+    login_as(client, cart_data["buyer_id"])
+    response = client.post(
+        f"/cart/quantity/{cart_data['listing_id']}", data={"quantity": "2"}
+    )
+    assert response.status_code == 404
+
+
+def test_remove_selected_preserves_unselected_items(client, database, cart_data):
+    login_as(client, cart_data["buyer_id"])
+    original = database.session.get(Listing, cart_data["listing_id"])
+    second = Listing(
+        book_id=original.book_id,
+        seller_id=original.seller_id,
+        listing_type=original.listing_type,
+        condition=original.condition,
+        price=Decimal("25.00"),
+        status="active",
+    )
+    database.session.add(second)
+    database.session.commit()
+    for listing_id in (original.id, second.id):
+        client.post(f"/cart/add/{listing_id}")
+
+    response = client.post("/cart/remove-selected", follow_redirects=True)
+    assert b"Total: 40.00 AZN" in response.data
+
+    response = client.post(
+        "/cart/remove-selected",
+        data={"listing_ids": [str(original.id), "999999", "invalid"]},
+        follow_redirects=True,
+    )
+    assert b"Total: 25.00 AZN" in response.data
+    assert cart_items(client, cart_data["buyer_id"]) == [second.id]
+
+    response = client.post(
+        "/cart/remove-selected",
+        data={"listing_ids": [str(second.id)]},
+        follow_redirects=True,
+    )
+    assert b"Your cart is empty" in response.data
+
+
+def test_cart_state_tracks_listing_ids_and_quantity(client, cart_data):
+    listing_id = cart_data["listing_id"]
+    assert client.get("/cart/state").status_code == 302
+    login_as(client, cart_data["buyer_id"])
+    response = client.post(
+        f"/cart/add/{listing_id}", headers={"X-Requested-With": "XMLHttpRequest"}
+    )
+    assert response.json["cart_ids"] == [listing_id]
+
+    client.post(f"/cart/quantity/{listing_id}", data={"quantity": "2"})
+    response = client.get("/cart/state")
+    assert response.json == {"cart_ids": [listing_id], "cart_count": 2}
+    assert response.cache_control.no_store
+
+    client.post(f"/cart/remove/{listing_id}")
+    assert client.get("/cart/state").json == {"cart_ids": [], "cart_count": 0}

@@ -39,3 +39,39 @@ def test_oversized_request_is_rejected(client):
     )
 
     assert response.status_code == 413
+
+
+def test_home_carousel_links_to_the_catalogue_book(client, database):
+    from src.bookloop.models import Book, Category
+
+    book = Book(
+        title="The Little Prince",
+        author="Antoine de Saint-Exupery",
+        isbn="9780156012195",
+        category=Category(name="Classics"),
+    )
+    database.session.add(book)
+    database.session.commit()
+
+    page = client.get("/")
+    assert page.status_code == 200
+    assert f'href="/books/{book.id}"'.encode() in page.data
+    assert b'aria-label="Open The Little Prince"' in page.data
+    assert b'aria-label="Next book"' not in page.data
+
+
+def test_home_shows_reader_categories_without_listings(client, database):
+    from src.bookloop.models import Category
+    from src.bookloop.services.reader_categories import READER_CATEGORIES, ensure_reader_categories
+
+    database.session.add(Category(name="Mathematics"))
+    ensure_reader_categories(database.session)
+    database.session.flush()
+    ensure_reader_categories(database.session)
+    database.session.commit()
+
+    assert Category.query.count() == len(READER_CATEGORIES) + 1
+    content = client.get("/").data
+    assert content.count(b'data-category-id=') == len(READER_CATEGORIES)
+    assert b"Personal Development" in content
+    assert b"Mathematics" not in content

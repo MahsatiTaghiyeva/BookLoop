@@ -1,1 +1,36 @@
-{% extends "base.html" %}{% block title %}Create account — BookLoop{% endblock %}{% block content %}<section class="auth-layout"><div class="auth-aside"><span class="eyebrow light">A COMMUNITY OF READERS</span><h1>Stories are better when they're shared.</h1><p>Join BookLoop to discover pre-loved books, connect with readers, and give your shelf a new story.</p><div class="auth-quote">READ MORE. WASTE LESS.<small>THE BOOKLOOP WAY</small></div></div><div class="auth-main"><div class="auth-form-wrap"><span class="eyebrow">GET STARTED</span><h2>Create your account.</h2><p class="muted">It only takes a moment to join the community.</p><form method="post" class="form-card">{{ form.hidden_tag() }}{% for field,label,placeholder,autocomplete in [(form.name,'Full name','Your name','name'),(form.email,'Email address','you@example.com','email'),(form.password,'Password','At least 8 characters','new-password'),(form.confirm_password,'Confirm password','Enter your password again','new-password')] %}<div class="form-group"><label for="{{ field.id }}">{{ label }}</label>{{ field(class="form-control",placeholder=placeholder,autocomplete=autocomplete) }}{% for e in field.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>{% endfor %}<button class="btn btn-primary btn-large full-btn" type="submit">Create account →</button></form><p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p></div></div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Create account — BookLoop{% endblock %}
+{% block content %}
+<section class="login-page">
+  <div class="login-library">
+    <div class="login-library-copy">
+      <h1>Stories are better when they’re shared.</h1>
+      <p>Join BookLoop to discover pre-loved books, connect with readers, and give your shelf a new story.</p>
+    </div>
+    <div class="login-library-credit"><a href="https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg">Photo by David Iliff</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped</div>
+  </div>
+  <div class="login-content">
+    <div class="login-panel">
+      <h2>Create your account</h2>
+      <p>It only takes a moment to join the community.</p>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        {% for field, label, placeholder, autocomplete in [
+          (form.name, 'Full name', 'Your name', 'name'),
+          (form.email, 'Email address', 'you@example.com', 'email'),
+          (form.password, 'Password', 'At least 8 characters', 'new-password'),
+          (form.confirm_password, 'Confirm password', 'Enter your password again', 'new-password')
+        ] %}
+          <div class="form-group">
+            <label for="{{ field.id }}">{{ label }}</label>
+            {{ field(class="form-control", placeholder=placeholder, autocomplete=autocomplete) }}
+            {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+          </div>
+        {% endfor %}
+        <button class="btn btn-primary full-btn" type="submit">Create account</button>
+      </form>
+      <p class="login-register">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

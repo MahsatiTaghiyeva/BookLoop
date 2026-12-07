@@ -1,1 +1,42 @@
-{% extends "base.html" %}{% block title %}{{ book.title }} — BookLoop{% endblock %}{% block content %}<section class="container content-section"><a class="back-link" href="{{ url_for('books.explore_books') }}">← Back to catalogue</a><div class="detail-grid"><div class="detail-cover">{% if book.cover_image %}<img src="{{ url_for('static',filename=book.cover_image) }}" alt="{{ book.title }}">{% else %}<div class="cover-placeholder large"><span>{{ book.category.name if book.category else 'BOOKLOOP' }}</span><strong>{{ book.title }}</strong><small>{{ book.author }}</small></div>{% endif %}</div><div class="detail-copy"><span class="eyebrow">{{ book.category.name if book.category else 'CATALOGUE' }}</span><h1>{{ book.title }}</h1><p class="detail-author">by {{ book.author }}</p><div class="book-facts">{% if book.publisher %}<p><span>Publisher</span>{{ book.publisher }}</p>{% endif %}{% if book.publication_year %}<p><span>Publication year</span>{{ book.publication_year }}</p>{% endif %}{% if book.isbn %}<p><span>ISBN</span>{{ book.isbn }}</p>{% endif %}</div><h3>Find a copy</h3>{% set active_listings=book.listings|selectattr('status','equalto','active')|list %}{% if active_listings %}<div class="manage-list">{% for listing in active_listings %}<div class="manage-row compact"><div class="manage-main"><strong>{{ listing.seller.name }}</strong><p>{{ listing.condition|replace('_',' ')|title }} · {{ listing.listing_type|replace('_',' ')|title }}</p></div><strong>{% if listing.price %}₼{{ '%.2f'|format(listing.price) }}{% else %}Exchange{% endif %}</strong><a class="btn btn-primary btn-small" href="{{ url_for('listings.detail',listing_id=listing.id) }}">View listing</a></div>{% endfor %}</div>{% else %}<p class="muted">There are no active listings for this title right now.</p>{% endif %}</div></div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — BookLoop{% endblock %}
+{% block content %}
+<section class="container content-section reading-detail">
+  <a class="back-link" href="{{ url_for('books.explore_books') }}">← Back to catalogue</a>
+  <div class="reading-layout">
+    <figure class="reading-cover">
+      <img src="{{ get_book_cover(book) }}" alt="{{ book.title }} cover"
+           data-cover-fallback="{{ url_for('static', filename='images/default-book.svg') }}">
+    </figure>
+    <div>
+      <header class="reading-heading">
+        <p class="eyebrow">{{ book.category.name }}</p>
+        <h1>{{ book.title }}</h1>
+        <p class="detail-author">by {{ book.author }}</p>
+      </header>
+      {% include "books/overview.html" %}
+    </div>
+  </div>
+
+  <section class="reading-copies" aria-labelledby="book-copies">
+    <h2 id="book-copies">Find a copy</h2>
+    {% if active_listings %}
+      <div class="reading-copy-list">
+        {% for listing in active_listings %}
+          <article class="reading-copy">
+            <div>
+              <strong>{{ listing.seller.name }}</strong>
+              <p>{{ listing.condition|replace('_', ' ')|title }} · {{ listing.listing_type|replace('_', ' ')|title }}</p>
+              {% if listing.description %}<p>{{ listing.description }}</p>{% endif %}
+            </div>
+            <strong>{% if listing.price is not none %}{{ '%.2f'|format(listing.price) }} AZN{% else %}Exchange{% endif %}</strong>
+            <a class="btn btn-outline btn-small" href="{{ url_for('listings.detail', listing_id=listing.id) }}">View listing</a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">There are no active listings for this title right now.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

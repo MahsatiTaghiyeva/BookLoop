@@ -4,6 +4,8 @@ from decimal import Decimal
 
 from src.bookloop import create_app
 from src.bookloop.extensions import db
+from src.bookloop.services.catalogue_summaries import DEFAULT_BOOK_SUMMARIES
+from src.bookloop.services.reader_categories import ensure_reader_categories
 from src.bookloop.models import (
     Book,
     Category,
@@ -20,8 +22,6 @@ def seed_database():
         "Physics",
         "Economics",
         "Business",
-        "Classics",
-        "Fantasy",
         "Other",
     ]
 
@@ -33,6 +33,7 @@ def seed_database():
         if category is None:
             db.session.add(Category(name=name))
 
+    ensure_reader_categories(db.session)
     db.session.flush()
 
     books = [
@@ -115,6 +116,7 @@ def seed_database():
                 author=author,
                 isbn=isbn,
                 category_id=category.id,
+                summary=DEFAULT_BOOK_SUMMARIES.get(isbn),
             )
 
             db.session.add(book)

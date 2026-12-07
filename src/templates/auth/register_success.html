@@ -5,7 +5,7 @@
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -48,7 +48,8 @@
       box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.08);
     }
   </style>
-<meta content="web_standard" name="shell-type"></head>
+<meta content="web_standard" name="shell-type"><link rel="stylesheet" href="{{ url_for('static', filename='css/refinements.css') }}">
+</head>
 <body class="min-h-screen bg-white text-charcoal selection:bg-[#C8102E]/10 selection:text-[#C8102E]">
 <div class="min-h-screen w-full flex flex-col lg:flex-row">
 <!-- LEFT COLUMN: Editorial Parisian Bookstore Visual (Desktop only) -->
@@ -84,7 +85,7 @@
 <!-- Top Utility Header -->
 <header class="w-full px-6 sm:px-10 lg:px-14 py-6 flex items-center justify-between border-b border-[#EEEEEE] lg:border-transparent">
 <a class="inline-flex items-center group transition-opacity hover:opacity-90" href="/">
-<img alt="BookLoop" class="h-7 sm:h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGnL4we8tJIEy-QGOvWgqAa2LhHbioIx7bHOuuu-66B0eFaxDYJIYIXCyW5SgPl37Cje4XiHCkdcR3RL-uOeaG5cUy0SMPlEV3mL9UxNb3jUuPnf9uRw-Sb8FWjTbRFO1CejB-i-InyWG2xMEHehUskmZCZ2O_w5x8aur_2XmnAP1h6pT8RWTyA736DZ9AqJhPYJnM65cQEi_HQbKp0Ipk1yRj4443HEDOzxZps45DBXl6h1LOwGoi8Q">
+<img alt="BookLoop" class="h-7 sm:h-8 w-auto object-contain" src="{{ url_for('static', filename='images/bookloop-logo.png') }}">
 </a>
 <div class="flex items-center gap-4 sm:gap-6">
 <a class="text-xs sm:text-sm font-medium text-[#777777] hover:text-[#222222] transition-colors" href="/books">

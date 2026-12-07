@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Open Library Search — BookLoop{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container">
+  <h1>Search <em>Open Library</em></h1>
+  <p>Discover titles from Open Library. Availability and conditions are listed separately in BookLoop.</p>
+</div></section>
+<section class="container content-section">
+  <form class="filter-panel simple-filter" method="get" action="{{ url_for('books.open_library') }}">
+    <label for="external-query">Title, author or ISBN</label>
+    <input id="external-query" type="search" name="q" value="{{ search_query }}" maxlength="160" required>
+    <button class="btn btn-primary">Search Open Library</button>
+    <a class="btn btn-outline" href="{{ url_for('books.explore_books', q=search_query) }}">Search BookLoop</a>
+  </form>
+  {% if unavailable %}
+    <div class="empty-state" role="status"><h2>Open Library is temporarily unavailable.</h2><p>Try again or search the BookLoop catalogue.</p></div>
+  {% elif results %}
+    <div class="book-grid">
+      {% for book in results %}
+      <article class="listing-card">
+        <a class="cover-wrap" href="{{ book.url }}" aria-label="{{ book.title }} on Open Library">
+          <img src="{{ book.cover or url_for('static', filename='images/default-book.svg') }}" alt="" loading="lazy" data-cover-fallback="{{ url_for('static', filename='images/default-book.svg') }}">
+        </a>
+        <div class="listing-info">
+          <h3><a href="{{ book.url }}">{{ book.title }}</a></h3>
+          <p class="muted">{{ book.author or 'Author unavailable' }}{% if book.year %} · {{ book.year }}{% endif %}</p>
+          <a class="back-link" href="{{ url_for('books.explore_books', q=book.title) }}">Look for this title on BookLoop →</a>
+          {% if current_user.is_authenticated and current_user.role == 'admin' %}
+            <p><a class="back-link" href="{{ url_for('catalogue.book_form', title=book.title, author=book.author, year=book.year) }}">Review for catalogue →</a></p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% elif search_query %}
+    <div class="empty-state"><h2>No books found on Open Library.</h2><p>Try a different title, author or ISBN.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

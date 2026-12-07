@@ -2,7 +2,6 @@ from datetime import datetime
 
 from flask import (
     abort,
-    current_app,
     flash,
     redirect,
     render_template,
@@ -11,7 +10,9 @@ from flask import (
 )
 
 from flask_login import current_user
+from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import joinedload
 
 from src.bookloop.extensions import db
 from src.bookloop.models import Book, Category, Listing
@@ -41,13 +42,42 @@ def save_changes():
 
 @catalogue_bp.route("/manage-catalogue")
 def index():
-    books = Book.query.order_by(Book.title).all()
-    categories = Category.query.order_by(Category.name).all()
+    search_query = request.args.get("q", "").strip()
+    listing_totals = (
+        db.session.query(Listing.book_id, func.count().label("total"))
+        .group_by(Listing.book_id)
+        .subquery()
+    )
+    book_totals = (
+        db.session.query(Book.category_id, func.count().label("total"))
+        .group_by(Book.category_id)
+        .subquery()
+    )
+    books = (
+        db.session.query(Book, func.coalesce(listing_totals.c.total, 0))
+        .options(joinedload(Book.category))
+        .join(Category)
+        .outerjoin(listing_totals, listing_totals.c.book_id == Book.id)
+    )
+    categories = db.session.query(
+        Category, func.coalesce(book_totals.c.total, 0)
+    ).outerjoin(book_totals, book_totals.c.category_id == Category.id)
+
+    if search_query:
+        pattern = "%" + search_query.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
+        books = books.filter(or_(
+            Book.title.ilike(pattern, escape="!"),
+            Book.author.ilike(pattern, escape="!"),
+            Book.isbn.ilike(pattern, escape="!"),
+            Category.name.ilike(pattern, escape="!"),
+        ))
+        categories = categories.filter(Category.name.ilike(pattern, escape="!"))
 
     return render_template(
         "catalogue/index.html",
-        books=books,
-        categories=categories,
+        books=books.order_by(Book.title, Book.id).all(),
+        categories=categories.order_by(Category.name, Category.id).all(),
+        search_query=search_query,
     )
 
 
@@ -68,6 +98,7 @@ def book_form(book_id=None):
         if book is None:
             abort(404)
 
+    max_year = datetime.now().year
     categories = Category.query.order_by(Category.name).all()
 
     if request.method == "POST":
@@ -75,6 +106,7 @@ def book_form(book_id=None):
         author = request.form.get("author", "").strip()
         isbn = request.form.get("isbn", "").strip() or None
         publisher = request.form.get("publisher", "").strip() or None
+        summary = request.form.get("summary", "").strip() or None
 
         category_id = request.form.get(
             "category_id", type=int
@@ -91,7 +123,7 @@ def book_form(book_id=None):
             try:
                 year = int(year_text)
 
-                if not 1 <= year <= datetime.now().year:
+                if not 1 <= year <= max_year:
                     valid_year = False
 
             except ValueError:
@@ -110,6 +142,7 @@ def book_form(book_id=None):
             or len(author) > 150
             or (isbn and len(isbn) > 20)
             or (publisher and len(publisher) > 150)
+            or (summary and len(summary) > 1000)
             or category is None
             or not valid_year
         ):
@@ -124,6 +157,8 @@ def book_form(book_id=None):
             book.author = author
             book.isbn = isbn
             book.publisher = publisher
+            if "summary" in request.form:
+                book.summary = summary
             book.publication_year = year
             book.category_id = category_id
 
@@ -135,6 +170,7 @@ def book_form(book_id=None):
         kind="book",
         item=book,
         categories=categories,
+        max_year=max_year,
     )
 
 

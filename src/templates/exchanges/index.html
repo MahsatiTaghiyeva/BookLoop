@@ -1,1 +1,71 @@
-{% extends "base.html" %}{% block title %}My Exchanges — BookLoop{% endblock %}{% block content %}<section class="container content-section"><div class="results-head"><div><span class="eyebrow">BOOKS IN MOTION</span><h1>My exchanges</h1><p class="muted">Track the offers you've sent and received.</p></div><a class="btn btn-primary" href="{{ url_for('listings.index') }}">Find books to exchange</a></div><div class="exchange-columns"><section><div class="subhead"><h2>Received requests</h2><span>{{ received|length }}</span></div>{% if received %}{% for exchange in received %}<article class="exchange-card"><div class="exchange-books"><div><small>THEY OFFER</small><strong>{{ exchange.offered_listing.book.title }}</strong><p>{{ exchange.proposer.name }}</p></div><span>⇄</span><div><small>THEY WANT</small><strong>{{ exchange.requested_listing.book.title }}</strong></div></div><div class="exchange-footer"><span class="status status-{{ exchange.status }}">{{ exchange.status|title }}</span>{% if exchange.status=='pending' %}<div class="row-actions"><form method="post" action="{{ url_for('exchanges.update_status',exchange_id=exchange.id,action='accept') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-primary btn-small">Accept</button></form><form method="post" action="{{ url_for('exchanges.update_status',exchange_id=exchange.id,action='reject') }}" data-confirm="Reject this exchange request?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline btn-small">Decline</button></form></div>{% elif exchange.status=='accepted' %}<form method="post" action="{{ url_for('exchanges.update_status',exchange_id=exchange.id,action='complete') }}" data-confirm="Mark this exchange as completed?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-primary btn-small">Mark complete</button></form>{% endif %}</div></article>{% endfor %}{% else %}<div class="empty-mini">No requests received yet.</div>{% endif %}</section><section><div class="subhead"><h2>Sent requests</h2><span>{{ sent|length }}</span></div>{% if sent %}{% for exchange in sent %}<article class="exchange-card"><div class="exchange-books"><div><small>YOUR OFFER</small><strong>{{ exchange.offered_listing.book.title }}</strong><p>Your book</p></div><span>⇄</span><div><small>YOU WANT</small><strong>{{ exchange.requested_listing.book.title }}</strong></div></div><div class="exchange-footer"><span class="status status-{{ exchange.status }}">{{ exchange.status|title }}</span>{% if exchange.status in ['pending','accepted'] %}<form method="post" action="{{ url_for('exchanges.update_status',exchange_id=exchange.id,action='cancel') }}" data-confirm="Cancel this exchange?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline btn-small">Cancel</button></form>{% endif %}</div></article>{% endfor %}{% else %}<div class="empty-mini">You haven't sent any requests.</div>{% endif %}</section></div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}My Exchanges — BookLoop{% endblock %}
+
+{% macro exchange_action(exchange_id, action, label, confirmation=none, primary=false) %}
+  <form method="post" action="{{ url_for('exchanges.update_status', exchange_id=exchange_id, action=action) }}"
+        {% if confirmation %}data-confirm="{{ confirmation }}"{% endif %}>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-small {{ 'btn-primary' if primary else 'btn-outline' }}" type="submit">{{ label }}</button>
+  </form>
+{% endmacro %}
+
+{% macro exchange_book(listing, heading) %}
+  <div class="trade-book">
+    <span>{{ heading }}</span>
+    <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">{{ listing.book.title }}</a>
+    <p>{{ listing.book.author }}</p>
+  </div>
+{% endmacro %}
+
+{% macro exchange_group(requests, direction, title, empty_text) %}
+  {% set incoming = direction == 'received' %}
+  <section class="trade-group" aria-labelledby="{{ direction }}-requests">
+    <header class="trade-group-heading">
+      <h2 id="{{ direction }}-requests">{{ title }}</h2>
+      <span>{{ requests|length }}</span>
+    </header>
+    {% for exchange in requests %}
+      <article class="trade-record">
+        <header class="trade-record-heading">
+          <p>{{ 'From' if incoming else 'To' }} <strong>{{ exchange.proposer.name if incoming else exchange.receiver.name }}</strong></p>
+          <span class="status status-{{ exchange.status }}">{{ exchange.status|title }}</span>
+        </header>
+        <div class="trade-pair">
+          {{ exchange_book(exchange.offered_listing, 'They offer' if incoming else 'You offer') }}
+          <span class="trade-arrow" aria-hidden="true">⇄</span>
+          {{ exchange_book(exchange.requested_listing, 'They want' if incoming else 'You want') }}
+        </div>
+        {% if exchange.status in ['pending', 'accepted'] %}
+          <div class="trade-actions">
+            {% if incoming and exchange.status == 'pending' %}
+              {{ exchange_action(exchange.id, 'accept', 'Accept', primary=true) }}
+              {{ exchange_action(exchange.id, 'reject', 'Decline', 'Reject this exchange request?') }}
+            {% elif incoming %}
+              {{ exchange_action(exchange.id, 'complete', 'Mark complete', 'Mark this exchange as completed?', true) }}
+            {% else %}
+              {{ exchange_action(exchange.id, 'cancel', 'Cancel', 'Cancel this exchange?') }}
+            {% endif %}
+          </div>
+        {% endif %}
+      </article>
+    {% else %}
+      <p class="trade-empty">{{ empty_text }}</p>
+    {% endfor %}
+  </section>
+{% endmacro %}
+
+{% block content %}
+<section class="container content-section exchange-page">
+  <header class="trade-page-heading">
+    <div>
+      <h1>My exchanges</h1>
+      <p>Track the offers you’ve sent and received.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('listings.index') }}">Find books to exchange</a>
+  </header>
+  <div class="trade-columns">
+    {{ exchange_group(received, 'received', 'Received requests', 'No requests received yet.') }}
+    {{ exchange_group(sent, 'sent', 'Sent requests', "You haven't sent any requests.") }}
+  </div>
+</section>
+{% endblock %}

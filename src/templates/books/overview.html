@@ -1,0 +1,20 @@
+<section class="book-overview" aria-labelledby="book-about">
+  <div class="book-overview-copy">
+    <h2 id="book-about">About the book</h2>
+    {% if book.summary %}
+      <p>{{ book.summary }}</p>
+    {% else %}
+      <p class="muted">A short summary hasn’t been added yet.</p>
+    {% endif %}
+  </div>
+  <div>
+    <h2>Book information</h2>
+    <dl class="book-metadata">
+      <div><dt>Author</dt><dd>{{ book.author }}</dd></div>
+      <div><dt>Category</dt><dd>{{ book.category.name }}</dd></div>
+      {% if book.publisher %}<div><dt>Publisher</dt><dd>{{ book.publisher }}</dd></div>{% endif %}
+      {% if book.publication_year %}<div><dt>Publication year</dt><dd>{{ book.publication_year }}</dd></div>{% endif %}
+      {% if book.isbn %}<div><dt>ISBN</dt><dd>{{ book.isbn }}</dd></div>{% endif %}
+    </dl>
+  </div>
+</section>

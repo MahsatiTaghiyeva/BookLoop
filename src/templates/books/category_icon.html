@@ -1,0 +1,45 @@
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  {% if icon == 'growth' %}
+    <circle cx="46" cy="18" r="12" class="category-accent"/>
+    <path d="M32 52V28M32 39c-11 0-17-6-18-15 10 0 17 4 18 15Zm0-5c0-11 8-17 18-17-1 10-8 17-18 17ZM10 48c8-3 16-1 22 4 6-5 14-7 22-4v7c-8-2-16-1-22 4-6-5-14-6-22-4Z"/>
+  {% elif icon == 'mind' %}
+    <circle cx="44" cy="20" r="12" class="category-accent"/>
+    <path d="M17 54V43h-5l-2-4 5-8a18 18 0 1 1 29 14v9M26 22c3-5 9-5 12-1 5 0 8 4 7 9 2 4-1 8-5 9l-3 6M30 27c0 5 3 8 8 9" />
+    <path d="M50 12l4-4m-1 14h6" class="category-detail"/>
+  {% elif icon == 'quill' %}
+    <circle cx="46" cy="22" r="13" class="category-accent"/>
+    <path d="M15 50V18c0-4 3-7 7-7h21v17M15 50c0-3 3-6 6-6h22v6c0 4-3 7-7 7H21c-3 0-6-3-6-7Z"/>
+    <path d="M27 44c7-17 16-25 27-27 0 11-7 19-20 21m6-8h7m-12 7h7" class="category-detail"/>
+  {% elif icon == 'castle' %}
+    <circle cx="45" cy="16" r="12" class="category-accent"/>
+    <path d="M10 53V29h11v7h8V22h9v14h7v-7h10v24ZM27 53v-8a6 6 0 0 1 12 0v8M29 22l4-11 5 11M33 11V6l10 3-10 3M15 39v4m35-4v4"/>
+  {% elif icon == 'mystery' %}
+    <circle cx="38" cy="19" r="12" class="category-accent"/>
+    <circle cx="28" cy="29" r="16" class="category-paper"/>
+    <path d="m39 41 12 13 5-5-13-12M17 28c0-5 4-9 9-10"/>
+    <path d="M28 31v-1c0-3 5-3 5-7 0-2-2-4-5-4" class="category-detail"/>
+    <circle cx="28" cy="35" r="1" class="category-detail"/>
+  {% elif icon == 'fiction' %}
+    <circle cx="47" cy="18" r="11" class="category-accent"/>
+    <path d="M7 48c7-5 16-5 25 1 9-6 18-6 25-1v7c-8-4-17-4-25 2-8-6-17-6-25-2Zm25 1V30M32 33l-12-9 9-4 3-10 4 10 9 4-13 9Z"/>
+    <path d="M14 15v8m-4-4h8m32 12v8m-4-4h8" class="category-detail"/>
+  {% elif icon == 'novel' %}
+    <circle cx="44" cy="23" r="10" class="category-accent"/>
+    <path d="M10 13h44v40H10ZM10 44l14-14 8 7 5-6 17 13M18 50c7-5 17-6 30-5"/>
+    <path d="M16 23h12m-10-3h6m18 2h4" class="category-detail"/>
+  {% elif icon == 'space' %}
+    <circle cx="46" cy="19" r="13" class="category-accent"/>
+    <path d="M20 41c0-15 12-28 29-31 0 16-11 30-27 33Zm0 0-8 3 2-10 9-5m2 14-3 9 10-2 6-9M18 48l-7 7m2-9-6 5m15 1-5 6"/>
+    <circle cx="36" cy="25" r="5" class="category-detail"/>
+    <path d="M48 37l7 4m-7 7 7 4" class="category-detail"/>
+  {% elif icon == 'stories' %}
+    <circle cx="44" cy="18" r="12" class="category-accent"/>
+    <path d="M11 53V26c8-3 16 0 21 5 5-5 13-8 21-5v27c-8-3-16-1-21 4-5-5-13-7-21-4Zm21-22v26M17 39l6-8 5 8m8 3 6-9 6 9"/>
+    <path d="M33 10v11m-5-6h10m10-3 3-3m0 10h5" class="category-detail"/>
+  {% else %}
+    <circle cx="47" cy="19" r="11" class="category-accent"/>
+    <circle cx="29" cy="31" r="19"/>
+    <path d="M10 31h38M29 12c7 6 10 12 10 19s-3 13-10 19c-7-6-10-12-10-19s3-13 10-19ZM14 21h30M14 41h30"/>
+    <path d="M48 40l9 4-4 9-7-4m-7 7h14" class="category-detail"/>
+  {% endif %}
+</svg>

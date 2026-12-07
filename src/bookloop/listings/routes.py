@@ -103,9 +103,13 @@ def index():
     if status not in allowed_statuses:
         status = "active"
 
-    query = Listing.query.join(Book).filter(
-        Listing.status == status
-    )
+    mine = request.args.get("mine") == "1"
+    if mine and not current_user.is_authenticated:
+        return redirect(url_for("auth.login", next=request.full_path))
+
+    query = Listing.query.join(Book).filter(Listing.status == status)
+    if mine:
+        query = query.filter(Listing.seller_id == current_user.id)
 
     if search:
         pattern = f"%{search}%"
@@ -190,6 +194,9 @@ def index():
         "max_price": max_price,
         "sort": sort,
     }
+
+    if mine:
+        filters["mine"] = "1"
 
     return render_template(
         "listings/index.html",

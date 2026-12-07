@@ -1,1 +1,78 @@
-{% extends "base.html" %}{% block title %}Manage Catalogue — BookLoop{% endblock %}{% block content %}<section class="container content-section"><div class="results-head"><div><span class="eyebrow">ADMINISTRATION</span><h1>Catalogue management</h1><p class="muted">Manage the books and categories available across BookLoop.</p></div><div class="row-actions"><a class="btn btn-primary" href="{{ url_for('catalogue.book_form') }}">＋ Add book</a><a class="btn btn-outline" href="{{ url_for('catalogue.category_form') }}">＋ Add category</a></div></div><div class="admin-grid"><section class="admin-panel"><div class="subhead"><h2>Books</h2><span>{{ books|length }}</span></div>{% for book in books %}<div class="admin-row"><div><strong>{{ book.title }}</strong><p>{{ book.author }} · {{ book.category.name }}</p></div><div class="row-actions"><a href="{{ url_for('catalogue.book_form',book_id=book.id) }}">Edit</a><form method="post" action="{{ url_for('catalogue.delete_book',book_id=book.id) }}" data-confirm="Delete this book?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-danger">Delete</button></form></div></div>{% else %}<p class="muted">No books yet.</p>{% endfor %}</section><section class="admin-panel"><div class="subhead"><h2>Categories</h2><span>{{ categories|length }}</span></div>{% for category in categories %}<div class="admin-row"><div><strong>{{ category.name }}</strong><p>{{ category.description or 'No description' }}</p></div><div class="row-actions"><a href="{{ url_for('catalogue.category_form',category_id=category.id) }}">Edit</a><form method="post" action="{{ url_for('catalogue.delete_category',category_id=category.id) }}" data-confirm="Delete this category?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-danger">Delete</button></form></div></div>{% else %}<p class="muted">No categories yet.</p>{% endfor %}</section></div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Manage Catalogue — BookLoop{% endblock %}
+{% block content %}
+<section class="container content-section admin-catalogue">
+  <div class="results-head">
+    <div>
+      <h1>Catalogue management</h1>
+      <p class="muted">Manage the books and categories available across BookLoop.</p>
+    </div>
+    <div class="admin-toolbar">
+      <a class="btn btn-primary" href="{{ url_for('catalogue.book_form') }}">Add book</a>
+      <a class="btn btn-outline" href="{{ url_for('catalogue.category_form') }}">Add category</a>
+    </div>
+  </div>
+
+  <form class="filter-panel admin-toolbar" method="get" action="{{ url_for('catalogue.index') }}">
+    <label class="search-field">
+      <input name="q" type="search" value="{{ search_query }}" aria-label="Search books and categories" placeholder="Title, author, ISBN or category">
+    </label>
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if search_query %}<a class="btn btn-outline" href="{{ url_for('catalogue.index') }}">Reset</a>{% endif %}
+  </form>
+
+  <div class="admin-grid">
+    <section class="admin-panel" aria-labelledby="admin-books">
+      <div class="subhead"><h2 id="admin-books">Books</h2><span>{{ books|length }}</span></div>
+      {% for book, listing_count in books %}
+        <article class="admin-row">
+          <div>
+            <strong>{{ book.title }}</strong>
+            <p>{{ book.author }} · {{ book.category.name }}</p>
+            {% if listing_count %}<p>{{ listing_count }} linked {{ 'listing' if listing_count == 1 else 'listings' }}</p>{% endif %}
+          </div>
+          <div class="admin-toolbar">
+            <a class="btn btn-outline btn-small" href="{{ url_for('catalogue.book_form', book_id=book.id) }}" aria-label="Edit {{ book.title }}">Edit</a>
+            {% if listing_count %}
+              <button class="btn btn-outline btn-small" type="button" disabled title="Books linked to listings cannot be deleted">Delete</button>
+            {% else %}
+              <form method="post" action="{{ url_for('catalogue.delete_book', book_id=book.id) }}" data-confirm="Delete this book?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-outline btn-small admin-delete" aria-label="Delete {{ book.title }}">Delete</button>
+              </form>
+            {% endif %}
+          </div>
+        </article>
+      {% else %}
+        <p class="muted">{{ 'No books match your search.' if search_query else 'No books yet.' }}</p>
+      {% endfor %}
+    </section>
+
+    <section class="admin-panel" aria-labelledby="admin-categories">
+      <div class="subhead"><h2 id="admin-categories">Categories</h2><span>{{ categories|length }}</span></div>
+      {% for category, book_count in categories %}
+        <article class="admin-row">
+          <div>
+            <strong>{{ category.name }}</strong>
+            {% if category.description %}<p>{{ category.description }}</p>{% endif %}
+            {% if book_count %}<p>{{ book_count }} linked {{ 'book' if book_count == 1 else 'books' }}</p>{% endif %}
+          </div>
+          <div class="admin-toolbar">
+            <a class="btn btn-outline btn-small" href="{{ url_for('catalogue.category_form', category_id=category.id) }}" aria-label="Edit {{ category.name }}">Edit</a>
+            {% if book_count %}
+              <button class="btn btn-outline btn-small" type="button" disabled title="Categories linked to books cannot be deleted">Delete</button>
+            {% else %}
+              <form method="post" action="{{ url_for('catalogue.delete_category', category_id=category.id) }}" data-confirm="Delete this category?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-outline btn-small admin-delete" aria-label="Delete {{ category.name }}">Delete</button>
+              </form>
+            {% endif %}
+          </div>
+        </article>
+      {% else %}
+        <p class="muted">{{ 'No categories match your search.' if search_query else 'No categories yet.' }}</p>
+      {% endfor %}
+    </section>
+  </div>
+</section>
+{% endblock %}

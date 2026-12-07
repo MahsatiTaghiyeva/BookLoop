@@ -1,0 +1,57 @@
+{% if carousel_books %}
+{% set artwork = {
+  '9780156012195': 'little-prince',
+  '9780547928227': 'hobbit',
+  '9780141439518': 'pride-prejudice',
+  '9780743273565': 'great-gatsby',
+  '9780451524935': '1984'
+} %}
+<section class="home-carousel-shell" aria-label="Featured books">
+  <div class="home-carousel" id="home-book-carousel">
+    <div class="home-carousel-stage">
+      {% for book in carousel_books %}
+        {% set banner = artwork.get(book.isbn) %}
+        <a class="home-carousel-slide{% if banner %} banner-{{ banner }}{% endif %}"
+           href="{{ url_for('books.book_details', book_id=book.id) }}"
+           aria-label="Open {{ book.title }}" {% if not loop.first %}hidden{% endif %}>
+          {% if banner %}
+            <img class="home-carousel-illustration" alt=""
+                 src="{{ url_for('static', filename='images/banners/' ~ banner ~ '.jpg') }}"
+                 {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          {% endif %}
+          <div class="home-carousel-copy">
+            <p class="home-carousel-author">{{ book.author }}</p>
+            {% if loop.first %}<h1>{{ book.title }}</h1>{% else %}<h2>{{ book.title }}</h2>{% endif %}
+          </div>
+          <div class="home-carousel-artwork" aria-hidden="true">
+            <img src="{{ get_book_cover(book) }}" alt=""
+                 {% if not loop.first %}loading="lazy"{% endif %}
+                 data-fallback="{{ url_for('static', filename='images/default-book.svg') }}"
+                 onerror="this.onerror=null;this.src=this.dataset.fallback">
+          </div>
+        </a>
+      {% endfor %}
+      {% if carousel_books|length > 1 %}
+        <button type="button" class="home-carousel-control home-carousel-prev" aria-label="Previous book">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" class="home-carousel-control home-carousel-next" aria-label="Next book">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+      {% endif %}
+    </div>
+    {% if carousel_books|length > 1 %}
+      <div class="home-carousel-nav">
+        {% for book in carousel_books %}
+          <button type="button" class="home-carousel-dot" data-slide-index="{{ loop.index0 }}"
+                  aria-label="Show {{ book.title }}" {% if loop.first %}aria-current="true"{% endif %}></button>
+        {% endfor %}
+        <button type="button" class="home-carousel-play" aria-label="Pause automatic rotation">
+          <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+        </button>
+      </div>
+      <script src="{{ url_for('static', filename='js/home-carousel.js') }}" defer></script>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
