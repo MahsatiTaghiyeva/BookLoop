@@ -1,6 +1,8 @@
 {% set placeholder = url_for('static', filename='images/default-book.svg') %}
 <div class="home-book-cover">
-  <img src="{{ get_listing_cover(listing) }}" alt="" loading="lazy" decoding="async"
+  <img src="{{ get_listing_cover(listing) }}" alt="" loading="eager"
+       fetchpriority="high"
+       decoding="async"
        data-fallback="{{ placeholder }}"
        onload="this.classList.add('is-ready')"
        onerror="this.onerror=null;this.src=this.dataset.fallback">
