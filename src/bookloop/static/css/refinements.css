@@ -1139,7 +1139,7 @@ body .home-book-grid > article {
   width: 100%;
   min-width: 0;
 }
-body .home-book-grid > article > a:not(.home-book-cover) {
+body .home-book-grid > article > a:not(.home-book-cover, .home-favorite-button) {
   display: block;
   min-width: 0;
 }
@@ -1367,3 +1367,35 @@ footer,
     }
 }
 
+
+/* Homepage favorite buttons. */
+.home-favorite-position {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  margin: 0;
+}
+.home-favorite-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #eadde2;
+  border-radius: 50%;
+  background: #fff;
+  color: #851c41;
+  box-shadow: 0 2px 5px rgb(35 21 29 / 12%);
+}
+.home-favorite-button:hover { background: #faedf2; }
+.home-favorite-button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.home-favorite-button[data-saved] svg { fill: currentColor; }

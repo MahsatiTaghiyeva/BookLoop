@@ -38,27 +38,7 @@ View all →
 
 <article class="group bg-white rounded-lg p-3 border border-gray-100 hover:shadow-lg relative flex flex-col">
 
-{% if current_user.is_authenticated %}
-<form method="post"
-      action="{{ url_for('listings.remove_favorite' if listing.id in favorite_ids else 'listings.add_favorite', listing_id=listing.id) }}"
-      class="absolute top-4 right-4 z-10">
-
-<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-<button type="submit"
-        aria-label="{{ 'Remove from favorites' if listing.id in favorite_ids else 'Add to favorites' }}"
-        class="w-9 h-9 rounded-full bg-white shadow text-primary">
-
-{{ '♥' if listing.id in favorite_ids else '♡' }}
-
-</button>
-</form>
-{% else %}
-<a href="{{ url_for('auth.login') }}"
-   class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white shadow text-primary flex items-center justify-center">
-♡
-</a>
-{% endif %}
+{% include "listings/home_favorite.html" %}
 
 <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
 
@@ -146,27 +126,7 @@ View all →
 
 <article class="group bg-white rounded-lg p-3 border border-gray-100 hover:shadow-lg relative flex flex-col">
 
-{% if current_user.is_authenticated %}
-<form method="post"
-      action="{{ url_for('listings.remove_favorite' if listing.id in favorite_ids else 'listings.add_favorite', listing_id=listing.id) }}"
-      class="absolute top-4 right-4 z-10">
-
-<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-<button type="submit"
-        aria-label="{{ 'Remove from favorites' if listing.id in favorite_ids else 'Add to favorites' }}"
-        class="w-9 h-9 rounded-full bg-white shadow text-primary">
-
-{{ '♥' if listing.id in favorite_ids else '♡' }}
-
-</button>
-</form>
-{% else %}
-<a href="{{ url_for('auth.login') }}"
-   class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white shadow text-primary flex items-center justify-center">
-♡
-</a>
-{% endif %}
+{% include "listings/home_favorite.html" %}
 
 <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
 
@@ -241,7 +201,7 @@ No available listings yet.
       <a href="{{ url_for('books.explore_books') }}">All categories <span aria-hidden="true">›</span></a>
     </header>
     <ul class="home-category-grid">
-      {% for category, total, icon in categories %}
+      {% for category, _, icon in categories %}
         <li>
           <a class="home-category-link" data-category-id="{{ category.id }}"
              href="{{ url_for('listings.index', category=category.id) }}">
@@ -249,7 +209,6 @@ No available listings yet.
               {% include "books/category_icon.html" %}
             </span>
             <strong>{{ category.name }}</strong>
-            {% if total %}<span class="home-category-count">{{ total }} {{ 'listing' if total == 1 else 'listings' }}</span>{% endif %}
           </a>
         </li>
       {% else %}
@@ -277,27 +236,7 @@ View all →
 
 <article class="group bg-white rounded-lg p-3 border border-gray-100 hover:shadow-lg relative flex flex-col">
 
-{% if current_user.is_authenticated %}
-<form method="post"
-      action="{{ url_for('listings.remove_favorite' if listing.id in favorite_ids else 'listings.add_favorite', listing_id=listing.id) }}"
-      class="absolute top-4 right-4 z-10">
-
-<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-<button type="submit"
-        aria-label="{{ 'Remove from favorites' if listing.id in favorite_ids else 'Add to favorites' }}"
-        class="w-9 h-9 rounded-full bg-white shadow text-primary">
-
-{{ '♥' if listing.id in favorite_ids else '♡' }}
-
-</button>
-</form>
-{% else %}
-<a href="{{ url_for('auth.login') }}"
-   class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white shadow text-primary flex items-center justify-center">
-♡
-</a>
-{% endif %}
+{% include "listings/home_favorite.html" %}
 
 <a href="{{ url_for('listings.detail', listing_id=listing.id) }}">
 
