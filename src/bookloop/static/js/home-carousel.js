@@ -27,41 +27,37 @@ if (carousel) {
     const target = (index + slides.length) % slides.length;
     if (target === active) return;
 
-    animating = true;
-
     const outgoing = slides[active];
     const incoming = slides[target];
-
-    incoming.classList.remove(
-      "is-active", "is-entering-next", "is-entering-previous",
-      "is-leaving-next", "is-leaving-previous"
-    );
-
-    incoming.classList.add(
-      direction === 1 ? "is-entering-next" : "is-entering-previous"
-    );
-
-    incoming.hidden = false;
-    void incoming.offsetWidth;
-
-    requestAnimationFrame(() => {
-      outgoing.classList.remove("is-active");
-      outgoing.classList.add(
-        direction === 1 ? "is-leaving-next" : "is-leaving-previous"
-      );
-
-      incoming.classList.remove("is-entering-next", "is-entering-previous");
-      incoming.classList.add("is-active");
-
-      window.setTimeout(() => {
-        outgoing.hidden = true;
-        outgoing.classList.remove("is-leaving-next", "is-leaving-previous");
-        animating = false;
-      }, reducedMotion.matches ? 0 : 750);
-    });
-
     active = target;
     updateDots();
+
+    outgoing.inert = true;
+    incoming.inert = false;
+    incoming.hidden = false;
+    incoming.classList.add("is-active");
+
+    const finish = () => {
+      outgoing.hidden = true;
+      outgoing.classList.remove("is-active");
+      animating = false;
+    };
+    if (reducedMotion.matches) {
+      finish();
+      return;
+    }
+
+    animating = true;
+    const distance = direction * 100;
+    const timing = { duration: 700, fill: "forwards", easing: "cubic-bezier(.25, .8, .25, 1)" };
+    const animations = [
+      outgoing.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-distance}%)` }], timing),
+      incoming.animate([{ transform: `translateX(${distance}%)` }, { transform: "translateX(0)" }], timing),
+    ];
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      finish();
+      animations.forEach(animation => animation.cancel());
+    });
   }
 
   function restart() {
@@ -84,6 +80,7 @@ if (carousel) {
 
   slides.forEach((slide, i) => {
     slide.hidden = i !== 0;
+    slide.inert = i !== 0;
     slide.classList.toggle("is-active", i === 0);
   });
 
