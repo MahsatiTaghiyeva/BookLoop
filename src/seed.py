@@ -93,6 +93,62 @@ def seed_database():
             "9780743273565",
             "11.00",
         ),
+        (
+            "To Kill a Mockingbird",
+            "Harper Lee",
+            "Classics",
+            "9780061120084",
+            "13.00",
+        ),
+        (
+            "Dune",
+            "Frank Herbert",
+            "Science Fiction",
+            "9780441172719",
+            "22.00",
+        ),
+        (
+            "Fahrenheit 451",
+            "Ray Bradbury",
+            "Science Fiction",
+            "9781451673319",
+            "14.00",
+        ),
+        (
+            "The Alchemist",
+            "Paulo Coelho",
+            "Fiction",
+            "9780062315007",
+            "12.00",
+        ),
+        (
+            "The Book Thief",
+            "Markus Zusak",
+            "Fiction",
+            "9780375842207",
+            "16.00",
+        ),
+        (
+            "Atomic Habits",
+            "James Clear",
+            "Personal Development",
+            "9780735211292",
+            "20.00",
+        ),
+        (
+            "Deep Work",
+            "Cal Newport",
+            "Personal Development",
+            "9781455586691",
+            "19.00",
+        ),
+        (
+            "The Psychology of Money",
+            "Morgan Housel",
+            "Psychology",
+            "9780857197689",
+            "18.00",
+        ),
     ]
 
     seeded_books = []

@@ -1014,3 +1014,153 @@ body.font-body-md main article.group a.block.text-center:hover {
 @media(max-width:1120px){.bookloop-nav-inner{width:calc(100% - 30px);gap:12px}.bookloop-search{max-width:300px}.bookloop-main-nav{gap:13px}.bookloop-main-nav a{font-size:12px}.bookloop-nav-actions{gap:5px}.bookloop-sell-button{padding:0 10px}}
 @media(max-width:860px){.bookloop-header{height:72px}.bookloop-nav-inner{width:calc(100% - 24px);gap:10px}.bookloop-brand img{height:34px}.bookloop-search{display:none;position:absolute;top:72px;left:0;right:0;max-width:none;width:100%;height:54px;padding:0 54px 0 44px;border-radius:0;background:#fff;box-shadow:0 8px 15px rgba(0,0,0,.08)}.bookloop-search.mobile-search-open{display:flex}.bookloop-mobile-search,.bookloop-menu-toggle{display:grid;place-items:center;width:34px;height:36px}.bookloop-main-nav{display:none;position:absolute;top:72px;left:0;right:0;padding:14px 22px 18px;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border-bottom:1px solid #eee;box-shadow:0 8px 15px rgba(0,0,0,.06)}.bookloop-main-nav.mobile-nav-open{display:flex}.bookloop-main-nav a{width:100%;padding:8px 0}.bookloop-nav-actions{margin-left:auto}.bookloop-page-main{padding-top:72px}}
 @media(max-width:480px){.bookloop-header{height:66px}.bookloop-brand img{height:29px}.bookloop-nav-inner{width:calc(100% - 16px);gap:4px}.bookloop-nav-actions{gap:2px}.bookloop-nav-icon{width:30px}.bookloop-sell-button{min-height:34px;padding:0 8px;font-size:10px}.bookloop-profile{width:30px;height:30px}.bookloop-page-main{padding-top:66px}.bookloop-search{top:66px}.bookloop-main-nav{top:66px}}
+
+
+/* More breathing room between marketplace book cards. */
+.book-grid {
+  column-gap: clamp(22px, 2.4vw, 36px);
+  row-gap: clamp(28px, 3vw, 42px);
+}
+.listing-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.listing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgb(40 24 28 / 9%);
+}
+@media (max-width: 720px) {
+  .book-grid {
+    column-gap: 16px;
+    row-gap: 22px;
+  }
+}
+
+/* Carousel slides move horizontally instead of appearing/disappearing abruptly. */
+.home-carousel-slide {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 620ms cubic-bezier(.22,.72,.2,1), opacity 420ms ease;
+  will-change: transform, opacity;
+}
+.home-carousel-slide.is-active {
+  transform: translateX(0);
+  opacity: 1;
+  z-index: 1;
+}
+.home-carousel-slide.is-entering-next { transform: translateX(100%); opacity: 0; }
+.home-carousel-slide.is-entering-previous { transform: translateX(-100%); opacity: 0; }
+.home-carousel-slide.is-leaving-next { transform: translateX(-100%); opacity: 0; z-index: 1; }
+.home-carousel-slide.is-leaving-previous { transform: translateX(100%); opacity: 0; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-carousel-slide { transition: none; }
+}
+
+/* A small, decorative snowfall overlay used during internal page navigation. */
+.bookloop-snow-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 13%), transparent 55%);
+  transition: opacity 180ms ease;
+}
+.bookloop-snow-transition.is-visible { opacity: 1; }
+.bookloop-snowflake {
+  position: absolute;
+  top: -24px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(48 70 90 / 25%);
+  line-height: 1;
+  animation: bookloop-snow-fall var(--snow-duration, 850ms) linear forwards;
+}
+@keyframes bookloop-snow-fall {
+  to { transform: translate3d(var(--snow-drift, 20px), 110vh, 0) rotate(220deg); opacity: .15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookloop-snow-transition { display: none; }
+}
+
+
+/* Requested refinements: make featured banner movement visible and book cards wider. */
+/* The global anchor transition rule previously overrode the carousel's transform transition. */
+body .home-carousel-slide {
+  transition-property: transform, opacity;
+  transition-duration: 680ms, 520ms;
+  transition-timing-function: cubic-bezier(.22,.72,.2,1), ease;
+}
+
+/* Wider, more consistent book cards and cover areas across catalogue/marketplace pages. */
+body .book-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  column-gap: clamp(22px, 2.5vw, 38px);
+  row-gap: clamp(28px, 3vw, 42px);
+  align-items: stretch;
+}
+body .book-grid > .listing-card {
+  width: 100%;
+  min-width: 0;
+}
+body .listing-card .cover-wrap {
+  display: block;
+  width: 100%;
+  height: clamp(250px, 25vw, 330px);
+  min-width: 0;
+}
+body .listing-card .cover-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 720px) {
+  body .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 22px;
+  }
+  body .listing-card .cover-wrap {
+    height: clamp(205px, 55vw, 270px);
+  }
+}
+
+/* The homepage's Today's Picks and More Books use Tailwind grid utilities;
+   give those sections the same wider, responsive card layout. */
+body .home-book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: clamp(22px, 2.5vw, 38px);
+  align-items: stretch;
+}
+body .home-book-grid > article {
+  width: 100%;
+  min-width: 0;
+}
+body .home-book-grid > article > a:not(.home-book-cover) {
+  display: block;
+  min-width: 0;
+}
+body .home-book-grid .home-book-cover,
+body .home-book-grid article img {
+  max-width: 100%;
+}
+@media (max-width: 720px) {
+  body .home-book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Larger, more recognisable snow crystals. */
+.bookloop-snowflake {
+  font-family: "DejaVu Sans", "Segoe UI Symbol", sans-serif;
+  font-size: clamp(22px, 2.1vw, 38px) !important;
+  color: #fff;
+  text-shadow:
+    0 1px 2px rgb(35 55 75 / 28%),
+    0 0 8px rgb(255 255 255 / 95%);
+  filter: drop-shadow(0 2px 3px rgb(40 55 75 / 20%));
+}
