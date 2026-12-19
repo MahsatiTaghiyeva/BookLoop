@@ -44,6 +44,7 @@ def login():
         return redirect(url_for("index"))
 
     form = LoginForm()
+    login_error = None
 
     if form.validate_on_submit():
         auth_service = AuthService()
@@ -66,9 +67,9 @@ def login():
             return redirect(url_for("index"))
 
         except InvalidCredentialsError as error:
-            flash(str(error), "danger")
+            login_error = str(error)
 
-    return render_template("auth/login.html", form=form)
+    return render_template("auth/login.html", form=form, login_error=login_error)
 
 
 @auth_bp.route("/logout", methods=["POST"])
