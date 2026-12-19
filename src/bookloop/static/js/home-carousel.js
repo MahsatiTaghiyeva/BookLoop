@@ -1,105 +1,116 @@
-const homeCarousel = document.getElementById("home-book-carousel");
+const carousel = document.getElementById("home-book-carousel");
 
-if (homeCarousel) {
-  const featuredSlides = [...homeCarousel.querySelectorAll(".home-carousel-slide")];
-  const dots = [...homeCarousel.querySelectorAll("[data-slide-index]")];
-  const previous = homeCarousel.querySelector(".home-carousel-prev");
-  const next = homeCarousel.querySelector(".home-carousel-next");
-  const play = homeCarousel.querySelector(".home-carousel-play");
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (carousel) {
+  const slides = [...carousel.querySelectorAll(".home-carousel-slide")];
+  const dots = [...carousel.querySelectorAll("[data-slide-index]")];
+  const prev = carousel.querySelector(".home-carousel-prev");
+  const next = carousel.querySelector(".home-carousel-next");
+  const play = carousel.querySelector(".home-carousel-play");
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   let active = 0;
-  let paused = motion.matches;
+  let paused = reducedMotion.matches;
+  let animating = false;
   let timer;
-  let transitionTimer;
-  let transitioning = false;
 
   function updateDots() {
-    dots.forEach((dot, position) => {
-      if (position === active) dot.setAttribute("aria-current", "true");
+    dots.forEach((dot, i) => {
+      if (i === active) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
   }
 
-  function finishTransition(outgoing, finish) {
-    outgoing.removeEventListener("transitionend", finish);
-    outgoing.hidden = true;
-    outgoing.classList.remove("is-leaving-next", "is-leaving-previous");
-    transitioning = false;
-    clearTimeout(transitionTimer);
-  }
+  function show(index, direction = 1) {
+    if (animating || slides.length < 2) return;
 
-  function show(index) {
-    if (transitioning || featuredSlides.length < 2) return;
-    const target = (index + featuredSlides.length) % featuredSlides.length;
+    const target = (index + slides.length) % slides.length;
     if (target === active) return;
 
-    const outgoing = featuredSlides[active];
-    const incoming = featuredSlides[target];
-    const direction = target > active ? "next" : "previous";
-    transitioning = true;
+    animating = true;
 
-    incoming.hidden = false;
+    const outgoing = slides[active];
+    const incoming = slides[target];
+
     incoming.classList.remove(
       "is-active", "is-entering-next", "is-entering-previous",
       "is-leaving-next", "is-leaving-previous"
     );
-    incoming.classList.add(direction === "next" ? "is-entering-next" : "is-entering-previous");
 
-    // Force the initial off-screen position to be painted before moving the slide.
+    incoming.classList.add(
+      direction === 1 ? "is-entering-next" : "is-entering-previous"
+    );
+
+    incoming.hidden = false;
     void incoming.offsetWidth;
 
-    const finish = event => {
-      if (event && event.propertyName !== "transform") return;
-      finishTransition(outgoing, finish);
-    };
-
-    outgoing.addEventListener("transitionend", finish);
     requestAnimationFrame(() => {
       outgoing.classList.remove("is-active");
-      outgoing.classList.add(direction === "next" ? "is-leaving-next" : "is-leaving-previous");
+      outgoing.classList.add(
+        direction === 1 ? "is-leaving-next" : "is-leaving-previous"
+      );
+
       incoming.classList.remove("is-entering-next", "is-entering-previous");
       incoming.classList.add("is-active");
+
+      window.setTimeout(() => {
+        outgoing.hidden = true;
+        outgoing.classList.remove("is-leaving-next", "is-leaving-previous");
+        animating = false;
+      }, reducedMotion.matches ? 0 : 750);
     });
 
     active = target;
     updateDots();
-    transitionTimer = window.setTimeout(() => {
-      if (transitioning) finishTransition(outgoing, finish);
-    }, motion.matches ? 0 : 760);
   }
 
   function restart() {
     clearInterval(timer);
-    if (!play) return;
-    paused = paused || motion.matches;
-    play.setAttribute("aria-label", paused ? "Start automatic rotation" : "Pause automatic rotation");
-    if (play.firstElementChild) {
-      play.firstElementChild.textContent = paused ? "play_arrow" : "pause";
+
+    if (play) {
+      play.setAttribute(
+        "aria-label",
+        paused ? "Start automatic rotation" : "Pause automatic rotation"
+      );
+
+      const icon = play.querySelector("span");
+      if (icon) icon.textContent = paused ? "play_arrow" : "pause";
     }
-    if (!paused && !homeCarousel.matches(":hover, :focus-within") && !document.hidden) {
-      timer = setInterval(() => show(active + 1), 5000);
+
+    if (!paused && !document.hidden && slides.length > 1) {
+      timer = setInterval(() => show(active + 1, 1), 4000);
     }
   }
 
-  featuredSlides.forEach((slide, position) => {
-    slide.hidden = position !== 0;
-    slide.classList.toggle("is-active", position === 0);
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== 0;
+    slide.classList.toggle("is-active", i === 0);
   });
 
-  previous?.addEventListener("click", () => show(active - 1));
-  next?.addEventListener("click", () => show(active + 1));
-  dots.forEach(dot => dot.addEventListener("click", () => show(Number(dot.dataset.slideIndex))));
+  next?.addEventListener("click", () => {
+    show(active + 1, 1);
+    restart();
+  });
+
+  prev?.addEventListener("click", () => {
+    show(active - 1, -1);
+    restart();
+  });
+
+  dots.forEach(dot => {
+    dot.addEventListener("click", () => {
+      show(Number(dot.dataset.slideIndex), 1);
+      restart();
+    });
+  });
+
   play?.addEventListener("click", () => {
     paused = !paused;
     restart();
   });
-  motion.addEventListener("change", event => {
-    paused = event.matches;
-    restart();
-  });
-  ["mouseenter", "mouseleave", "focusin", "focusout"].forEach(eventName => {
-    homeCarousel.addEventListener(eventName, () => setTimeout(restart, 0));
-  });
+
   document.addEventListener("visibilitychange", restart);
+
+  updateDots();
   restart();
 }
