@@ -1,0 +1,53 @@
+{# Shared BookLoop navigation used by the homepage and every inner page. #}
+<header class="bookloop-header">
+  <div class="bookloop-nav-inner">
+    <a class="bookloop-brand" href="{{ url_for('index') }}" aria-label="BookLoop home">
+      <img src="{{ url_for('static', filename='images/bookloop-logo.png') }}" alt="BookLoop">
+    </a>
+    <form class="bookloop-search" id="home-search" data-suggestions-url="{{ url_for('books.suggestions') }}"
+          method="get" action="{{ url_for('books.explore_books') }}">
+      <span class="material-symbols-outlined search-symbol" aria-hidden="true">search</span>
+      <input type="search" name="q" placeholder="Search by title, author, ISBN..."
+             aria-label="Search by title, author or ISBN" autocomplete="off" aria-controls="home-search-suggestions">
+      <button type="submit" aria-label="Search catalogue"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+      <div class="home-search-dropdown" id="home-search-suggestions" hidden><ul aria-label="Matching books"></ul><p class="home-search-message"></p></div>
+      <span class="sr-only" role="status" id="home-search-status"></span>
+    </form>
+    <button class="bookloop-mobile-search" type="button" aria-label="Open search" aria-controls="home-search" aria-expanded="false">
+      <span class="material-symbols-outlined" aria-hidden="true">search</span>
+    </button>
+    <button class="bookloop-menu-toggle" type="button" aria-label="Toggle navigation"
+            aria-controls="bookloop-main-nav" aria-expanded="false">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+    <nav class="bookloop-main-nav" id="bookloop-main-nav" aria-label="Main navigation">
+      <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Home</a>
+      <a href="{{ url_for('books.explore_books') }}" {% if request.endpoint in ['books.explore_books', 'books.book_details'] %}aria-current="page"{% endif %}>Catalogue</a>
+      <a href="{{ url_for('index') }}#homepage-categories">Categories</a>
+      <a href="{{ url_for('exchanges.index') }}" {% if request.blueprint == 'exchanges' %}aria-current="page"{% endif %}>Exchanges</a>
+      <a href="{{ url_for('index') }}#about">About Us</a>
+    </nav>
+    <div class="bookloop-nav-actions">
+      {% if current_user.is_authenticated %}
+        <a class="bookloop-nav-icon" href="{{ url_for('listings.my_favorites') }}" aria-label="Favorite books" title="Favorite books"
+           {% if request.endpoint == 'listings.my_favorites' %}aria-current="page"{% endif %}>
+          <span class="material-symbols-outlined" aria-hidden="true">favorite</span><span class="bookloop-badge">{{ favorite_count|default(0) }}</span>
+        </a>
+        <a class="bookloop-nav-icon" href="{{ url_for('cart.index') }}" aria-label="Shopping cart" title="Shopping cart"
+           {% if request.endpoint == 'cart.index' %}aria-current="page"{% endif %}>
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span><span class="bookloop-badge" data-cart-count>{{ cart_count|default(0) }}</span>
+        </a>
+      {% endif %}
+      {% if current_user.is_authenticated and current_user.role == 'admin' %}
+        <a class="bookloop-nav-icon" href="{{ url_for('catalogue.index') }}" aria-label="Manage catalogue" title="Manage catalogue">
+          <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+        </a>
+      {% endif %}
+      <a class="bookloop-sell-button" href="{{ url_for('listings.create') if current_user.is_authenticated else url_for('auth.login') }}">Sell / Exchange</a>
+      <a class="bookloop-profile" aria-label="My profile" title="My profile"
+         href="{{ url_for('profiles.view_profile') if current_user.is_authenticated else url_for('auth.login') }}">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </div>
+</header>

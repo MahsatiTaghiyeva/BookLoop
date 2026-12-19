@@ -17,3 +17,26 @@ document.addEventListener('DOMContentLoaded',()=>{
  const type=document.getElementById('listingType'),price=document.getElementById('price');
  if(type&&price){const sync=()=>{const exchangeOnly=type.value==='for_exchange';price.required=!exchangeOnly;if(exchangeOnly)price.value='';};type.addEventListener('change',sync);sync();}
 });
+
+
+// Shared BookLoop header: mobile search toggle.
+document.addEventListener("DOMContentLoaded", () => {
+  const searchButton = document.querySelector(".bookloop-mobile-search");
+  const searchForm = document.querySelector(".bookloop-search");
+  if (searchButton && searchForm) {
+    searchButton.addEventListener("click", () => {
+      const isOpen = searchForm.classList.toggle("mobile-search-open");
+      searchButton.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) searchForm.querySelector('input[name="q"]')?.focus();
+    });
+  }
+
+  const menuButton = document.querySelector(".bookloop-menu-toggle");
+  const nav = document.querySelector(".bookloop-main-nav");
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("mobile-nav-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+});
