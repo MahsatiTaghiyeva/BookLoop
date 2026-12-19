@@ -1164,3 +1164,206 @@ body .home-book-grid article img {
     0 0 8px rgb(255 255 255 / 95%);
   filter: drop-shadow(0 2px 3px rgb(40 55 75 / 20%));
 }
+
+/* Christmas snow transition */
+.bookloop-snow-transition {
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.bookloop-snow-transition.is-melting {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.bookloop-snow-transition .bookloop-snowflake {
+  top: -55px;
+  font-size: var(--flake-size, 30px) !important;
+  color: #fff;
+  text-shadow: 0 1px 3px #71869b, 0 0 8px #fff;
+  animation: bookloop-crystal-fall var(--snow-duration, 1100ms) linear both;
+}
+
+@keyframes bookloop-crystal-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: .95; }
+  80% { opacity: .9; }
+  100% {
+    transform: translate3d(var(--snow-drift, 20px), 105vh, 0) rotate(200deg);
+    opacity: .25;
+  }
+}
+
+.bookloop-snowdrifts {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  transform-origin: bottom;
+  background:
+    radial-gradient(ellipse at 8% 100%, white 0 45%, transparent 70%),
+    radial-gradient(ellipse at 28% 100%, white 0 38%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, white 0 45%, transparent 70%),
+    radial-gradient(ellipse at 73% 100%, white 0 35%, transparent 65%),
+    radial-gradient(ellipse at 94% 100%, white 0 45%, transparent 70%);
+  filter: drop-shadow(0 -2px 3px rgb(95 120 145 / 20%));
+  animation: bookloop-drift-melt 1550ms ease both;
+}
+
+@keyframes bookloop-drift-melt {
+  0%, 30% { transform: scaleY(0); opacity: 0; }
+  65% { transform: scaleY(1); opacity: .95; }
+  100% { transform: scaleY(.05); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookloop-snow-transition { display: none !important; }
+}
+
+/* BookLoop: smooth horizontal banner slider */
+body .home-carousel-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+body .home-carousel-slide {
+  opacity: 1;
+  transform: translateX(100%);
+  transition: transform 700ms cubic-bezier(.25,.8,.25,1);
+  will-change: transform;
+}
+
+body .home-carousel-slide[hidden] {
+  display: none !important;
+}
+
+body .home-carousel-slide.is-active {
+  transform: translateX(0);
+  opacity: 1;
+  z-index: 2;
+}
+
+body .home-carousel-slide.is-entering-next {
+  transform: translateX(100%);
+  opacity: 1;
+  transition: none;
+  z-index: 2;
+}
+
+body .home-carousel-slide.is-entering-previous {
+  transform: translateX(-100%);
+  opacity: 1;
+  transition: none;
+  z-index: 2;
+}
+
+body .home-carousel-slide.is-leaving-next {
+  transform: translateX(-100%);
+  opacity: 1;
+  z-index: 1;
+}
+
+body .home-carousel-slide.is-leaving-previous {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 1;
+}
+
+body .home-carousel-control {
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .home-carousel-slide {
+    transition: none;
+  }
+}
+
+/* =========================================
+   BookLoop — Pure White Website Background
+   ========================================= */
+
+html,
+body {
+    background-color: #ffffff !important;
+}
+
+main,
+.page-wrapper,
+.page-content,
+.content-wrapper,
+.site-wrapper {
+    background-color: #ffffff !important;
+}
+
+footer,
+.site-footer {
+    background-color: #ffffff !important;
+}
+
+
+/* =========================================
+   BookLoop — Navbar Logo Alignment
+   ========================================= */
+
+.bookloop-header .bookloop-brand img,
+.site-header .logo .site-brand-image {
+    transform: translateY(4px);
+}
+
+
+/* =========================================
+   BookLoop — White Navigation
+   ========================================= */
+
+.bookloop-header,
+.site-header {
+    background: #ffffff !important;
+}
+
+
+/* BookLoop — New Year Catalogue Banner */
+
+.page-banner.catalogue-newyear {
+    background-color: #500014 !important;
+    background-image: url("../images/catalogue-newyear.png") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+
+    min-height: 300px;
+    padding: 55px 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.catalogue-newyear h1 {
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+
+.catalogue-newyear h1 em {
+    color: #e8c879;
+}
+
+.catalogue-newyear p {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+@media (max-width: 768px) {
+    .page-banner.catalogue-newyear {
+        min-height: 220px;
+        background-position: 65% center !important;
+    }
+
+    .catalogue-newyear h1 {
+        font-size: 38px;
+    }
+}
+

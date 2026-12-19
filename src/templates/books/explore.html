@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Book Catalogue — BookLoop{% endblock %}
 {% block content %}
-<section class="page-banner"><div class="container">
-  <h1>Browse the <em>catalogue.</em></h1>
-  <p>Search BookLoop’s catalogue and find available marketplace copies.</p>
-</div></section>
+<section class="page-banner catalogue-newyear">
+  <div class="container">
+    <h1>Browse the <em>catalogue.</em></h1>
+    <p>Search BookLoop’s catalogue and find available marketplace copies.</p>
+  </div>
+</section>
 <section class="container content-section">
   <form class="filter-panel simple-filter" action="{{ url_for('books.explore_books') }}" method="get">
     <div class="search-field"><input type="search" aria-label="Search titles, authors or ISBN" name="q" value="{{ search_query }}" placeholder="Title, author or ISBN"></div>
