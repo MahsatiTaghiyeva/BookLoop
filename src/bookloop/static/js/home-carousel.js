@@ -21,11 +21,34 @@ if (carousel) {
     });
   }
 
-  function show(index, direction = 1) {
+  function prepareSlide(index) {
+    const slide = slides[(index + slides.length) % slides.length];
+    return Promise.allSettled([...slide.querySelectorAll("img")].map(async image => {
+      image.loading = "eager";
+      try {
+        await image.decode();
+      } catch {
+        const fallback = image.dataset.fallback;
+        if (fallback && image.getAttribute("src") !== fallback) image.src = fallback;
+        if (fallback) await image.decode();
+      }
+    }));
+  }
+
+  function prepareNeighbors() {
+    if (slides.length < 2) return;
+    prepareSlide(active + 1);
+    if (slides.length > 2) prepareSlide(active - 1);
+  }
+
+  async function show(index, direction = 1) {
     if (animating || slides.length < 2) return;
 
     const target = (index + slides.length) % slides.length;
     if (target === active) return;
+
+    animating = true;
+    await prepareSlide(target);
 
     const outgoing = slides[active];
     const incoming = slides[target];
@@ -41,13 +64,13 @@ if (carousel) {
       outgoing.hidden = true;
       outgoing.classList.remove("is-active");
       animating = false;
+      prepareNeighbors();
     };
     if (reducedMotion.matches) {
       finish();
       return;
     }
 
-    animating = true;
     const distance = direction * 100;
     const timing = { duration: 700, fill: "forwards", easing: "cubic-bezier(.25, .8, .25, 1)" };
     const animations = [
@@ -110,4 +133,5 @@ if (carousel) {
 
   updateDots();
   restart();
+  prepareNeighbors();
 }
