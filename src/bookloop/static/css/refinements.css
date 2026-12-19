@@ -984,3 +984,33 @@ body.font-body-md main article.group a.block.text-center:hover {
   .site-navigation .nav-actions { gap: 2px; }
   .site-navigation .nav-icon { width: 32px; height: 34px; }
 }
+
+
+/* Shared homepage-style navigation */
+.bookloop-header{position:fixed;inset:0 0 auto;z-index:1000;height:80px;background:rgba(255,255,255,.96);border-bottom:1px solid #eee8e7;box-shadow:0 2px 12px rgba(35,20,20,.05);backdrop-filter:blur(14px)}
+.bookloop-nav-inner{width:min(1360px,calc(100% - 48px));height:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,1.8vw,28px)}
+.bookloop-brand{flex:0 0 auto;display:flex;align-items:center}.bookloop-brand img{display:block;width:auto;height:42px;object-fit:contain}
+.bookloop-search{position:relative;display:flex;align-items:center;flex:1 1 330px;max-width:390px;min-width:190px;height:42px;padding:0 42px 0 40px;background:#f7f6f6;border:1px solid #e8e5e5;border-radius:10px}
+.bookloop-search .search-symbol{position:absolute;left:12px;color:#92949a;font-size:20px}
+.bookloop-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#292526;font-size:13px;padding:9px 0}
+.bookloop-search input:focus{box-shadow:none}
+.bookloop-search button{position:absolute;right:4px;top:4px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:7px;color:white;background:#800020}
+.bookloop-search button:hover{background:#570013}.bookloop-search button .material-symbols-outlined{font-size:20px}
+.bookloop-main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(13px,1.8vw,27px);white-space:nowrap}
+.bookloop-main-nav a{position:relative;color:#424047;font-size:13px;font-weight:500;padding:9px 0;transition:color .18s ease}
+.bookloop-main-nav a:hover,.bookloop-main-nav a[aria-current=page]{color:#800020}
+.bookloop-main-nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#800020}
+.bookloop-nav-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.bookloop-nav-icon{position:relative;width:34px;height:36px;display:grid;place-items:center;color:#39363a;border-radius:8px}
+.bookloop-nav-icon:hover,.bookloop-nav-icon[aria-current=page]{color:#800020;background:#f8f0f2}
+.bookloop-nav-icon .material-symbols-outlined{font-size:22px}
+.bookloop-badge{position:absolute;top:0;right:0;min-width:15px;height:15px;padding:0 3px;display:grid;place-items:center;border-radius:20px;color:white;background:#800020;font-size:9px;font-weight:700}
+.bookloop-sell-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 15px;border-radius:8px;color:#fff!important;background:#800020;font-size:12px;font-weight:600;white-space:nowrap}
+.bookloop-sell-button:hover{background:#570013}
+.bookloop-profile{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#fff;background:#800020}
+.bookloop-profile:hover{color:#fff;background:#570013}.bookloop-profile .material-symbols-outlined{font-size:20px}
+.bookloop-mobile-search,.bookloop-menu-toggle{display:none;border:0;background:transparent;color:#444}
+.bookloop-page-main{padding-top:80px}
+@media(max-width:1120px){.bookloop-nav-inner{width:calc(100% - 30px);gap:12px}.bookloop-search{max-width:300px}.bookloop-main-nav{gap:13px}.bookloop-main-nav a{font-size:12px}.bookloop-nav-actions{gap:5px}.bookloop-sell-button{padding:0 10px}}
+@media(max-width:860px){.bookloop-header{height:72px}.bookloop-nav-inner{width:calc(100% - 24px);gap:10px}.bookloop-brand img{height:34px}.bookloop-search{display:none;position:absolute;top:72px;left:0;right:0;max-width:none;width:100%;height:54px;padding:0 54px 0 44px;border-radius:0;background:#fff;box-shadow:0 8px 15px rgba(0,0,0,.08)}.bookloop-search.mobile-search-open{display:flex}.bookloop-mobile-search,.bookloop-menu-toggle{display:grid;place-items:center;width:34px;height:36px}.bookloop-main-nav{display:none;position:absolute;top:72px;left:0;right:0;padding:14px 22px 18px;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border-bottom:1px solid #eee;box-shadow:0 8px 15px rgba(0,0,0,.06)}.bookloop-main-nav.mobile-nav-open{display:flex}.bookloop-main-nav a{width:100%;padding:8px 0}.bookloop-nav-actions{margin-left:auto}.bookloop-page-main{padding-top:72px}}
+@media(max-width:480px){.bookloop-header{height:66px}.bookloop-brand img{height:29px}.bookloop-nav-inner{width:calc(100% - 16px);gap:4px}.bookloop-nav-actions{gap:2px}.bookloop-nav-icon{width:30px}.bookloop-sell-button{min-height:34px;padding:0 8px;font-size:10px}.bookloop-profile{width:30px;height:30px}.bookloop-page-main{padding-top:66px}.bookloop-search{top:66px}.bookloop-main-nav{top:66px}}

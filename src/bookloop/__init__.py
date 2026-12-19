@@ -63,6 +63,14 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
     csrf.init_app(app)
 
+    @app.context_processor
+    def inject_favorite_count():
+        from flask_login import current_user
+        if not current_user.is_authenticated:
+            return {"favorite_count": 0}
+        from src.bookloop.models import Favorite
+        return {"favorite_count": Favorite.query.filter_by(user_id=current_user.id).count()}
+
     # Register blueprints
     app.register_blueprint(books_bp)
     app.register_blueprint(auth_bp)
