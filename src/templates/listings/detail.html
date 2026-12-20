@@ -35,7 +35,7 @@
         <p class="detail-author">by {{ book.author }}</p>
       </header>
       <section class="reading-offer" aria-labelledby="listing-offer">
-        <h2 id="listing-offer">{% if listing.price is not none %}{{ '%.2f'|format(listing.price) }} AZN{% else %}Available for exchange{% endif %}</h2>
+        <h2 id="listing-offer">{% if listing.status != 'active' %}Listing unavailable{% elif listing.price is not none %}{{ '%.2f'|format(listing.price) }} AZN{% else %}Available for exchange{% endif %}</h2>
         <div class="tag-row">
           <span class="pill">{{ listing.condition|replace('_', ' ')|title }}</span>
           <span class="pill">{{ listing.listing_type|replace('_', ' ')|title }}</span>

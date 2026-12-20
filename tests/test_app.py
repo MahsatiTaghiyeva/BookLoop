@@ -75,3 +75,21 @@ def test_home_shows_reader_categories_without_listings(client, database):
     assert content.count(b'data-category-id=') == len(READER_CATEGORIES)
     assert b"Personal Development" in content
     assert b"Mathematics" not in content
+
+
+def test_custom_404_page(client):
+    response = client.get("/this-page-does-not-exist")
+    assert response.status_code == 404
+    assert b"Page not found" in response.data
+    assert b"Back to home" in response.data
+
+
+def test_custom_500_page(app, client):
+    with app.test_request_context():
+        response = app.handle_http_exception(
+            __import__("werkzeug.exceptions", fromlist=["InternalServerError"])
+            .InternalServerError()
+        )
+        html, status = response
+        assert status == 500
+        assert "Something went wrong" in html
