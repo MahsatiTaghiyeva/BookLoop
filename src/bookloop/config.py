@@ -12,12 +12,32 @@ class Config:
         else "development-secret-key-change-before-production"
     )
 
-    SQLALCHEMY_DATABASE_URI = os.environ.get(
+    DATABASE_URL = os.environ.get(
         "DATABASE_URL",
         "sqlite:///bookloop.db"
     )
 
+    if DATABASE_URL.startswith("postgres://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "postgres://",
+            "postgresql+psycopg://",
+            1
+        )
+    elif DATABASE_URL.startswith("postgresql://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "postgresql://",
+            "postgresql+psycopg://",
+            1
+        )
+
+    SQLALCHEMY_DATABASE_URI = DATABASE_URL
+
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # Cloudinary image storage.
+    CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
+    CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
+    CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
 
     # Limit the complete incoming request (including multipart overhead).
     # Individual listing images are separately limited to 5 MB.

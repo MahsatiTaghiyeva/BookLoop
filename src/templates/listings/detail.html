@@ -11,13 +11,13 @@
     <div>
       <figure class="reading-cover">
         <img id="mainListingImage"
-             src="{{ url_for('static', filename=images[0].image_path) if images else get_book_cover(book) }}"
+             src="{{ get_listing_image_url(images[0].image_path) if images else get_book_cover(book) }}"
              alt="{{ book.title }}" data-cover-fallback="{{ url_for('static', filename='images/default-book.svg') }}">
       </figure>
       {% if images|length > 1 %}
         <div class="thumb-row">
           {% for image in images %}
-            {% set image_url = url_for('static', filename=image.image_path) %}
+            {% set image_url = get_listing_image_url(image.image_path) %}
             <button type="button" class="thumb" data-image="{{ image_url }}" aria-label="Show photo {{ loop.index }}">
               <img src="{{ image_url }}" alt="">
             </button>

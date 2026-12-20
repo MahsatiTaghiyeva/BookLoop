@@ -99,10 +99,12 @@ def create_app(config_class=Config):
         get_book_cover,
         get_listing_cover,
     )
+    from src.bookloop.listings.image_service import get_listing_image_url
 
     app.jinja_env.globals.update(
         get_book_cover=get_book_cover,
         get_listing_cover=get_listing_cover,
+        get_listing_image_url=get_listing_image_url,
     )
 
     @app.route("/")

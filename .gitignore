@@ -45,3 +45,16 @@ Thumbs.db
 
 # Runtime user-uploaded listing images
 /src/bookloop/static/uploads/listings/
+
+# Private database backups
+backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary development backups
+*.bak
+*.backup
+*.before-*
+*-backup.css
+*-before-*.css

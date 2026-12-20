@@ -1,8 +1,13 @@
+import re
 from io import BytesIO
 from pathlib import Path
 from uuid import uuid4
 
-from flask import current_app
+import cloudinary
+import cloudinary.uploader
+import cloudinary.utils
+
+from flask import current_app, url_for
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 
@@ -16,20 +21,77 @@ ALLOWED_EXTENSIONS = {
     ".webp": "WEBP",
 }
 
+CLOUDINARY_PREFIX = "cloudinary:"
+CLOUDINARY_PUBLIC_ID_PATTERN = re.compile(
+    r"^bookloop/listings/[a-f0-9]{32}$"
+)
+
 
 def get_upload_folder():
     folder = Path(
         current_app.config.get(
             "LISTING_UPLOAD_FOLDER",
-            Path(current_app.static_folder)
-            / "uploads"
-            / "listings",
+            Path(current_app.static_folder) / "uploads" / "listings",
         )
     )
 
     folder.mkdir(parents=True, exist_ok=True)
 
     return folder
+
+
+def cloudinary_is_configured():
+    return all(
+        current_app.config.get(key)
+        for key in (
+            "CLOUDINARY_CLOUD_NAME",
+            "CLOUDINARY_API_KEY",
+            "CLOUDINARY_API_SECRET",
+        )
+    )
+
+
+def configure_cloudinary():
+    if not cloudinary_is_configured():
+        return False
+
+    cloudinary.config(
+        cloud_name=current_app.config["CLOUDINARY_CLOUD_NAME"],
+        api_key=current_app.config["CLOUDINARY_API_KEY"],
+        api_secret=current_app.config["CLOUDINARY_API_SECRET"],
+        secure=True,
+    )
+
+    return True
+
+
+def get_listing_image_url(image_path):
+    if image_path.startswith(CLOUDINARY_PREFIX):
+        public_id = image_path[len(CLOUDINARY_PREFIX):]
+
+        if not CLOUDINARY_PUBLIC_ID_PATTERN.fullmatch(public_id):
+            raise ValueError("Invalid Cloudinary image reference.")
+
+        if not current_app.config.get("CLOUDINARY_CLOUD_NAME"):
+            raise RuntimeError(
+                "CLOUDINARY_CLOUD_NAME must be configured to display this image."
+            )
+
+        image_url, _ = cloudinary.utils.cloudinary_url(
+            public_id,
+            cloud_name=current_app.config["CLOUDINARY_CLOUD_NAME"],
+            secure=True,
+            format="jpg",
+        )
+
+        return image_url
+
+    filename = Path(image_path).name
+
+    if image_path != f"uploads/listings/{filename}":
+        raise ValueError("Invalid image path.")
+
+    return url_for("static", filename=image_path)
 
 
 def save_listing_image(file):
@@ -67,11 +129,9 @@ def save_listing_image(file):
             clean_image = clean_image.convert("RGB")
             clean_image.thumbnail((2000, 2000))
 
-            filename = f"{uuid4().hex}.jpg"
-            destination = get_upload_folder() / filename
-
+            output = BytesIO()
             clean_image.save(
-                destination,
+                output,
                 format="JPEG",
                 quality=90,
             )
@@ -84,10 +144,70 @@ def save_listing_image(file):
     ) as error:
         raise ValueError("Invalid image file.") from error
 
+    image_bytes = output.getvalue()
+    filename = f"{uuid4().hex}.jpg"
+
+    if configure_cloudinary():
+        public_id = f"bookloop/listings/{Path(filename).stem}"
+
+        upload_file = BytesIO(image_bytes)
+        upload_file.name = filename
+
+        try:
+            result = cloudinary.uploader.upload(
+                upload_file,
+                public_id=public_id,
+                resource_type="image",
+                overwrite=False,
+            )
+
+        except Exception as error:
+            raise ValueError(
+                "The image could not be uploaded to cloud storage. Please try again."
+            ) from error
+
+        returned_public_id = result.get("public_id")
+
+        if returned_public_id != public_id:
+            raise ValueError(
+                "Cloud storage returned an unexpected image reference."
+            )
+
+        return f"{CLOUDINARY_PREFIX}{public_id}"
+
+    if current_app.config.get("APP_ENV") == "production":
+        raise ValueError(
+            "Cloudinary is not configured. Image uploads are temporarily unavailable."
+        )
+
+    destination = get_upload_folder() / filename
+    destination.write_bytes(image_bytes)
+
     return f"uploads/listings/{filename}"
 
 
 def delete_listing_image(image_path):
+    if image_path.startswith(CLOUDINARY_PREFIX):
+        public_id = image_path[len(CLOUDINARY_PREFIX):]
+
+        if not CLOUDINARY_PUBLIC_ID_PATTERN.fullmatch(public_id):
+            raise ValueError("Invalid Cloudinary image reference.")
+
+        if not configure_cloudinary():
+            raise ValueError("Cloudinary is not configured.")
+
+        try:
+            cloudinary.uploader.destroy(
+                public_id,
+                resource_type="image",
+            )
+        except Exception as error:
+            raise OSError(
+                "The image could not be deleted from cloud storage."
+            ) from error
+
+        return
+
     filename = Path(image_path).name
 
     if image_path != f"uploads/listings/{filename}":

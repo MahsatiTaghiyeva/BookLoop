@@ -4,6 +4,7 @@ from pathlib import Path
 from flask import current_app, url_for
 
 from src.bookloop.models import ListingImage
+from src.bookloop.listings.image_service import get_listing_image_url
 
 
 def get_book_cover(book):
@@ -15,8 +16,10 @@ def get_book_cover(book):
 
     if len(isbn) in (10, 13):
         local_cover = f"images/covers/{isbn}.jpg"
+
         if (Path(current_app.static_folder) / local_cover).is_file():
             return url_for("static", filename=local_cover)
+
         return (
             "https://covers.openlibrary.org/b/isbn/"
             f"{isbn}-M.jpg?default=false"
@@ -37,9 +40,6 @@ def get_listing_cover(listing):
     )
 
     if image:
-        return url_for(
-            "static",
-            filename=image.image_path,
-        )
+        return get_listing_image_url(image.image_path)
 
     return get_book_cover(listing.book)
