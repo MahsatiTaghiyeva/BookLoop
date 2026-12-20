@@ -47,7 +47,11 @@
         </div>
         <div class="detail-actions">
           {% if is_owner %}
-            <a class="btn btn-primary" href="{{ url_for('listings.edit', listing_id=listing.id) }}">Edit your listing</a>
+            {% if can_manage %}
+              <a class="btn btn-primary" href="{{ url_for('listings.edit', listing_id=listing.id) }}">Edit your listing</a>
+            {% else %}
+              <p class="muted">This listing is locked and cannot be modified.</p>
+            {% endif %}
           {% elif current_user.is_authenticated and active %}
             {% if for_sale %}
               <form method="post" class="bookloop-cart-form" data-cart-listing-id="{{ listing.id }}"
@@ -81,7 +85,7 @@
     <a class="back-link" href="{{ url_for('books.book_details', book_id=book.id) }}">View in the book catalogue →</a>
   </section>
 
-  {% if is_owner %}
+  {% if is_owner and can_manage %}
     <section class="owner-tools reading-notes">
       <h2>Manage listing images</h2>
       <form method="post" enctype="multipart/form-data" action="{{ url_for('listings.upload_image', listing_id=listing.id) }}">

@@ -16,7 +16,7 @@ from flask_login import current_user, login_required
 from flask import current_app, request
 
 from src.bookloop.extensions import db
-from src.bookloop.models import Book, Listing
+from src.bookloop.models import Book, Listing, PurchaseRequest, ExchangeRequest
 from src.bookloop.listings import listings_bp
 from src.bookloop.listings.forms import ListingForm
 from wtforms import SelectChoice
@@ -66,6 +66,31 @@ def populate_book_choices(form):
     ]
 
 
+
+def has_open_transaction(listing_id):
+    purchase = PurchaseRequest.query.filter(
+        PurchaseRequest.listing_id == listing_id,
+        PurchaseRequest.status.in_(["pending", "accepted"]),
+    ).first()
+
+    exchange = ExchangeRequest.query.filter(
+        ExchangeRequest.status.in_(["pending", "accepted"]),
+        or_(
+            ExchangeRequest.offered_listing_id == listing_id,
+            ExchangeRequest.requested_listing_id == listing_id,
+        ),
+    ).first()
+
+    return purchase is not None or exchange is not None
+
+
+def can_manage_listing(listing):
+    return (
+        listing.status == "active"
+        and not has_open_transaction(listing.id)
+    )
+
+
 @listings_bp.route("/listings")
 def index():
     search = request.args.get("q", "").strip()
@@ -95,9 +120,6 @@ def index():
 
     allowed_statuses = (
         "active",
-        "reserved",
-        "sold",
-        "exchanged",
     )
 
     if status not in allowed_statuses:
@@ -233,6 +255,7 @@ def detail(listing_id):
         listing=listing,
         images=images,
         is_favorite=is_favorite,
+        can_manage=can_manage_listing(listing),
     )
 
 
@@ -290,6 +313,9 @@ def edit(listing_id):
     if listing.seller_id != current_user.id:
         abort(403)
 
+    if not can_manage_listing(listing):
+        abort(400)
+
     form = ListingForm(obj=listing)
     populate_book_choices(form)
 
@@ -336,6 +362,9 @@ def delete(listing_id):
     if listing.seller_id != current_user.id:
         abort(403)
 
+    if not can_manage_listing(listing):
+        abort(400)
+
     listing.status = "unavailable"
 
     db.session.commit()
@@ -361,6 +390,10 @@ def my_listings():
     return render_template(
         "listings/my_listings.html",
         listings=listings,
+        manageable_ids={
+            listing.id for listing in listings
+            if can_manage_listing(listing)
+        },
     )
 
 @listings_bp.route(
@@ -376,6 +409,9 @@ def upload_image(listing_id):
 
     if listing.seller_id != current_user.id:
         abort(403)
+
+    if not can_manage_listing(listing):
+        abort(400)
 
     if listing.status == "unavailable":
         abort(400)
@@ -457,6 +493,9 @@ def delete_image(image_id):
 
     if listing.seller_id != current_user.id:
         abort(403)
+
+    if not can_manage_listing(listing):
+        abort(400)
 
     listing_id = listing.id
     image_path = image.image_path
