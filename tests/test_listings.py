@@ -542,3 +542,43 @@ def test_inactive_listing_hidden_from_marketplace(
 
     assert response.status_code == 200
     assert b"The Hobbit" not in response.data
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["reserved", "sold", "exchanged", "unavailable"],
+)
+def test_inactive_listing_heading(client, database, listing_data, status):
+    listing = database.session.get(Listing, listing_data["listing_id"])
+    listing.status = status
+    database.session.commit()
+
+    login_as(client, listing_data["seller_id"])
+    response = client.get(f"/listings/{listing.id}")
+
+    assert response.status_code == 200
+    assert b"Listing unavailable" in response.data
+    assert b"Available for exchange" not in response.data
+
+
+@pytest.mark.parametrize(
+    "listing_type, price, expected",
+    [
+        ("for_sale", Decimal("10.00"), b"10.00 AZN"),
+        ("for_exchange", None, b"Available for exchange"),
+    ],
+)
+def test_active_listing_heading(
+    client, database, listing_data, listing_type, price, expected
+):
+    listing = database.session.get(Listing, listing_data["listing_id"])
+    listing.listing_type = listing_type
+    listing.price = price
+    database.session.commit()
+
+    login_as(client, listing_data["seller_id"])
+    response = client.get(f"/listings/{listing.id}")
+
+    assert response.status_code == 200
+    assert expected in response.data
+    assert b"Listing unavailable" not in response.data
