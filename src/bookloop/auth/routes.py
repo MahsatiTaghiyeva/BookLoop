@@ -64,6 +64,9 @@ def login():
             if _is_safe_redirect_url(next_page):
                 return redirect(next_page)
 
+            if user.role == "admin":
+                return redirect(url_for("catalogue.index"))
+
             return redirect(url_for("index"))
 
         except InvalidCredentialsError as error:

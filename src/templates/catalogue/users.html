@@ -1,0 +1,26 @@
+{% extends "catalogue/layout.html" %}
+{% block title %}Users — BookLoop Admin{% endblock %}
+{% block content %}
+<section class="container content-section admin-catalogue">
+  <div class="results-head">
+    <div><h1>Users</h1><p class="muted">{{ users|length }} registered {{ 'account' if users|length == 1 else 'accounts' }}</p></div>
+  </div>
+  {% if users %}
+    <div class="admin-user-table" role="region" aria-label="Registered users" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Joined</th></tr></thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <th scope="row">{{ user.name }}</th><td>{{ user.email }}</td>
+              <td>{{ user.role|title }}</td><td>{{ user.created_at.strftime('%d %b %Y') }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No registered users yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
