@@ -20,6 +20,13 @@
   <a class="logo" href="{{ url_for('index') }}"><img class="site-brand-image" src="{{ url_for('static', filename='images/bookloop-logo.png') }}" width="512" height="171" alt="BookLoop"></a>
   <a href="{{ url_for('listings.index') }}">Marketplace</a>
   <a href="{{ url_for('books.open_library') }}">Open Library discovery</a>
+  {% if request.endpoint in ('auth.login', 'auth.register') %}
+    <details>
+      <summary>Image credits</summary>
+      <a href="https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg">Photo by David Iliff</a>
+      · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · cropped
+    </details>
+  {% endif %}
   <span>© BookLoop</span>
 </div></footer>
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
