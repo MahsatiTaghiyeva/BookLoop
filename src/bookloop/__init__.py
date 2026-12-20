@@ -17,6 +17,7 @@ from src.bookloop.listings import listings_bp
 from src.bookloop.exchanges import exchanges_bp
 from src.bookloop.catalogue import catalogue_bp
 from src.bookloop.cart import cart_bp
+from src.bookloop.notifications import notifications_bp
 
 
 @login_manager.user_loader
@@ -71,6 +72,19 @@ def create_app(config_class=Config):
         from src.bookloop.models import Favorite
         return {"favorite_count": Favorite.query.filter_by(user_id=current_user.id).count()}
 
+    @app.context_processor
+    def inject_notification_count():
+        from flask_login import current_user
+        if not current_user.is_authenticated:
+            return {"notification_count": 0}
+        from src.bookloop.models import Notification
+        return {
+            "notification_count": Notification.query.filter_by(
+                user_id=current_user.id,
+                is_read=False,
+            ).count()
+        }
+
     # Register blueprints
     app.register_blueprint(books_bp)
     app.register_blueprint(auth_bp)
@@ -79,6 +93,7 @@ def create_app(config_class=Config):
     app.register_blueprint(exchanges_bp)
     app.register_blueprint(catalogue_bp)
     app.register_blueprint(cart_bp)
+    app.register_blueprint(notifications_bp)
 
     from src.bookloop.services.book_covers import (
         get_book_cover,

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications — BookLoop{% endblock %}
+
+{% block content %}
+<section class="container content-section">
+  <header class="trade-page-heading">
+    <div>
+      <h1>Notifications</h1>
+      <p>Updates about your exchange requests.</p>
+    </div>
+
+    {% if notifications|selectattr('is_read', 'equalto', false)|list %}
+      <form method="post" action="{{ url_for('notifications.mark_all_read') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline" type="submit">Mark all as read</button>
+      </form>
+    {% endif %}
+  </header>
+
+  <div class="notification-list">
+    {% for notification in notifications %}
+      <article class="trade-record">
+        <div class="trade-record-heading">
+          <p>{{ notification.message }}</p>
+          {% if not notification.is_read %}
+            <span class="status status-pending">New</span>
+          {% else %}
+            <span class="status">Read</span>
+          {% endif %}
+        </div>
+
+        <div class="trade-actions">
+          <small>
+            {{ notification.created_at.strftime('%d %b %Y, %H:%M') }}
+          </small>
+
+          <form method="post"
+                action="{{ url_for('notifications.open_notification', notification_id=notification.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-small btn-outline" type="submit">
+              View exchanges
+            </button>
+          </form>
+        </div>
+      </article>
+    {% else %}
+      <p class="trade-empty">You don't have any notifications yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

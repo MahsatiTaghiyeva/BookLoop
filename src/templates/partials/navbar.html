@@ -33,6 +33,13 @@
            {% if request.endpoint == 'listings.my_favorites' %}aria-current="page"{% endif %}>
           <span class="material-symbols-outlined" aria-hidden="true">favorite</span><span class="bookloop-badge">{{ favorite_count|default(0) }}</span>
         </a>
+        <a class="bookloop-nav-icon" href="{{ url_for('notifications.index') }}" aria-label="Notifications" title="Notifications"
+           {% if request.endpoint == 'notifications.index' %}aria-current="page"{% endif %}>
+          <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+          {% if notification_count|default(0) > 0 %}
+            <span class="bookloop-badge">{{ notification_count }}</span>
+          {% endif %}
+        </a>
         <a class="bookloop-nav-icon" href="{{ url_for('cart.index') }}" aria-label="Shopping cart" title="Shopping cart"
            {% if request.endpoint == 'cart.index' %}aria-current="page"{% endif %}>
           <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span><span class="bookloop-badge" data-cart-count>{{ cart_count|default(0) }}</span>
