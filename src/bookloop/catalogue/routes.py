@@ -87,6 +87,11 @@ def index():
         books=books.order_by(Book.title, Book.id).all(),
         categories=categories.order_by(Category.name, Category.id).all(),
         search_query=search_query,
+        totals={
+            "users": User.query.count(),
+            "books": Book.query.count(),
+            "listings": Listing.query.count(),
+        },
     )
 
 

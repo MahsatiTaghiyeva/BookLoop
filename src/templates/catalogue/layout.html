@@ -12,6 +12,7 @@
   <aside class="admin-sidebar">
     <a class="admin-brand" href="{{ url_for('catalogue.index') }}">BookLoop <span>Administration</span></a>
     <nav aria-label="Admin navigation">
+      <a href="{{ url_for('catalogue.index') }}" {% if request.endpoint == 'catalogue.index' %}aria-current="page"{% endif %}>Overview</a>
       <a href="{{ url_for('catalogue.index') }}#admin-books">Books</a>
       <a href="{{ url_for('catalogue.index') }}#admin-categories">Categories</a>
       <a href="{{ url_for('catalogue.users') }}" {% if request.endpoint == 'catalogue.users' %}aria-current="page"{% endif %}>Users</a>
@@ -25,6 +26,13 @@
     </div>
   </aside>
   <main class="admin-main">
+    <header class="admin-topbar">
+      <span>Workspace / Administration</span>
+      <div class="admin-identity">
+        <span class="admin-initial" aria-hidden="true">{{ current_user.name[:1]|upper }}</span>
+        <span>{{ current_user.name }}</span>
+      </div>
+    </header>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <div class="flash-wrap">
