@@ -2,131 +2,144 @@
 
 # 📚 BookLoop
 
-### ♻️ Buy · Sell · Exchange Books
+### Buy · Sell · Discover · Exchange Books
 
-**Give books a second life. Make knowledge easier to access.**
+**Give books a second life. Keep knowledge moving.**
 
-A university-focused book marketplace where students and readers can discover books, publish listings, save favorites, and arrange exchanges.
+BookLoop is a student-focused online book marketplace where readers can discover books, browse second-hand listings, save favourites, manage their own listings, and connect with other readers through book exchanges.
 
-<br>
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.1-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![SQLAlchemy](https://img.shields.io/badge/ORM-SQLAlchemy-D71F00)](https://www.sqlalchemy.org/)
+[![Pytest](https://img.shields.io/badge/Tests-Pytest-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
+[![Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-3.1-000000?logo=flask&logoColor=white)
-![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
-![Pytest](https://img.shields.io/badge/Tests-184%20passed-brightgreen?logo=pytest&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-![Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)
-
-<br>
-
-[✨ Features](#-features) · [🛠️ Tech Stack](#️-tech-stack) · [🚀 Getting Started](#-getting-started) · [🧪 Testing](#-testing) · [🗺️ Roadmap](#️-roadmap)
+[Features](#-features) · [Technology](#-technology) · [Run Locally](#-getting-started) · [Testing](#-testing) · [Project Structure](#-project-structure)
 
 </div>
 
 ---
 
-## 🌱 About BookLoop
+## 🌿 About the Project
 
-BookLoop is a web-based marketplace created to help students find affordable books and give pre-owned books a second life.
+Buying every required textbook new can be expensive, while many useful books remain unused after their owners finish reading them. BookLoop was created to make it easier for students and readers to find affordable books and pass pre-owned copies on to someone else.
 
-Users can explore a book catalogue, publish and manage listings, save books to their favorites, and send exchange requests. BookLoop also integrates the Google Books API to support book lookup from the listing workflow. The project is built with **Python and Flask**, following a modular architecture and applying software engineering principles throughout development.
+The platform brings book discovery and a community marketplace together. Users can explore the catalogue, find available copies, publish listings, save interesting books, and arrange exchanges.
 
-### 🎯 Our Goals
+### Our mission
 
-- 📖 Make academic and other books easier to discover.
-- 💸 Help students access learning materials at more affordable prices.
-- ♻️ Encourage reuse by giving pre-owned books a second life.
-- 🤝 Connect readers who want to exchange books.
-- 🧩 Apply clean architecture, reusable components, and design patterns.
-- 🧪 Improve reliability through automated testing and continuous integration.
+- **Make reading more accessible** by helping users find second-hand books.
+- **Encourage reuse** and reduce the number of books left unused.
+- **Connect readers** through a shared marketplace.
+- **Support discovery** with catalogue search and external book-information services.
+- **Build responsibly** using modular code, reusable components, database migrations, and automated tests.
 
 ---
 
 ## ✨ Features
 
-### 🔐 Authentication & Account Security
-- User registration, login, and logout.
+### 🔐 Accounts and Authentication
+- Register an account, log in, and log out.
 - Secure password hashing and verification.
-- Duplicate-email validation.
 - Session management with Flask-Login.
-- CSRF protection with Flask-WTF.
-- Protected routes and reusable administrator access-control decorators.
+- Form protection with Flask-WTF and CSRF validation.
+- Login-protected pages and authorization checks.
 
 ### 👤 User Profiles
 - View user profiles.
-- Edit profile information, including name, biography, and city.
-- Restrict profile updates to the authenticated account.
+- Edit profile information such as name, biography, and city.
+- Restrict profile changes to the authenticated account.
 
-### 📚 Book Catalogue
-- Browse books using database-backed data.
-- View book details.
-- Search the catalogue.
-- Use Google Books lookup from the listing workflow to find book information.
-- Display helpful empty states when no books are available or no search results match.
+### 📖 Book Catalogue and Discovery
+- Browse book information stored in the application's database.
+- View book details and search catalogue entries.
+- Discover external book information through Open Library.
+- Use Google Books lookup in the listing workflow to help identify a book.
+- Display fallback cover images when a cover is unavailable.
 
-### 🏷️ Marketplace Listings
-- Browse user-created listings.
-- View listing details.
-- Search, filter, and sort listings where supported by the current routes.
-- Create, edit, and manage listings.
-- Associate images with listings, subject to the application's upload validation and configured limits.
+### 🛍️ Marketplace
+- Browse active user-created listings.
+- View listing details and book information.
+- Search, filter, and sort listings using the available marketplace controls.
+- Create, edit, and manage personal listings.
+- Associate images with listings, with upload validation and size limits.
 
-### ❤️ Favorites
-- Add listings to favorites.
-- Remove listings from favorites.
-- View saved listings.
-- Display an empty state when no favorites have been saved.
+### ❤️ Favourites
+- Save listings to a personal favourites collection.
+- Remove saved listings.
+- View saved items from the favourites page.
 
 ### 🔄 Book Exchanges
 - Submit exchange requests.
-- View exchange-related information through the available routes.
-- Accept exchange requests using a conditional database update intended to reserve both listings together and reduce conflicts from simultaneous acceptance attempts.
+- View exchange-related information.
+- Accept exchange requests through the implemented exchange workflow.
 
-> **ℹ️ Project scope note:** The database also contains models for purchase requests, messages, notifications, reviews, and reports. A model being present does not automatically mean its complete user-facing workflow is finished. See [🚧 Roadmap](#️-roadmap).
+### 🛒 Cart and 🔔 Notifications
+- BookLoop includes cart and notification modules and corresponding user-interface pages.
+- Available actions depend on the current implementation and account state.
+
+> **Feature scope:** The project also defines data models for areas such as purchase requests, messages, reviews, and reports. A database model does not necessarily mean that a complete user-facing workflow is available. The implemented routes and templates are the best reference for the current feature scope.
 
 ---
 
-## 🛠️ Tech Stack
+## 🧰 Technology
 
-| Category | Technologies |
+| Area | Technology |
 |---|---|
-| Language | Python 3.12 |
-| Backend | Flask 3.1 |
-| ORM & Database | SQLAlchemy, Flask-SQLAlchemy, SQLite |
-| Migrations | Flask-Migrate, Alembic |
+| Programming language | Python 3.12 |
+| Web framework | Flask 3.1 |
+| Database access | SQLAlchemy / Flask-SQLAlchemy |
+| Development database | SQLite |
+| PostgreSQL support | psycopg |
+| Schema migrations | Flask-Migrate and Alembic |
 | Authentication | Flask-Login |
-| Forms & Security | Flask-WTF, WTForms |
-| Frontend | HTML5, CSS3, JavaScript |
-| Testing | Pytest |
-| Version Control | Git, GitHub |
-| Continuous Integration | GitHub Actions |
+| Forms and CSRF protection | Flask-WTF and WTForms |
+| Frontend | HTML, CSS, JavaScript, Jinja |
+| Book discovery | Open Library and Google Books integrations |
+| Image hosting | Cloudinary integration (optional configuration) |
+| Automated tests | Pytest |
+| Production WSGI server | Gunicorn |
 | Containerization | Docker |
-
-### 🔭 Possible Future Technologies
-These are potential additions, not requirements for running the current development version:
-
-- 🐘 PostgreSQL — possible production database.
-- 🐳 Docker Compose — multi-container development or deployment.
-- 📦 GitHub Container Registry — publishing container images.
-- ☁️ Render or another hosting provider — application deployment.
+| CI/CD | GitHub Actions and GitHub Container Registry |
 
 ---
 
-## 🏗️ Architecture & Project Structure
+## 🏛️ Architecture
 
-BookLoop follows a modular Flask structure. Application setup, feature modules, database models, services, templates, static assets, migrations, and tests are kept in separate areas.
+BookLoop uses a modular Flask application structure. The application factory creates and configures the app, while Flask Blueprints group routes by feature.
 
-### 🧱 Main Architecture Concepts
+The codebase separates several responsibilities:
 
-- **Application Factory:** `create_app()` creates and configures the Flask application.
-- **Blueprints:** Feature-specific modules organize routes and related functionality.
-- **Models:** SQLAlchemy models represent application data and relationships.
-- **Repositories:** Encapsulate data-access operations where applicable.
-- **Services:** Keep reusable business logic separate from route handlers.
-- **Templates:** Jinja templates render data provided by the application.
-- **Static Assets:** CSS and JavaScript support the user interface and client-side interactions.
+- **Routes and Blueprints** handle incoming requests and coordinate application behavior.
+- **Models** define database entities and their relationships.
+- **Services** contain reusable operations and business logic.
+- **Repositories** provide a place to encapsulate data-access operations.
+- **Forms** define and validate user input.
+- **Templates** render pages using Jinja.
+- **Static assets** contain the CSS, JavaScript, and images used by the interface.
+- **Migrations** track database schema changes.
 
-### 📂 High-Level Folder Structure
+### Design principles and patterns
+
+The codebase includes examples of these approaches:
+
+| Pattern / principle | Example | Why it is useful |
+|---|---|---|
+| Application Factory | `create_app()` | Creates the Flask app with centralized configuration. |
+| Blueprint-based modularity | `auth`, `profiles`, `listings`, `catalogue` | Keeps feature routes organised. |
+| Repository | `UserRepository` | Encapsulates selected data-access operations. |
+| Service Layer | Authentication and profile services | Keeps reusable logic outside route handlers. |
+| Decorators | Authentication and administrator checks | Reuses access-control behavior. |
+| Strategy | Listing sorting components | Supports alternative sorting approaches. |
+| Observer | Observer-pattern components | Provides a structure for reacting to events. |
+
+The presence of a pattern-related module should not be interpreted as proof that every possible workflow using that pattern is complete.
+
+---
+
+## 📁 Project Structure
+
+The following is a simplified overview of the main project areas:
 
 ```text
 BookLoop/
@@ -137,411 +150,303 @@ BookLoop/
 ├── migrations/
 │   ├── versions/
 │   └── ...
+├── scripts/
+│   └── migrate_sqlite_to_postgres.py
 ├── src/
 │   ├── app.py
+│   ├── book_routes.py
+│   ├── seed.py
+│   ├── book_data.py
+│   ├── templates/
 │   └── bookloop/
 │       ├── __init__.py
 │       ├── config.py
 │       ├── extensions.py
 │       ├── auth/
 │       ├── profiles/
-│       ├── catalogue/
 │       ├── listings/
+│       ├── catalogue/
 │       ├── exchanges/
+│       ├── cart/
+│       ├── notifications/
 │       ├── models/
 │       ├── repositories/
 │       ├── services/
-│       └── static/
-│           ├── css/
-│           └── js/
-├── src/templates/
-│   ├── auth/
-│   ├── catalogue/
-│   ├── books/
-│   ├── exchanges/
-│   ├── listings/
-│   ├── profiles/
-│   └── ...
+│       └── patterns/
 ├── tests/
-│   ├── conftest.py
-│   └── test_*.py
 ├── Dockerfile
-├── .dockerignore
 ├── requirements.txt
 └── README.md
-```
-
-> 📝 **Note:** This is a high-level overview. The exact folder tree may vary between branches and should be checked against the current repository.
-
----
-
-## 🧠 Design Patterns
-
-The project uses design patterns to improve separation of responsibilities, reusability, and maintainability.
-
-| Pattern | Project Example | Purpose | Status |
-|---|---|---|---|
-| 🏭 Factory | `create_app()` | Creates and configures the Flask application | Implemented |
-| 🗂️ Repository | `UserRepository` | Encapsulates data-access operations | Implemented |
-| ⚙️ Service Layer | `AuthService`, `ProfileService` | Separates business logic from route handlers | Implemented |
-| 🛡️ Decorator | Authentication and `admin_required` decorators | Reuses access-control logic | Implemented |
-| 👀 Observer | Event-driven notification handling | Allows components to react to events | Planned / to verify |
-| 🔀 Strategy | Interchangeable sorting strategies | Encapsulates alternative algorithms | Planned / to verify |
-
-The Observer and Strategy patterns should only be described as implemented once their concrete implementations are present and integrated into the application.
-
----
-
-## 🗄️ Database
-
-BookLoop uses **SQLAlchemy** as its Object Relational Mapper (ORM) and **SQLite** as its current development database. **Flask-Migrate** and **Alembic** are used to manage schema changes.
-
-### Main Data Entities
-
-| Entity | Purpose |
-|---|---|
-| `users` | User accounts and profile information |
-| `categories` | Book categories |
-| `books` | Book catalogue information |
-| `listings` | Books offered by users |
-| `listing_images` | Images associated with listings |
-| `favorites` | Listings saved by users |
-| `purchase_requests` | Purchase-request data model |
-| `exchange_requests` | Exchange requests between users |
-| `messages` | Message data model |
-| `notifications` | Notification data model |
-| `reviews` | Review data model |
-| `reports` | Reported content or activity |
-
-### 🔒 Database Integrity
-The database design uses integrity mechanisms such as:
-
-- Primary and foreign keys.
-- Unique and check constraints.
-- Indexes.
-- SQLite foreign-key enforcement.
-
-### 🔧 Database Migration Commands
-
-Check the current migration:
-
-```bash
-python -m flask --app src.app db current
-```
-
-View migration heads:
-
-```bash
-python -m flask --app src.app db heads
-```
-
-Apply migrations:
-
-```bash
-python -m flask --app src.app db upgrade
-```
-
-Check whether model changes require a migration:
-
-```bash
-python -m flask --app src.app db check
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these steps to run BookLoop locally.
+Follow these instructions to run the project on your computer.
 
-### ✅ Prerequisites
+### 1. Prerequisites
 
-Make sure you have installed:
+Install:
 
 - Python 3.12
+- `pip`
 - Git
-- pip
-- (Optional) Docker, if you want to run the containerized version
 
-### 1️⃣ Clone the Repository
+Docker is optional. The instructions below use a local Python environment and SQLite.
+
+### 2. Clone the repository
 
 ```bash
 git clone https://github.com/MahsatiTaghiyeva/BookLoop.git
 cd BookLoop
 ```
 
-### 2️⃣ Create a Virtual Environment
-
-```bash
-python3 -m venv .venv
-```
-
-### 3️⃣ Activate the Environment
+### 3. Create a virtual environment
 
 **Linux / macOS:**
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-**Windows (PowerShell):**
+**Windows PowerShell:**
 
 ```powershell
+py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### 4️⃣ Install Dependencies
+### 4. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 5️⃣ Configure Environment Variables
+### 5. Configure environment variables
 
-The application reads these optional environment variables:
+BookLoop reads configuration from environment variables. For a basic local run, the application can use its development defaults and a local SQLite database.
 
-| Variable | Purpose | Local development default |
+For a custom configuration, set the following variables before starting the application:
+
+| Variable | Purpose | Required? |
 |---|---|---|
-| `SECRET_KEY` | Flask session and security key | Development fallback; set your own value |
-| `APP_ENV` | Application environment (`development` or `production`) | `development` |
-| `DATABASE_URL` | SQLAlchemy database connection URL | `sqlite:///bookloop.db` |
-| `SESSION_COOKIE_SECURE` | Require HTTPS for session cookies | `false` outside production; `true` in production |
+| `SECRET_KEY` | Signs sessions and protects application secrets. | Required in production; set a private value for deployment. |
+| `APP_ENV` | Application environment, such as `development` or `production`. | Optional; defaults to `development`. |
+| `DATABASE_URL` | SQLAlchemy database connection URL. | Optional; defaults to SQLite. |
+| `FLASK_DEBUG` | Enables Flask debug mode when explicitly set to a truthy value. | Optional; defaults to off. |
+| `SESSION_COOKIE_SECURE` | Controls whether session cookies require HTTPS. | Optional; defaults based on `APP_ENV`. |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name for hosted listing images. | Optional. |
+| `CLOUDINARY_API_KEY` | Cloudinary API key. | Optional. |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret. | Optional. |
 
-For example, on Linux/macOS:
+Example for Linux / macOS:
 
 ```bash
-export SECRET_KEY="replace-with-a-long-random-value"
+export SECRET_KEY="replace-with-a-long-random-secret"
 export APP_ENV="development"
-# Optional: leave DATABASE_URL unset to use the local SQLite database.
 ```
 
-In production, `SECRET_KEY` must be supplied; the application refuses to start in production without it.
+For local SQLite development, you can leave `DATABASE_URL` unset.
 
-🔐 **Important:** Never commit secret keys, passwords, production credentials, or private configuration files to GitHub.
+To use PostgreSQL, set `DATABASE_URL` to a PostgreSQL connection URL supported by SQLAlchemy, for example:
 
-### 6️⃣ Apply Database Migrations
+```bash
+export DATABASE_URL="postgresql://USERNAME:PASSWORD@HOST:5432/DATABASE_NAME"
+```
+
+Do not commit real credentials, API secrets, or private `.env` files to version control. In production, BookLoop refuses to start if `SECRET_KEY` is missing.
+
+### 6. Apply database migrations
+
+From the project root, run:
 
 ```bash
 python -m flask --app src.app db upgrade
 ```
 
-### 7️⃣ Start the Application
+This creates or updates the database schema using the project's migration history.
+
+### 7. (Optional) Load sample catalogue data
+
+If you want to populate the local catalogue with the project's sample data, run:
+
+```bash
+python -m src.seed
+```
+
+### 8. Start BookLoop
 
 ```bash
 python -m src.app
 ```
 
-Open your browser and visit:
+Open the application in your browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-> 💡 The development server uses the port configured by `src/app.py` (5000 by default). If that port is already in use, stop the conflicting process or change the development server port.
+Stop the development server with `Ctrl + C`.
 
 ---
 
 ## 🧪 Testing
 
-BookLoop uses **Pytest** to check application behavior, including application setup, authentication, book browsing, profiles, listings, favorites, exchanges, and other covered components.
+BookLoop uses Pytest for automated testing.
 
-### ▶️ Run the Test Suite
-
-Activate your virtual environment, then run:
+Run the full test suite from the project root:
 
 ```bash
 python -m pytest -v
 ```
 
-### 🏆 Latest Reported Test Result
+For a shorter summary:
 
-<div align="center">
+```bash
+python -m pytest -q
+```
 
-# ✅ 184 passed
+The test suite includes coverage for areas such as:
 
-**Latest test result reported by the development team**
+- Application setup and authentication.
+- User profiles and access-control decorators.
+- Book data and catalogue behavior.
+- Marketplace listings, search, and sorting.
+- Listing images and image-service behavior.
+- Favourites and cart behavior.
+- Exchange requests.
+- Notifications.
+- Database integrity and marketplace security.
 
-</div>
-
-This result reflects the reported local test run. Test results may change as the code evolves, so run the command above on the current checkout to verify the latest state.
-
-🧭 Automated tests are important, but they do not replace manual browser testing. Forms, buttons, navigation, visual behavior, and complete user journeys should also be checked in the running application.
+Test results can change as the project evolves. Run the commands above on your current checkout for the latest result.
 
 ---
 
-## ⚙️ Continuous Integration
+## 🔁 Continuous Integration and Delivery
 
-BookLoop uses **GitHub Actions** for continuous integration and delivery. The CI workflow runs the test suite on pushes to `main` and pull requests targeting `main`. The CD workflow builds the Docker image and publishes it to GitHub Container Registry when changes are pushed to `main`.
-
-CI workflow location:
+GitHub Actions workflows are stored in:
 
 ```text
-.github/workflows/ci.yml
+.github/workflows/
 ```
 
-### Typical CI Steps
+### Continuous Integration
 
-1. 📥 Check out the repository.
-2. 🐍 Set up the required Python version.
-3. 📦 Install dependencies from `requirements.txt`.
-4. 🧪 Run the Pytest suite.
-
-To run the test command locally:
+The `ci.yml` workflow runs on pushes to `main` and pull requests targeting `main`. It checks out the project, configures Python 3.12, installs dependencies, and runs:
 
 ```bash
 python -m pytest -v
 ```
 
-To inspect CI results, open the repository on GitHub, select the **Actions** tab, and choose the relevant workflow run.
+### Container image publishing
 
-### Continuous Delivery
+The `cd.yml` workflow builds the Docker image and publishes it to GitHub Container Registry when changes are pushed to `main`. It publishes a `latest` tag and a tag based on the commit SHA.
 
-The delivery workflow is located at `.github/workflows/cd.yml`. It authenticates to GitHub Container Registry using `GITHUB_TOKEN`, builds the Docker image, and publishes two tags: `latest` and the commit SHA. The workflow requires the repository Actions permissions configured for package publishing.
+You can view workflow runs from the **Actions** tab of the GitHub repository.
 
 ---
 
-## 🐳 Docker
+## 🐳 Run with Docker
 
-BookLoop includes a Dockerfile for building and running a container image.
+A Dockerfile is included in the repository.
 
-### Build the Image
+### Build the image
 
 ```bash
 docker build -t bookloop:latest .
 ```
 
-### Check the Image
-
-```bash
-docker image ls
-```
-
-### Run the Container
+### Run the container
 
 ```bash
 docker run --rm -p 10000:10000 bookloop:latest
 ```
 
-Then visit:
+Then open:
 
 ```text
 http://localhost:10000
 ```
 
-To check running containers:
+The container starts the application with Gunicorn and applies database migrations as part of its startup command.
+
+For persistent deployments, configure a persistent database and persistent image storage. A container's local filesystem should not be treated as permanent storage.
+
+---
+
+## 🗃️ Database Migrations
+
+BookLoop uses Flask-Migrate and Alembic to manage schema changes.
+
+Useful commands:
 
 ```bash
-docker ps
+# Show the current database revision
+python -m flask --app src.app db current
+
+# Show available migration heads
+python -m flask --app src.app db heads
+
+# Apply migrations
+python -m flask --app src.app db upgrade
+
+# Check whether model changes need a migration
+python -m flask --app src.app db check
 ```
 
-The container listens on port `10000` and runs the application with Gunicorn. Stop it with `Ctrl + C` in the terminal where it is running.
-
-> 🚀 **Production note:** The simple Docker command is intended for local testing. A production deployment should use an appropriate WSGI server, environment-based secrets, persistent storage for uploaded files, and a production database where appropriate.
+When changing database models, create and review a migration before applying it to an existing database.
 
 ---
 
-## 🗺️ Roadmap
+## 🔐 Security Notes
 
-BookLoop is being developed incrementally. The following areas are planned or require further implementation and verification.
+- Passwords are handled using password hashing rather than storing plaintext passwords.
+- Forms use CSRF protection through Flask-WTF.
+- Authentication and authorization checks protect restricted operations.
+- Listing image uploads have application-level validation and size limits.
+- Production deployments must provide a strong `SECRET_KEY`.
+- Keep database credentials and third-party API secrets outside source control.
+- Use HTTPS in production and configure secure cookies accordingly.
 
-- [ ] 🛒 Complete the purchase-request workflow.
-- [ ] 💬 Implement user-to-user messaging.
-- [ ] ⭐ Complete reviews and ratings.
-- [ ] 🚩 Implement reporting and moderation workflows.
-- [ ] 🔔 Complete notifications and event-driven delivery.
-- [ ] 🛡️ Expand administrator catalogue and moderation workflows.
-- [ ] 👀 Complete and verify the Observer pattern implementation.
-- [ ] 🔀 Complete and verify the Strategy pattern implementation.
-- [ ] 🧪 Expand integration and browser-level testing.
-- [ ] 🔐 Review upload handling, authorization, and production security settings.
-- [ ] ☁️ Prepare production deployment and persistent file storage.
-- [ ] 🐘 Evaluate PostgreSQL and Docker Compose if needed.
-
-The scope of completed features should always reflect the code in the active branch—not simply the presence of a database model.
+Security-sensitive changes should be tested against both authenticated and unauthenticated users.
 
 ---
 
-## 👥 Development Team
+## 🧭 Future Improvements
 
-BookLoop is developed by a team of three students.
+BookLoop is an evolving university project. Potential next steps include:
 
-| Team Member | Main Responsibilities |
-|---|---|
-| Member 1 | Database design, models, authentication, and user profiles |
-| Member 2 | Books, categories, listings, search, favorites, and exchange functionality |
-| Member 3 | Frontend development, templates, styling, and user interface |
+- Completing and expanding purchase-request workflows.
+- Developing user-to-user messaging.
+- Completing reviews and ratings.
+- Expanding reporting and moderation tools.
+- Extending notification workflows and event-driven behavior.
+- Adding more integration and browser-level tests.
+- Improving deployment, monitoring, and persistent file storage.
 
-The team collaborates through Git and GitHub. Feature branches and pull requests can be used to review changes before merging them into the main branch.
+These are development directions, not claims that the features are already complete.
 
 ---
 
-## 📌 Project Status
+## 👥 Team
 
-BookLoop is a university Web Programming and Software Engineering project under active development.
+BookLoop is a collaborative university software engineering project developed by a team of three students.
 
-### ✅ Working Areas
-- Flask application setup and application factory.
-- Modular configuration and extension initialization.
-- Database models and migration infrastructure.
-- User authentication and session management.
-- User profile management.
-- Repository and service-layer components.
-- Authentication and authorization decorators.
-- SQLite foreign-key enforcement.
-- Database-backed book browsing and favorites.
-- Listing and exchange functionality covered by the current implementation.
-- Automated tests, with a latest reported result of **184 passing tests**.
-- GitHub Actions CI and CD workflows.
-- Dockerfile, Gunicorn startup, and container image publishing to GHCR.
-
-### 🔜 Main Priorities
-- Manually verify frontend interactions and complete user journeys.
-- Finish the remaining marketplace workflows.
-- Expand automated and browser-level testing.
-- Review security and production configuration.
-- Prepare deployment when the application is ready.
+The project brings together backend development, database design, marketplace functionality, frontend implementation, testing, and integration. The team uses Git and GitHub to coordinate changes and maintain the codebase.
 
 ---
 
 <div align="center">
 
-## 💚 The Idea Behind BookLoop
+## 💚 One book. More than one story.
 
-**A book can finish its journey with one reader and begin a new one with another.**
+A book's journey does not have to end when its first reader turns the last page.
 
-Let's make sharing knowledge easier—one book at a time. 📚
+**Discover it. Share it. Pass it on.**
 
-<br>
-
-Made with ☕, teamwork, and a love for books.
+Made with ☕ and a love for books.
 
 </div>
-
-## Finding and listing books
-
-Use **Marketplace** to filter actual listings by category, condition, price, or
-listing type. **Book catalogue** searches the local collection by title, author,
-and ISBN. Catalogue pages show how many active listings each title has. Open a
-title to see the available copies and follow a listing to save it, add it to your
-cart, or propose an exchange where those actions apply.
-
-Use **Search Open Library** from the catalogue to discover external titles.
-External results include a link back to the local catalogue. Administrators can
-open a prefilled catalogue form from a result and review the metadata and category
-before saving. Discovery alone never creates a local book or a listing. Missing
-covers use the local placeholder. The local catalogue remains available if the
-external search times out.
-
-The storefront and discovery updates require no database migration or deployment
-configuration change for existing installations. For a new local database, run
-the migration and optionally seed the sample catalogue from the project root.
-
-```powershell
-.\.venv\Scripts\python.exe -m flask --app src.app db upgrade
-.\.venv\Scripts\python.exe -m src.seed
-.\.venv\Scripts\python.exe -m flask --app src.app run --host 127.0.0.1
-```
-
-Run the full suite with `.\.venv\Scripts\python.exe -m pytest -q` from the project
-root. The discovery tests cover catalogue pagination, external result rendering
-and placeholder images, and recovery when Open Library is unavailable.
