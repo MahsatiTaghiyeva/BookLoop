@@ -403,3 +403,142 @@ def test_anonymous_user_protection(
 
     if response.status_code == 302:
         assert "/auth/login" in response.headers["Location"]
+
+@pytest.mark.parametrize(
+    "status",
+    ["reserved", "sold", "exchanged", "unavailable"],
+)
+def test_locked_listing_cannot_be_edited_or_removed(
+    client, database, listing_data, status
+):
+    listing = database.session.get(
+        Listing, listing_data["listing_id"]
+    )
+    listing.status = status
+    database.session.commit()
+
+    login_as(client, listing_data["seller_id"])
+
+    listing_id = listing.id
+
+    assert client.get(
+        f"/listings/{listing_id}/edit"
+    ).status_code == 409
+
+    assert client.post(
+        f"/listings/{listing_id}/delete"
+    ).status_code == 409
+
+    database.session.refresh(listing)
+    assert listing.status == status
+
+
+def test_listing_cannot_be_removed_twice(
+    client, database, listing_data
+):
+    login_as(client, listing_data["seller_id"])
+    listing_id = listing_data["listing_id"]
+
+    assert client.post(
+        f"/listings/{listing_id}/delete"
+    ).status_code == 302
+
+    assert client.post(
+        f"/listings/{listing_id}/delete"
+    ).status_code == 409
+
+    listing = database.session.get(Listing, listing_id)
+    assert listing.status == "unavailable"
+
+
+@pytest.mark.parametrize("status", ["pending", "accepted"])
+def test_purchase_request_locks_listing(
+    client, database, listing_data, status
+):
+    from src.bookloop.models import PurchaseRequest
+
+    listing_id = listing_data["listing_id"]
+
+    purchase = PurchaseRequest(
+        listing_id=listing_id,
+        buyer_id=listing_data["other_user_id"],
+        status=status,
+    )
+
+    database.session.add(purchase)
+    database.session.commit()
+
+    login_as(client, listing_data["seller_id"])
+
+    assert client.get(
+        f"/listings/{listing_id}/edit"
+    ).status_code == 400
+
+    assert client.post(
+        f"/listings/{listing_id}/delete"
+    ).status_code == 400
+
+    listing = database.session.get(Listing, listing_id)
+    assert listing.status == "active"
+
+
+def test_pending_exchange_locks_listing(
+    client, database, listing_data
+):
+    from src.bookloop.models import ExchangeRequest
+
+    listing = database.session.get(
+        Listing, listing_data["listing_id"]
+    )
+
+    listing.listing_type = "sale_or_exchange"
+
+    offered = Listing(
+        book_id=listing_data["book_id"],
+        seller_id=listing_data["other_user_id"],
+        listing_type="for_exchange",
+        condition="good",
+        status="active",
+    )
+
+    database.session.add(offered)
+    database.session.flush()
+
+    exchange = ExchangeRequest(
+        offered_listing_id=offered.id,
+        requested_listing_id=listing.id,
+        proposer_id=listing_data["other_user_id"],
+        receiver_id=listing_data["seller_id"],
+        status="pending",
+    )
+
+    database.session.add(exchange)
+    database.session.commit()
+
+    login_as(client, listing_data["seller_id"])
+
+    assert client.get(
+        f"/listings/{listing.id}/edit"
+    ).status_code == 400
+
+    assert client.post(
+        f"/listings/{listing.id}/delete"
+    ).status_code == 400
+
+
+@pytest.mark.parametrize(
+    "status", ["reserved", "sold", "exchanged", "unavailable"]
+)
+def test_inactive_listing_hidden_from_marketplace(
+    client, database, listing_data, status
+):
+    listing = database.session.get(
+        Listing, listing_data["listing_id"]
+    )
+    listing.status = status
+    database.session.commit()
+
+    response = client.get(f"/listings?status={status}")
+
+    assert response.status_code == 200
+    assert b"The Hobbit" not in response.data

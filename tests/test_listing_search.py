@@ -239,11 +239,11 @@ def test_status_filter(client, database, search_data):
     response = client.get("/listings?status=sold")
 
     assert response.status_code == 200
-    assert b"The Hobbit" in response.data
-    assert b"Harry Potter" not in response.data
+    assert b"The Hobbit" not in response.data
 
     response = client.get("/listings")
 
+    assert response.status_code == 200
     assert b"The Hobbit" not in response.data
 
 
