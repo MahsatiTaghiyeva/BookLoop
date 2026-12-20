@@ -46,7 +46,7 @@
         </a>
       {% endif %}
       {% if current_user.is_authenticated and current_user.role == 'admin' %}
-        <a class="bookloop-nav-icon" href="{{ url_for('catalogue.index') }}" aria-label="Manage catalogue" title="Manage catalogue">
+        <a class="bookloop-nav-icon" href="{{ url_for('catalogue.index') }}" aria-label="Admin panel" title="Admin panel">
           <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
         </a>
       {% endif %}

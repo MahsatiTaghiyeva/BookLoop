@@ -15,7 +15,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload
 
 from src.bookloop.extensions import db
-from src.bookloop.models import Book, Category, Listing
+from src.bookloop.models import Book, Category, Listing, User
 from src.bookloop.catalogue import catalogue_bp
 
 
@@ -40,7 +40,16 @@ def save_changes():
         return False
 
 
+@catalogue_bp.route("/admin/users")
+def users():
+    users = db.session.query(User.name, User.email, User.role, User.created_at).order_by(
+        User.name, User.id
+    ).all()
+    return render_template("catalogue/users.html", users=users)
+
+
 @catalogue_bp.route("/manage-catalogue")
+@catalogue_bp.route("/admin")
 def index():
     search_query = request.args.get("q", "").strip()
     listing_totals = (
@@ -78,6 +87,11 @@ def index():
         books=books.order_by(Book.title, Book.id).all(),
         categories=categories.order_by(Category.name, Category.id).all(),
         search_query=search_query,
+        totals={
+            "users": User.query.count(),
+            "books": Book.query.count(),
+            "listings": Listing.query.count(),
+        },
     )
 
 

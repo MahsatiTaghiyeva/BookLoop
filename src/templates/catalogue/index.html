@@ -1,16 +1,28 @@
-{% extends "base.html" %}
-{% block title %}Manage Catalogue — BookLoop{% endblock %}
+{% extends "catalogue/layout.html" %}
+{% block title %}Admin Panel — BookLoop{% endblock %}
 {% block content %}
 <section class="container content-section admin-catalogue">
   <div class="results-head">
     <div>
-      <h1>Catalogue management</h1>
+      <h1>Admin overview</h1>
       <p class="muted">Manage the books and categories available across BookLoop.</p>
     </div>
     <div class="admin-toolbar">
       <a class="btn btn-primary" href="{{ url_for('catalogue.book_form') }}">Add book</a>
       <a class="btn btn-outline" href="{{ url_for('catalogue.category_form') }}">Add category</a>
     </div>
+  </div>
+
+  <div class="admin-overview" aria-label="BookLoop totals">
+    <a class="admin-metric admin-metric-users" href="{{ url_for('catalogue.users') }}">
+      <span>Registered users</span><strong>{{ totals.users }}</strong><small>View users →</small>
+    </a>
+    <a class="admin-metric admin-metric-books" href="#admin-books">
+      <span>Catalogue books</span><strong>{{ totals.books }}</strong><small>Manage books →</small>
+    </a>
+    <a class="admin-metric admin-metric-listings" href="{{ url_for('listings.index') }}">
+      <span>Marketplace listings</span><strong>{{ totals.listings }}</strong><small>View marketplace →</small>
+    </a>
   </div>
 
   <form class="filter-panel admin-toolbar" method="get" action="{{ url_for('catalogue.index') }}">
