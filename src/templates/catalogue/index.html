@@ -25,6 +25,7 @@
     </a>
   </div>
 
+  {% include "catalogue/activity.html" %}
   <form class="filter-panel admin-toolbar" method="get" action="{{ url_for('catalogue.index') }}">
     <label class="search-field">
       <input name="q" type="search" value="{{ search_query }}" aria-label="Search books and categories" placeholder="Title, author, ISBN or category">

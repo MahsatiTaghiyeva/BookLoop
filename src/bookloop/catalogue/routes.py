@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from flask import (
     abort,
@@ -10,12 +10,12 @@ from flask import (
 )
 
 from flask_login import current_user
-from sqlalchemy import func, or_
+from sqlalchemy import extract, func, or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload
 
 from src.bookloop.extensions import db
-from src.bookloop.models import Book, Category, Listing, User
+from src.bookloop.models import Book, Category, ExchangeRequest, Listing, User
 from src.bookloop.catalogue import catalogue_bp
 
 
@@ -46,6 +46,44 @@ def users():
         User.name, User.id
     ).all()
     return render_template("catalogue/users.html", users=users)
+
+
+@catalogue_bp.route("/admin/exchanges")
+def exchanges():
+    requests = (
+        ExchangeRequest.query.options(
+            joinedload(ExchangeRequest.proposer),
+            joinedload(ExchangeRequest.receiver),
+            joinedload(ExchangeRequest.offered_listing).joinedload(Listing.book),
+            joinedload(ExchangeRequest.requested_listing).joinedload(Listing.book),
+        )
+        .order_by(ExchangeRequest.created_at.desc(), ExchangeRequest.id.desc())
+        .paginate(per_page=25)
+    )
+    return render_template("catalogue/exchanges.html", exchanges=requests)
+
+
+def activity_counts():
+    today = datetime.now(timezone.utc)
+    current_month = today.year * 12 + today.month - 1
+    months = [
+        datetime(month // 12, month % 12 + 1, 1, tzinfo=timezone.utc)
+        for month in range(current_month - 5, current_month + 1)
+    ]
+    counts = []
+    for model in (User, Listing):
+        year = extract("year", model.created_at)
+        month = extract("month", model.created_at)
+        counts.append({
+            (int(y), int(m)): total
+            for y, m, total in db.session.query(year, month, func.count())
+            .filter(model.created_at >= months[0], model.created_at <= today)
+            .group_by(year, month)
+        })
+    return [
+        (month.strftime("%b %Y"), *(series.get((month.year, month.month), 0) for series in counts))
+        for month in months
+    ]
 
 
 @catalogue_bp.route("/manage-catalogue")
@@ -82,8 +120,19 @@ def index():
         ))
         categories = categories.filter(Category.name.ilike(pattern, escape="!"))
 
+    activity = activity_counts()
+    status_counts = dict(
+        db.session.query(ExchangeRequest.status, func.count()).group_by(ExchangeRequest.status)
+    )
     return render_template(
         "catalogue/index.html",
+        activity=activity,
+        activity_max=max(1, *(max(users, listings) for _, users, listings in activity)),
+        exchange_counts=[
+            (status, status_counts.get(status, 0))
+            for status in ("pending", "accepted", "completed", "rejected", "cancelled")
+        ],
+        exchange_total=sum(status_counts.values()),
         books=books.order_by(Book.title, Book.id).all(),
         categories=categories.order_by(Category.name, Category.id).all(),
         search_query=search_query,

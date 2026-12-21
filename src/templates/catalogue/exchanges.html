@@ -1,0 +1,36 @@
+{% extends "catalogue/layout.html" %}
+{% block title %}Exchange requests | BookLoop Admin{% endblock %}
+{% block content %}
+<section class="container content-section admin-catalogue">
+  <header class="results-head">
+    <div><h1>Exchange requests</h1><p class="muted">{{ exchanges.total }} requests sent between users</p></div>
+  </header>
+  {% if exchanges.items %}
+    <div class="admin-user-table" role="region" aria-label="Exchange requests" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Offered book</th><th scope="col">Requested book</th><th scope="col">Status</th><th scope="col">Sent (UTC)</th></tr></thead>
+        <tbody>
+        {% for exchange in exchanges.items %}
+          <tr>
+            <th scope="row">{{ exchange.proposer.name }}</th><td>{{ exchange.receiver.name }}</td>
+            <td><a href="{{ url_for('listings.detail', listing_id=exchange.offered_listing_id) }}">{{ exchange.offered_listing.book.title }}</a></td>
+            <td><a href="{{ url_for('listings.detail', listing_id=exchange.requested_listing_id) }}">{{ exchange.requested_listing.book.title }}</a></td>
+            <td><span class="status status-{{ exchange.status }}">{{ exchange.status|title }}</span></td>
+            <td>{{ exchange.created_at.strftime('%d %b %Y %H:%M') }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if exchanges.pages > 1 %}
+      <nav class="admin-toolbar admin-pagination" aria-label="Exchange request pages">
+        {% if exchanges.has_prev %}<a class="btn btn-outline" href="{{ url_for('catalogue.exchanges', page=exchanges.prev_num) }}">Previous</a>{% endif %}
+        <span>Page {{ exchanges.page }} of {{ exchanges.pages }}</span>
+        {% if exchanges.has_next %}<a class="btn btn-outline" href="{{ url_for('catalogue.exchanges', page=exchanges.next_num) }}">Next</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p>No exchange requests yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
