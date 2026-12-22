@@ -1,0 +1,578 @@
+/* ==========================================================
+   BOOKLOOP DARK MODE
+   Isolated overrides: the original light theme remains intact.
+   ========================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink: #eee9ed;
+  --muted: #aaa2ad;
+  --paper: #171519;
+  --white: #211e24;
+  --line: #39323b;
+  --bookloop-ink: #eee9ed;
+  --bookloop-muted: #aaa2ad;
+  --bookloop-border: #39323b;
+  --bookloop-control-border: #514752;
+  --bookloop-surface: #211e24;
+  --bookloop-shadow-panel: 0 2px 12px rgb(0 0 0 / 20%);
+  --bookloop-shadow-hover: 0 5px 20px rgb(0 0 0 / 30%);
+}
+
+html[data-theme="dark"] body {
+  background: #171519 !important;
+  color: #eee9ed;
+}
+
+/* Main page surfaces */
+html[data-theme="dark"] body :is(
+  main,
+  main > div,
+  section,
+  .content-section,
+  .bookloop-page-main
+) {
+  background-color: #171519;
+  color: #eee9ed;
+}
+
+/* White and pale Tailwind surfaces used by the homepage */
+html[data-theme="dark"] body :is(
+  .bg-white,
+  .bg-gray-50,
+  .bg-gray-100,
+  .bg-stone-50,
+  .bg-stone-100
+) {
+  background-color: #211e24 !important;
+}
+
+html[data-theme="dark"] body :is(
+  .border-gray-100,
+  .border-gray-200,
+  .border-stone-100
+) {
+  border-color: #39323b !important;
+}
+
+html[data-theme="dark"] body :is(
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .text-gray-600,
+  .text-stone-900,
+  .text-on-surface
+) {
+  color: #eee9ed !important;
+}
+
+html[data-theme="dark"] body :is(
+  .text-gray-500,
+  .text-gray-400,
+  .text-stone-500,
+  .text-on-surface-variant
+) {
+  color: #aaa2ad !important;
+}
+
+/* Shared navigation */
+html[data-theme="dark"] .bookloop-header {
+  background: rgb(33 30 36 / 97%) !important;
+  border-bottom-color: #39323b;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 25%);
+}
+
+html[data-theme="dark"] .bookloop-main-nav a,
+html[data-theme="dark"] .bookloop-nav-icon {
+  color: #e9e2e9;
+}
+
+html[data-theme="dark"] .bookloop-main-nav a:hover,
+html[data-theme="dark"] .bookloop-main-nav a[aria-current="page"],
+html[data-theme="dark"] .bookloop-nav-icon:hover,
+html[data-theme="dark"] .bookloop-nav-icon[aria-current="page"] {
+  color: #ff9eaf;
+  background-color: #382832;
+}
+
+html[data-theme="dark"] .bookloop-search {
+  background: #2a252d;
+  border-color: #514752;
+}
+
+html[data-theme="dark"] .bookloop-search input {
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] .bookloop-search input::placeholder {
+  color: #aaa2ad;
+}
+
+html[data-theme="dark"] .bookloop-mobile-search,
+html[data-theme="dark"] .bookloop-menu-toggle {
+  color: #eee9ed;
+}
+
+/* Cards and panels */
+html[data-theme="dark"] body :is(
+  .listing-card,
+  .form-card,
+  .filter-panel,
+  .profile-panel,
+  .admin-panel,
+  .exchange-card,
+  .owner-tools,
+  .cart-item,
+  .cart-summary,
+  .empty-state,
+  .empty-mini,
+  .bookloop-theme-menu
+) {
+  background-color: #211e24;
+  color: #eee9ed;
+  border-color: #39323b;
+}
+
+html[data-theme="dark"] body :is(
+  .listing-info,
+  .profile-panel,
+  .exchange-card,
+  .admin-panel,
+  .owner-tools
+) {
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] body :is(
+  .page-banner,
+  .hero,
+  .exchange-target
+) {
+  background-color: #29232b;
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] body :is(
+  .page-banner p,
+  .hero-lead,
+  .detail-description,
+  .section-heading > p
+) {
+  color: #bcb3be;
+}
+
+/* Forms and controls */
+html[data-theme="dark"] body :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select,
+  .form-control,
+  .price-input
+) {
+  background-color: #29252d;
+  color: #eee9ed;
+  border-color: #514752;
+}
+
+html[data-theme="dark"] body input::placeholder,
+html[data-theme="dark"] body textarea::placeholder {
+  color: #aaa2ad;
+}
+
+html[data-theme="dark"] body :is(
+  .search-field,
+  .filter-panel select
+) {
+  background-color: #29252d;
+  border-color: #514752;
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] body .btn-outline {
+  color: #eee9ed;
+  border-color: #625663;
+}
+
+html[data-theme="dark"] body .btn-outline:hover {
+  color: #ff9eaf;
+  border-color: #ff9eaf;
+}
+
+/* Book covers retain their own colors and images */
+html[data-theme="dark"] body :is(
+  .cover-wrap,
+  .detail-cover,
+  .thumb,
+  .mini-cover
+) {
+  background-color: #302a32;
+  border-color: #514752;
+}
+
+html[data-theme="dark"] body .condition-tag {
+  background: #211e24;
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] body .cover-placeholder {
+  filter: brightness(.82);
+}
+
+/* Tables, separators and footer */
+html[data-theme="dark"] body :is(
+  .site-footer,
+  .admin-user-table,
+  .admin-user-table thead
+) {
+  background-color: #211e24;
+  color: #eee9ed;
+  border-color: #39323b;
+}
+
+html[data-theme="dark"] body :is(
+  .seller-box,
+  .manage-row,
+  .admin-row,
+  .card-bottom,
+  .book-facts
+) {
+  border-color: #39323b;
+}
+
+html[data-theme="dark"] body .admin-user-table tbody tr + tr {
+  border-color: #39323b;
+}
+
+/* Status indicators */
+html[data-theme="dark"] body :is(
+  .status-active,
+  .status-accepted,
+  .status-completed
+) {
+  background: #263b30;
+  color: #a9dfb8;
+}
+
+html[data-theme="dark"] body :is(
+  .status-pending,
+  .status-reserved
+) {
+  background: #403621;
+  color: #e8cb83;
+}
+
+html[data-theme="dark"] body :is(
+  .status-rejected,
+  .status-unavailable,
+  .status-cancelled
+) {
+  background: #43272d;
+  color: #f0a6b0;
+}
+
+/* Admin area */
+html[data-theme="dark"] .admin-shell {
+  background: #171519;
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] .admin-sidebar,
+html[data-theme="dark"] .admin-topbar,
+html[data-theme="dark"] .admin-user-table {
+  background: #211e24;
+  color: #eee9ed;
+  border-color: #39323b;
+}
+
+html[data-theme="dark"] .admin-brand span,
+html[data-theme="dark"] .admin-topbar {
+  color: #bcb3be;
+}
+
+html[data-theme="dark"] .admin-sidebar :is(a:hover, a[aria-current], button:hover) {
+  background: #382832;
+  color: #ff9eaf;
+}
+
+html[data-theme="dark"] .admin-user-table thead {
+  background: #302a32;
+}
+
+html[data-theme="dark"] .admin-user-table tbody tr + tr {
+  border-color: #39323b;
+}
+
+html[data-theme="dark"] .admin-metric-users {
+  background: #432b40;
+  color: #f0c4e5;
+}
+
+html[data-theme="dark"] .admin-metric-books {
+  background: #29364c;
+  color: #c3d7fa;
+}
+
+html[data-theme="dark"] .admin-metric-listings {
+  background: #263d36;
+  color: #b9e6d4;
+}
+
+/* Floating theme control */
+.bookloop-theme-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.bookloop-theme-trigger {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e4dce1;
+  border-radius: 50%;
+  background: #800020;
+  color: #fff;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 20%);
+  font-size: 25px;
+  transition: transform .2s, background .2s;
+}
+
+.bookloop-theme-trigger:hover {
+  transform: translateY(-3px);
+  background: #570013;
+}
+
+.bookloop-theme-trigger:focus-visible,
+.bookloop-theme-menu button:focus-visible {
+  outline: 3px solid #d99aaa;
+  outline-offset: 3px;
+}
+
+.bookloop-theme-menu {
+  width: 190px;
+  padding: 12px;
+  border: 1px solid #e6e1e4;
+  border-radius: 13px;
+  background: #fff;
+  color: #232225;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 15%);
+}
+
+.bookloop-theme-menu[hidden] {
+  display: none;
+}
+
+.bookloop-theme-title {
+  margin: 2px 8px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.bookloop-theme-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bookloop-theme-menu button:hover,
+.bookloop-theme-menu button[aria-pressed="true"] {
+  background: #f5e9ed;
+  color: #800020;
+}
+
+.bookloop-theme-menu button span:first-child {
+  width: 20px;
+  font-size: 18px;
+  text-align: center;
+}
+
+html[data-theme="dark"] .bookloop-theme-menu {
+  background: #211e24;
+  border-color: #514752;
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] .bookloop-theme-menu button:hover,
+html[data-theme="dark"] .bookloop-theme-menu button[aria-pressed="true"] {
+  background: #382832;
+  color: #ffb2c0;
+}
+
+@media (max-width: 600px) {
+  .bookloop-theme-widget {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .bookloop-theme-trigger {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookloop-theme-trigger {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   DARK MODE — FULL VIEWPORT BACKGROUND
+   Fixes exposed white space around and below page content.
+   ========================================================== */
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  min-height: 100%;
+  margin: 0;
+  background-color: #171519 !important;
+  background-image: none;
+}
+
+html[data-theme="dark"] body {
+  min-height: 100vh;
+}
+
+html[data-theme="dark"] body.bookloop-home {
+  background-color: #171519 !important;
+}
+
+html[data-theme="dark"] .bookloop-page-main {
+  min-height: calc(100vh - 80px);
+  background-color: #171519 !important;
+}
+
+html[data-theme="dark"] .site-footer {
+  background-color: #211e24 !important;
+  color: #eee9ed !important;
+  border-top-color: #39323b !important;
+}
+
+html[data-theme="dark"] .footer-inner {
+  color: #eee9ed;
+}
+
+html[data-theme="dark"] .admin-shell {
+  min-height: 100vh;
+  background-color: #171519 !important;
+}
+
+html[data-theme="dark"] .admin-main {
+  min-height: 100vh;
+  background-color: #171519 !important;
+}
+
+/* ==========================================================
+   DARK MODE — TEXT CONTRAST FIXES
+   Overrides hard-coded light-theme text colors.
+   ========================================================== */
+
+/* General secondary text */
+html[data-theme="dark"] body :is(
+  .muted,
+  .form-hint,
+  .detail-author,
+  .detail-description,
+  .pagination,
+  .empty-state p,
+  .empty-mini,
+  .manage-main p,
+  .admin-row p,
+  .section-heading > p,
+  .page-banner p
+) {
+  color: #c4bbc7 !important;
+}
+
+/* Catalogue cards */
+html[data-theme="dark"] body .book-grid .listing-card .listing-info h3 {
+  color: #eee9ed !important;
+}
+
+html[data-theme="dark"] body .book-grid .listing-card .listing-info .muted {
+  color: #c4bbc7 !important;
+}
+
+/* Homepage book cards */
+html[data-theme="dark"] body .home-book-grid h3 {
+  color: #eee9ed !important;
+}
+
+html[data-theme="dark"] body .home-book-grid p {
+  color: #c4bbc7 !important;
+}
+
+/* Other common text elements */
+html[data-theme="dark"] body :is(
+  .listing-info h3,
+  .manage-main h3,
+  .exchange-books strong,
+  .profile-hero h1,
+  .profile-panel h3,
+  .results-head h1,
+  .results-head h2,
+  .section-heading h2,
+  .form-heading h1,
+  .detail-copy h1,
+  .book-facts p
+) {
+  color: #eee9ed;
+}
+
+/* Admin sidebar and top bar */
+html[data-theme="dark"] .admin-sidebar {
+  background: #211e24;
+  color: #eee9ed;
+  border-color: #39323b;
+}
+
+html[data-theme="dark"] .admin-sidebar :is(a, button) {
+  color: #ded6e0;
+}
+
+html[data-theme="dark"] .admin-brand span,
+html[data-theme="dark"] .admin-topbar {
+  color: #c4bbc7;
+}
+
+html[data-theme="dark"] .admin-user-table :is(th, td) {
+  color: #eee9ed;
+}
+
+
+/* LIGHT MODE — improve readability of muted Tailwind text */
+html:not([data-theme="dark"]) .text-gray-500 {
+  color: #4b5563 !important;
+}
+
+html:not([data-theme="dark"]) .text-gray-600 {
+  color: #374151 !important;
+}
+
+html:not([data-theme="dark"]) .text-gray-700 {
+  color: #374151 !important;
+}
+
+/* Keep dark mode readable without changing its palette */
+html[data-theme="dark"] .text-gray-500,
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-700 {
+  color: #c4bbc7 !important;
+}
+
