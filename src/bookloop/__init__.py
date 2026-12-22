@@ -184,8 +184,8 @@ def create_app(config_class=Config):
                 for favorite in favorites
             }
 
-        raise render_template(
-            "BookLoop demo failure",
+        return render_template(
+            "index.html",
             listings=listings,
             featured=featured,
             carousel_books=carousel_books,
