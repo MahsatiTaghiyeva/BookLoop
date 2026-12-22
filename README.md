@@ -35,7 +35,19 @@ BookLoop is a student-focused online book marketplace where readers can discover
 </div>
 
 ---
+---
 
+## 🎥 Project Presentation Video
+
+**Team Members:**
+- Mahsati Taghiyeva — Backend Infrastructure
+- Narmin Seyidli — Frontend and UI/UX
+- Nazrin Zahidova — Marketplace and Integration
+
+**Video:** [Watch Project Presentation](https://drive.google.com/file/d/101kKkELG4ogp47n5UaO9LYfI9l5U58X1/view?usp=sharing)
+
+
+---
 ## 🌿 About the Project
 
 Buying every required textbook new can be expensive, while many useful books remain unused after their owners finish reading them.
