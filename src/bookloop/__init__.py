@@ -185,7 +185,7 @@ def create_app(config_class=Config):
             }
 
         raise render_template(
-            "BookLoop demo failure",
+            "Bookloop demo failure",
             listings=listings,
             featured=featured,
             carousel_books=carousel_books,
