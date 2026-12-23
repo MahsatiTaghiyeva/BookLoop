@@ -895,6 +895,8 @@ Security-sensitive changes should be tested against authenticated and unauthenti
 
 **Live application:** https://bookloop-ey7r.onrender.com/
 
+**Video presentation:** https://drive.google.com/file/d/101kKkELG4ogp47n5UaO9LYfI9l5U58X1/view?usp=sharing
+
 ### Video Timestamp Table
 
 | Timestamp | Segment | Practical Work |
@@ -910,6 +912,8 @@ Security-sensitive changes should be tested against authenticated and unauthenti
 | TBD | Render automatic deployment | PW#7 |
 | TBD | Monitoring, failure, and rollback | PW#8 |
 | TBD | Conclusion and team contributions | Wrap-up |
+
+**Conclusion (Lessons learned):** https://drive.google.com/file/d/1ABU8-ZFQ--an19Nz_IJpMIRSFHlKfJrW/view?t=2.421
 
 The final presentation demonstrates the application, development workflow, automated tests, containerization, deployment pipeline, and production monitoring.
 
