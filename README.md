@@ -45,6 +45,7 @@ BookLoop is a student-focused online book marketplace where readers can discover
 - Nazrin Zahidova — Marketplace and Integration
 
 **Video:** [Watch Project Presentation](https://drive.google.com/file/d/101kKkELG4ogp47n5UaO9LYfI9l5U58X1/view?usp=sharing)
+**Conclusion:**[Watch Conclusion](https://drive.google.com/file/d/1ABU8-ZFQ--an19Nz_IJpMIRSFHlKfJrW/view?t=2.421)
 
 
 ---
